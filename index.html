@@ -69,6 +69,8 @@ input{flex:1;font:inherit;font-size:19px;font-weight:800;letter-spacing:.14em;ba
 .enter[hidden],form[hidden]{display:none}
 .enter .ic{width:60px;height:60px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}.enter .ic svg{width:22px;fill:var(--pink);margin-left:4px}
 .enter:active{transform:scale(.97)}.enter:focus-visible{outline:3px solid var(--bone);outline-offset:4px}
+@media(max-width:420px){.see{font-size:16px;padding-right:16px;gap:12px}}.ask{grid-auto-flow:dense}.see{grid-column:1/-1;grid-row:2;justify-self:start;display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:var(--pink);border-radius:999px;padding:8px 30px 8px 8px;min-height:76px;font:900 clamp(19px,1.9vw,24px)/1.1 var(--f);font-variation-settings:"wdth" 108;box-shadow:0 0 0 8px rgba(255,46,136,.22),0 0 60px -8px rgba(255,46,136,.8);transition:transform .15s var(--out)}.see small{display:block;font-weight:700;font-size:14px;font-variation-settings:normal;opacity:.75}.see .ic{width:60px;height:60px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}.see .ic svg{width:22px;fill:var(--pink);margin-left:4px}.see:active{transform:scale(.97)}.see:focus-visible{outline:3px solid var(--bone);outline-offset:4px}
+.lede{display:grid;gap:10px}.ask .sub{max-width:26ch}.tagl{margin:0;font-weight:700;font-size:14px;color:var(--taupe);line-height:1.5}.tagl b{color:var(--pink);font-weight:900}.see2{grid-column:1/-1;grid-row:3;justify-self:start;color:var(--bone);font-weight:800;font-size:16px;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:5px;text-decoration-thickness:2px;padding:6px 0}
 .msg{min-height:1.5em;font-size:15px;font-weight:700;margin:0;color:var(--bone)}
 .tc{color:var(--taupe)}
 .tc i{flex:1;height:4px;border-radius:2px;background:rgba(248,242,234,.18);position:relative;overflow:hidden}
@@ -85,10 +87,12 @@ input{flex:1;font:inherit;font-size:19px;font-weight:800;letter-spacing:.14em;ba
   <h1 class="board" id="board" aria-label="You’ve watched thousands of others get cast, win, and become stars on your favorite shows. Next time it could be, should be, can be you.">
     </h1>
   <div class="ask">
-    <p class="sub" id="sub">Unpaused is where that starts. <em>Private preview.</em></p>
+    <div class="lede"><p class="sub" id="sub">Train your mind, body and spirit to get cast and win on the shows you watch.</p><p class="tagl">AI audition and training coach <b>·</b> A community that trains together <b>·</b> U.S. patent pending</p></div>
+    <a class="see" href="/preview/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span><span>See what Unpaused is<small>90 seconds · sound on</small></span></a>
+    <a class="see2" href="/preview/#join">Find your character and get a player number</a>
     <button class="enter" id="enter" type="button" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span>Press play to enter</button>
     <form id="f" novalidate>
-      <label for="p">Passphrase from Jon</label>
+      <label for="p">Have an invite? Type your passphrase</label>
       <div class="field" id="field"><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button class="play" id="go" type="submit" aria-label="Press play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></button></div>
       <p class="msg" id="m" aria-live="polite"></p>
     </form>
