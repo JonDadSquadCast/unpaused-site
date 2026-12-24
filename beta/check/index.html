@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Contestant photo check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#140c10;--pink:#FF2E88;--bone:#F8F2EA;--taupe:#C9B9AA;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--ink);color:var(--bone);font:500 17px/1.5 Archivo,system-ui,sans-serif}
+main{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.stage{position:relative;overflow:hidden;display:grid;place-items:center;padding:72px 28px 40px;background:url(../stage.jpg) 50% 70%/cover}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#140c1099,#140c1066 50%,#140c10e6)}
+.brand{position:absolute;z-index:2;top:24px;left:28px;font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:.06em}
+.shot{position:relative;z-index:1;max-width:100%;max-height:calc(100svh - 130px);border-radius:12px;box-shadow:0 0 0 1px #ffffff2e,0 40px 80px -18px #000;background:#1b1116}
+.shot.in{animation:in .45s var(--out)}@keyframes in{from{opacity:0;transform:translateY(18px)}}
+.side{display:grid;align-content:center;gap:26px;padding:48px clamp(28px,5vw,80px);max-width:660px}
+h1{margin:0;font-weight:850;font-variation-settings:"wdth" 106;font-size:clamp(32px,3.6vw,52px);line-height:1.05;letter-spacing:-.01em;overflow-wrap:anywhere}
+p{margin:0;color:#e9dfd6}.no{font-weight:900;font-variation-settings:"wdth" 112;font-size:clamp(64px,8vw,116px);line-height:.95;color:#ffb3d4;font-variant-numeric:tabular-nums}
+dl{margin:0}dl div{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:12px 0;border-top:1px solid #ffffff1f}dt{font-weight:850}dd{margin:0;color:#e9dfd6;overflow-wrap:anywhere}dd a{color:inherit}
+.warn{padding:14px 18px;border-radius:14px;background:#4a1730;font-weight:650;color:#ffe3ef}
+button{font:inherit;color:inherit;cursor:pointer}.acts{display:grid;gap:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.go,.alt{border-radius:999px;min-height:60px;padding:0 20px;font-weight:850;transition:transform .15s var(--out)}.go{border:0;background:var(--pink);color:var(--ink);font-size:19px}.alt{border:1.5px solid #8d7480;background:#21161b;font-weight:750}.two .alt{line-height:1.2;padding:8px 14px}.go:active,.alt:active{transform:scale(.98)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px}.fine{font-size:14px;color:var(--taupe)}#say:empty{display:none}#say{font-weight:700;color:#ffb3d4}[hidden]{display:none!important}
+@media(max-width:820px){main{display:block}.stage{padding:60px 20px 16px;background-position:50% 40%}.shot{max-height:52svh}.brand{top:18px;left:20px}.side{padding:16px 20px 32px;gap:16px}.no{font-size:64px}.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-direction:row-reverse}h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main><section class="stage"><div class="brand">UNPAUSED</div><img class="shot" id="shot" alt="The photo this player sent" hidden></section>
+<section class="side"><div class="head"><div class="no" id="no" hidden></div><h1 id="h">Opening</h1></div><p id="lead"></p><p class="warn" id="warn" hidden></p>
+<dl id="facts" hidden><div><dt>Season</dt><dd id="se"></dd></div><div><dt>Player</dt><dd id="pl"></dd></div><div><dt>Email</dt><dd id="em"></dd></div></dl>
+<p id="say" role="status"></p>
+<div class="acts" id="main" hidden><button class="go" data-do="yes">Yes, the number matches</button><div class="row"><button class="alt" id="more">Ask for another</button><button class="alt" id="nope">Turn down</button></div></div>
+<div class="acts" id="why" hidden><p>Why do you need another photo? They get 72 more hours. Their page shows the reason, but nothing emails them yet.</p><div class="row two"><button class="alt" data-do="again" data-note="blurry">It’s too blurry</button><button class="alt" data-do="again" data-note="number">The number doesn’t show</button><button class="alt" data-do="again" data-note="official">It isn’t the official photo</button><button class="alt" data-do="again" data-note="season">It’s from another season</button></div><button class="alt" data-back>Back</button></div>
+<div class="acts" id="sure" hidden><p id="sq"></p><button class="go" data-do="no">Turn down and free the spot</button><button class="alt" data-back>Back</button></div>
+<p class="fine" id="count"></p></section></main>
+<script>{
+const TEST=new URLSearchParams(location.search).get('api')&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname),API=TEST?'/rpc/':'https://ioaxwmuubgltjehboppt.supabase.co/rest/v1/rpc/',KEY='sb_publishable_WAl-rQvAj6VR040TG_iYjg_WrKuvQqp';
+const $=i=>document.getElementById(i),key=location.hash.slice(1);let q=[],cur,turn=0,r0={};
+const rpc=async(f,b)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_key:key,...b})});if(!r.ok)throw 0;return r.json()};
+const acts=v=>{for(const i of['main','why','sure'])$(i).hidden=i!==v};
+const empty=(h,p)=>{cur=null;acts();for(const i of['shot','no','facts','warn'])$(i).hidden=true;$('h').textContent=h;$('lead').textContent=p;$('lead').hidden=!p};
+const show=async()=>{const me=++turn;cur=q[0];$('count').textContent=`${q.length} waiting, ${r0.confirmed} confirmed, ${r0.holding} still to send a photo`;
+  if(!cur)return empty('All caught up','New photos show up here on their own.');
+  $('lead').hidden=true;$('shot').hidden=true;$('no').hidden=false;$('no').textContent=cur.jersey;$('h').textContent=cur.name;$('facts').hidden=false;$('se').textContent=cur.season;$('pl').textContent=cur.display;
+  const a=document.createElement('a');a.href='mailto:'+encodeURIComponent(cur.email);a.textContent=cur.email;$('em').replaceChildren(a);
+  $('warn').hidden=!cur.same;if(cur.same)$('warn').textContent=cur.same.map(x=>x.why==='photo'?`Player ${x.display} (${x.name}) sent this exact photo.`:`Player ${x.display} (${x.name}) gave the same number.`).join(' ');
+  acts('main');const yes=$('main').querySelector('.go');yes.disabled=true;
+  try{const p=await rpc('beta_check_photo',{p_id:cur.id});if(me!==turn)return;if(p.status!=='ok')throw 0;const i=$('shot');i.src='data:image/jpeg;base64,'+p.photo;await i.decode();if(me!==turn)return;i.hidden=false;i.classList.remove('in');void i.offsetWidth;i.classList.add('in');yes.disabled=false}catch{if(me===turn)$('say').textContent='The photo didn’t load. Refresh the page to try again.'}};
+const load=async()=>{const r=await rpc('beta_check_list',{});if(r.status!=='ok'){r0={};q=[];$('count').textContent='';return empty('This link has ended','Ask Claude for a new founder link.')}r0=r;const was=cur?.id;q=r.waiting;if(!cur||!q.some(x=>x.id===was))await show();else{q.sort((a,b)=>(b.id===was)-(a.id===was));$('count').textContent=`${q.length} waiting, ${r.confirmed} confirmed, ${r.holding} still to send a photo`}};
+document.querySelectorAll('[data-do]').forEach(b=>b.onclick=async()=>{if(!cur)return;const c=cur,d=b.dataset.do;document.querySelectorAll('button').forEach(x=>x.disabled=true);
+  try{const r=await rpc('beta_check_do',{p_id:c.id,p_do:d,p_note:b.dataset.note||null});const ok={confirmed:`${c.name} is in, as Player ${c.display}.`,again:`${c.name} has 72 hours to send another. Email them so they know.`,reopened:`${c.name} was turned down and the spot is open again.`,lost:`${c.name} was turned down. The spot moves to the next wave.`,already_done:'Someone already decided that one.'}[r.status];if(r.status==='number_taken'){$('say').textContent=`Someone from season ${c.season} is already confirmed with number ${c.jersey}. Write to both of them before you decide.`;document.querySelectorAll('button').forEach(x=>x.disabled=false);return}if(!ok)throw 0;$('say').textContent=ok;cur=null;document.querySelectorAll('button').forEach(x=>x.disabled=false);await load()}
+  catch{$('say').textContent='That didn’t save. Try again.';document.querySelectorAll('button').forEach(x=>x.disabled=false)}});
+$('more').onclick=()=>{$('say').textContent='';acts('why')};$('nope').onclick=()=>{$('say').textContent='';$('sq').textContent=`Turn down ${cur.name}? They lose the hold on this spot. This can’t be undone.`;acts('sure')};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>acts('main'));
+load().catch(()=>empty('Can’t connect','Check your connection and refresh.'));setInterval(()=>document.hidden||load().catch(()=>{}),30000);
+}</script></body></html>

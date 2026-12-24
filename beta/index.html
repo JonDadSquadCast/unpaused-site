@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unpaused beta for past Beast Games contestants</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#140c10;--tile:#35252D;--pink:#FF2E88;--bone:#F8F2EA;--taupe:#C9B9AA;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--ink);color:var(--bone);font:500 17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+main{min-height:calc(100svh - 74px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stage{position:relative;overflow:hidden;display:grid;place-items:center;align-content:end;padding:32px 24px 17%;text-align:center}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#140c1066,#140c1000 30%,#140c1088 78%,#140c10dd),linear-gradient(90deg,#140c1000 75%,#140c10)}
+.brand{position:absolute;z-index:2;top:24px;left:28px;font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:.06em}
+.board{position:relative;z-index:2;display:flex;gap:8px;--tw:clamp(88px,10.5vw,158px)}
+.t{display:grid;place-items:center;position:relative;width:var(--tw);height:calc(var(--tw)*1.32);font-size:calc(var(--tw)*.98);background:var(--tile);border-radius:10px;font-weight:900;font-variation-settings:"wdth" 82;line-height:1;box-shadow:inset 0 1px #ffffff17,0 24px 50px -12px #000}
+.t::after{content:"";position:absolute;inset:50% 0 auto;height:3px;background:#0b0608}
+.t.f{animation:fl 110ms cubic-bezier(.5,0,.9,.5)}@keyframes fl{50%{transform:rotateX(-84deg);filter:brightness(.55)}}
+.left{position:relative;z-index:2;margin:20px 0 0;font-weight:850;font-size:clamp(24px,2.6vw,38px);line-height:1.1;text-shadow:0 2px 14px #000}
+.side{display:grid;align-content:center;gap:28px;padding:48px clamp(28px,5vw,80px);max-width:680px}
+h1{margin:0;font-weight:850;font-variation-settings:"wdth" 106;font-size:clamp(30px,3.5vw,50px);line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+.lamps{display:grid;grid-template-columns:repeat(25,1fr);gap:5px}
+.lamps i{aspect-ratio:1;border-radius:50%;background:#2b1e24;box-shadow:inset 0 0 0 1px #5d4550;transition:background .3s,box-shadow .3s}
+.lamps i.on{background:#ff70ae;box-shadow:0 0 9px #ff2e88aa}.lamps i.me{background:#fff;box-shadow:0 0 0 3px var(--pink),0 0 18px var(--pink)}
+ul{list-style:none;margin:0;padding:0}li{padding:12px 0;border-top:1px solid #ffffff1f;display:grid;grid-template-columns:112px 1fr;gap:16px}li b{font-weight:850;white-space:nowrap}li span{color:#e9dfd6}
+.act{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.go{border:0;border-radius:999px;min-height:60px;padding:0 32px;background:var(--pink);color:var(--ink);font-weight:850;font-size:19px;transition:transform .15s var(--out)}.go:active{transform:scale(.97)}
+.alt{background:none;border:0;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+label{display:block;font-weight:800;margin-bottom:8px}input{width:100%;min-height:56px;border-radius:14px;border:1.5px solid #8d7480;background:#21161b;color:var(--bone);font:600 17px Archivo;padding:0 18px}
+form{display:grid;gap:16px}p{margin:0;color:#e9dfd6}.num{font-weight:900;font-variation-settings:"wdth" 112;font-size:clamp(38px,4.6vw,66px);line-height:1;color:#ffb3d4;letter-spacing:.01em;white-space:nowrap}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:800;margin-bottom:8px;padding:0}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg label{margin:0;position:relative}.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;cursor:pointer}.seg span{display:grid;place-items:center;min-height:56px;border-radius:14px;border:1.5px solid #8d7480;background:#21161b;font-weight:700;white-space:nowrap}.seg input:checked+span{background:var(--bone);color:var(--ink);border-color:var(--bone)}.seg input:focus-visible+span{outline:3px solid var(--bone);outline-offset:3px}
+#err,.er{color:#ffb3d4;font-weight:700}#err:empty,.er:empty{display:none}.fine{font-size:14px;color:var(--taupe)}.fine a{color:inherit}
+[hidden]{display:none!important}
+.card{position:relative;z-index:2;width:clamp(210px,23vw,330px);aspect-ratio:4/5;margin-bottom:9%;border-radius:12px;overflow:hidden;background:#1b1116;box-shadow:0 0 0 1px #ffffff2e,0 40px 70px -18px #000,0 0 90px #ff2e8840;animation:drop .7s var(--out)}
+.card img{position:static;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.card b{position:absolute;inset:auto 0 0;padding:48px 16px 14px;text-align:left;background:linear-gradient(#140c1000,#140c10e6);font-weight:900;font-variation-settings:"wdth" 106;font-size:24px;line-height:1.1}
+@keyframes drop{from{opacity:0;transform:translateY(-34px) scale(1.04)}}
+.pick{display:grid;place-items:center;min-height:60px;border-radius:999px;border:1.5px solid #8d7480;background:#21161b;font-weight:800;cursor:pointer;margin:0}.pick:hover{border-color:var(--bone)}.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.pick:focus-within{outline:3px solid var(--bone);outline-offset:3px}
+.own{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;margin:0;font-weight:600;min-height:44px;cursor:pointer}.own input{width:24px;height:24px;min-height:0;margin:1px 0 0;accent-color:var(--pink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px}.go:disabled{opacity:.55;cursor:default}
+a.go{display:inline-grid;place-items:center;text-decoration:none}
+.pv{border-top:1px solid #ffffff1f;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--taupe);background:#0e080b}
+.pv button{min-height:44px;border-radius:10px;border:1px solid #6b525d;background:none;padding:0 14px;font-weight:700}.pv button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+@media(max-width:820px){main{display:block}.stage{height:40svh;min-height:300px;padding:20px 16px 8px}.stage::after{background:linear-gradient(180deg,#140c1055,#140c1000 40%,#140c10)}.brand{top:16px;left:20px}  .board{--tw:78px;gap:6px}.left{margin-top:12px}.side{padding:12px 20px 28px;gap:14px}.lamps{gap:4px}.card{width:auto;height:calc(40svh - 60px);min-height:240px;margin-bottom:0}li{grid-template-columns:92px 1fr;gap:10px;padding:8px 0;font-size:15px;line-height:1.3}.go{width:100%}.act{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><section class="stage"><img src="stage.jpg" alt="An empty spotlight waiting on a game show stage"><div class="brand">UNPAUSED</div><div class="board" id="board" aria-hidden="true"></div><div class="card" id="card" hidden><img id="pic" alt="The photo you picked"><b id="tag"></b></div><p class="left" id="left" role="status"></p></section>
+<section class="side"><h1 id="h"></h1><div class="lamps" id="lamps" role="img"></div>
+<div id="open"><ul><li><b>Who’s in</b><span>Seasons 1, 2 and 3. You’ll prove it with your official show photo</span></li><li><b>Keep it</b><span>5 full days, every week</span></li><li><b>One strike</b><span>Miss a week and the next 3 weeks are 6 days each</span></li><li><b>Miss again</b><span>You’re out, and the waiting list gets your spot</span></li></ul></div>
+<div class="act" id="act"><button class="go" id="claim">Claim my spot</button></div>
+<form id="f" hidden novalidate><fieldset><legend>Which season did you play?</legend><div class="seg"><label><input type="radio" name="season" id="s1" value="1"><span>Season 1</span></label><label><input type="radio" name="season" id="s2" value="2"><span>Season 2</span></label><label><input type="radio" name="season" id="s3" value="3"><span>Season 3</span></label></div></fieldset><div><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="err"></div><p id="err" role="alert"></p><button class="go" id="send">Hold my spot</button><p class="fine">We only email you about Unpaused and your spot. <a href="https://www.unpaused.io/privacy/">Privacy</a></p></form>
+<form id="pf" hidden novalidate><p id="pm"></p>
+<label class="pick"><input type="file" id="file" accept="image/*"><span id="pt">Choose your official photo</span></label>
+<div class="two"><div><label for="nm">Your name on the show</label><input id="nm" autocomplete="name" maxlength="60"></div><div><label for="jn">Number</label><input id="jn" inputmode="numeric" maxlength="4" placeholder="456"></div></div>
+<label class="own"><input type="checkbox" id="own"><span>I’m the person in this photo, and this was my number.</span></label>
+<p id="perr" role="alert" class="er"></p><button class="go" id="ps">Send my photo</button>
+<p class="fine">Only the Unpaused founders see it. We never post it, and we delete it within a week of confirming you. We keep your name, season and number, and how we checked them. <a href="https://www.unpaused.io/privacy/">Privacy</a>. Can’t find yours? Write to <a href="mailto:hello@wolheimstudios.com">hello@wolheimstudios.com</a>.</p></form>
+<div id="done" hidden><div class="num" id="num"></div><p id="msg" style="margin-top:14px"></p><p style="margin-top:22px" id="nx" hidden><a class="go" href="https://www.unpaused.io/preview/#join">Get my app code</a></p></div>
+<p class="fine">Unpaused is not affiliated with or endorsed by Beast Games.</p></section></main>
+<div id="pv" hidden></div>
+<script>{
+const LIVE=/(^|\.)unpaused\.io$/.test(location.hostname),TEST=new URLSearchParams(location.search).get('api')&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const API=TEST?'/rpc/':'https://ioaxwmuubgltjehboppt.supabase.co/rest/v1/rpc/',KEY='sb_publishable_WAl-rQvAj6VR040TG_iYjg_WrKuvQqp',REAL=LIVE||TEST;
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,zz=ms=>new Promise(r=>setTimeout(r,ms));
+const rpc=async(f,b={})=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw 0;return r.json()};
+let n=null,total=150,state='open',next={},mode='',run=0,ac;$('board').innerHTML='<span class="t"></span>'.repeat(3);
+const T=[...$('board').children];let L=[],order=[];
+const beep=(f,d,v)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=f>900?'square':'sine';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+addEventListener('pointerdown',()=>{try{ac??=new AudioContext();ac.resume()}catch{}},true);
+const flip=(v,quick)=>{const me=++run;[...String(v).padStart(3,'0')].forEach(async(c,i)=>{const t=T[i];if(t.textContent===c)return;let k=still?0:quick?1:4+i*2;await zz(still?0:i*60);for(;k>=0;k--){if(me!==run)return;t.textContent=(+c+k)%10;t.classList.remove('f');void t.offsetWidth;t.classList.add('f');beep(1900,.03,.03);await zz(105)}})};
+const lamps=me=>{if(L.length!==total){$('lamps').innerHTML='<i></i>'.repeat(total);L=[...$('lamps').children];const h=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)};order=L.map((_,i)=>i).sort((a,b)=>h(a)-h(b))}
+  const taken=total-n;order.forEach((x,i)=>{L[x].className=i<taken?(me&&i===taken-1?'me':'on'):''});$('lamps').setAttribute('aria-label',`${taken} of ${total} spots taken`)};
+const show=(...v)=>{for(const i of['open','act','f','pf','done'])$(i).hidden=!v.includes(i)};
+const day=d=>new Date(d).toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'America/New_York'});
+const nextLine=()=>next.spots?`Wave ${['','one','two','three'][next.wave]} brings at least ${next.spots} more spots${next.at?', opening '+day(next.at):''}.`:'';
+const form=m=>{mode=m;$('err').textContent='';$('send').textContent=m==='claim'?'Hold my spot':'Join the waiting list';show('f')};
+const view=()=>{if(mode==='done'||mode==='proof')return;const full=state!=='open';
+  if(state==='soon'){mode='';show('open')}else if(full&&mode!=='wait'||mode==='claim'&&full){form('wait')}else if(!full&&mode!=='claim'){mode='';show('open','act')}
+  $('h').textContent=mode==='claim'?'Past Beast Games contestants, any season':mode==='wait'?({full:'This wave is full. Get in line for the next one',soon:'Beast Games contestants: spots open soon',closed:'This wave has started. Get in line for the next one'})[state]:state==='soon'?'Beast Games contestants: spots open soon':'Past Beast Games contestants only'};
+const count=(v,me)=>{const q=n!==null&&Math.abs(n-v)<4;n=v;flip(v,q);lamps(me);$('left').textContent=`spots left of ${total}`};
+const finish=(h,big,msg)=>{mode='done';$('h').textContent=h;$('num').textContent=big;$('num').hidden=!big;$('msg').textContent=msg;show('done')};
+const keep={get:()=>{try{return localStorage.getItem('unp.beta')}catch{}},set:k=>{try{k?localStorage.setItem('unp.beta',k):localStorage.removeItem('unp.beta')}catch{}}};
+let key=(location.hash.match(/^#p=([0-9a-f]{48})$/)||[])[1]||(REAL?keep.get():null),shot=null;
+const AGAIN={blurry:'We couldn’t read that one. Send a sharper copy.',number:'We couldn’t see your number. Send the photo where it shows.',official:'That wasn’t the official show photo. Send the one the show took of you.',season:'That photo is from a different season than the one you picked. Write to us if you picked the wrong one.'};
+const until=d=>new Date(d).toLocaleString('en-US',{weekday:'long',hour:'numeric',minute:'2-digit'});
+const face=on=>{$('card').hidden=!on;$('board').hidden=on;$('left').hidden=on;$('lamps').hidden=on};
+const tag=()=>{const v=$('jn').value.trim();$('tag').textContent=[$('nm').value.trim(),v&&'No. '+v].filter(Boolean).join(', ')};
+const proof=r=>{mode='proof';if(r.key){key=r.key;REAL&&keep.set(key);history.replaceState(null,'',location.pathname+location.search+'#p='+key)}
+  $('h').textContent=r.note?'One more photo, Player '+r.display:'Player '+r.display+' is held for you';
+  $('pm').textContent=(r.note?AGAIN[r.note]+' ':`Send your official Beast Games season ${r.season} photo, the one with your number on it. `)+`You have until ${until(r.held_until)}. Bookmark this page to come back to it.`;
+  if(r.name)$('nm').value=r.name;if(r.jersey!=null)$('jn').value=r.jersey;show('pf')};
+const sent=r=>{keep.set(key);finish('Photo sent','PLAYER '+r.display,'A founder checks it by eye. While you wait, meet Ace and get the code that opens the app. Use the same email.');$('nx').hidden=false};
+const back=async()=>{if(!key)return false;const r=await rpc('beta_proof_me',{p_key:key});if(r.status==='gone'){keep.set(null);key=null;return false}
+  if(r.status==='held')proof(r);else if(r.status==='proof')sent(r);else{finish('You’re in','PLAYER '+r.display,'Your photo is confirmed and your spot is yours. Keep it with five full days a week.');$('nx').hidden=false}return true};
+const held=r=>{if(!r.key)r.key='0'.repeat(48);proof(r);beep(110,.5,.4);new Audio('onb.welcome.mp3').play().catch(()=>{})};
+// The picture is redrawn small before it leaves the phone, which also drops its location and other hidden details.
+const shrink=async f=>{const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);if(Math.min(c.width,c.height)<200)return 'small';
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);for(const q of[.86,.7,.5]){const d=c.toDataURL('image/jpeg',q);if(d.length<1.9e6)return d}return null}catch{return null}finally{URL.revokeObjectURL(u)}};
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('perr').textContent='';const d=await shrink(f);
+  if(!d||d==='small'){$('perr').textContent=d?'That picture is too small to read. Pick a bigger one.':'We can’t open that file. Pick a JPG or PNG.';return}
+  shot=d;$('pic').src=d;$('card').hidden=true;void $('card').offsetWidth;face(true);tag();$('pt').textContent='Pick a different photo';beep(220,.25,.15)};
+$('nm').oninput=$('jn').oninput=tag;
+$('pf').onsubmit=async e=>{e.preventDefault();const err=(m,i)=>{$('perr').textContent=m;i&&$(i).focus()},nm=$('nm').value.trim(),jn=$('jn').value.trim();
+  if(!shot)return err('Choose your official photo first.','file');if(nm.length<2)return err('Enter your name on the show.','nm');if(!/^\d{1,4}$/.test(jn))return err('Enter the number on your jersey, digits only.','jn');
+  if(!$('own').checked)return err('Tick the box to say the photo and number are yours.','own');
+  err('');$('ps').disabled=true;$('ps').textContent='Sending';let r;
+  try{r=REAL?await rpc('beta_proof_send',{p_key:key,p_name:nm,p_jersey:+jn,p_photo:shot.split(',')[1],p_mine:true}):{status:'proof'}}catch{r={status:'error'}}
+  $('ps').disabled=false;$('ps').textContent='Send my photo';
+  if(r.status==='proof'||r.status==='confirmed'){if(REAL)await back();else sent({display:$('h').textContent.match(/\d{4}/)?.[0]||'0037'});beep(660,.4,.2)}
+  else if(r.status==='gone'){keep.set(null);key=null;shot=null;mode='';history.replaceState(null,'',location.pathname+location.search);face(false);await load();view();$('left').textContent='Your 72 hours ran out. Claim again if spots are left'}
+  else err({bad_name:'Enter your name on the show.',bad_number:'Enter the number on your jersey, digits only.',not_stated:'Tick the box to say the photo and number are yours.',bad_photo:'We can’t read that file. Pick another copy.',too_many:'That’s ten photos. Write to hello@wolheimstudios.com and we’ll sort it out.'}[r.status]||'That didn’t send. Your photo is still here, so try again.')};
+const load=async me=>{try{const s=await rpc('beta_status');total=s.total;state=s.state;next={wave:s.next_wave,spots:s.next_spots,at:s.next_opens_at};if(s.left!==n||me)count(s.left,me);view()}catch{if(n===null){$('left').textContent='Can’t load the count. Check your connection';$('h').textContent='Past Beast Games contestants only';show('open');}}};
+$('claim').onclick=()=>{form('claim');view();$('s1').focus()};
+$('f').onsubmit=async e=>{e.preventDefault();const season=+(document.querySelector('[name=season]:checked')?.value||0),em=$('em').value.trim(),err=(m,i)=>{$('err').textContent=m;i&&$(i).focus()};
+  if(!season)return err('Pick the season you played.','s1');if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em))return err('Enter an email like you@example.com.','em');
+  err('');$('send').disabled=true;let r;
+  try{r=REAL?await rpc(mode==='claim'?'claim_beta_spot':'join_beta_list',mode==='claim'?{p_email:em,p_season:season,p_key:new URLSearchParams(location.search).get('k')||''}:{p_email:em,p_season:season}):mode==='claim'?{status:'held',display:String(154-n).padStart(4,'0'),held_until:Date.now()+72*36e5}:{status:'joined',place:212}}catch{r={status:'error'}}
+  $('send').disabled=false;
+  if(r.status==='held'){if(REAL)await load(true);else count(n-1,true);held({...r,season})}
+  else if(r.status==='joined'){finish('You’re on the waiting list',`${r.place.toLocaleString('en-US')}${(x=>x%100>10&&x%100<14?'th':['th','st','nd','rd'][x%10]||'th')(r.place)} in line`,`There’s no limit on the list. Spots open in order, and every spot lost in this wave is added to the next. ${nextLine()}`);beep(660,.4,.2)}
+  else if(r.status==='exists')finish('You’re already in',"",mode==='claim'?'This email already holds a spot. Open the page you bookmarked to send your photo, or write to hello@wolheimstudios.com for a new link.':'This email already has a place. We’ll email you when it’s your turn.');
+  else if(r.status==='soon'){await load()}else if(['full','closed'].includes(r.status)){await load();err('That was the last spot. Join the waiting list for the next wave.')}
+  else if(r.status==='use_list'){form('wait');$('h').textContent='Get back in line';err('You lost your spot in this wave. Join the waiting list to return.')}
+  else err({need_link:'You need your private invitation link to claim a spot. Open the link we sent you.',slow_down:'Too many sign-ups from this connection. Try again in an hour.',bad_email:'Enter an email like you@example.com.'}[r.status]||'That didn’t go through. Try again.')};
+if(REAL){$('pv').hidden=true;document.querySelector('main').style.minHeight='100svh';back().catch(()=>false).then(()=>load());setInterval(()=>document.hidden||mode==='done'||mode==='proof'||load(),15000)}
+else{const set=v=>{mode='';shot=null;face(false);$('nx').hidden=true;state=v?'open':'full';next={wave:2,spots:350,at:'2027-02-08T17:00:00Z'};count(v);view();document.querySelectorAll('.pv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===v))};document.querySelectorAll('.pv button').forEach(b=>b.onclick=()=>set(+b.dataset.n));set(117)}
+}</script></body></html>
