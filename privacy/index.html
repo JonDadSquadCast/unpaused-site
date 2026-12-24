@@ -30,23 +30,38 @@ a{color:var(--pink)}
 <p>Unpaused is made by Wolheim Studios LLC (“we”).</p>
 
 <h2>The short version</h2>
-<p>In the beta app, everything you enter stays on your iPhone. We do not run accounts, ads, analytics or tracking, and we do not sell or share your information.</p>
+<p>Your recordings, your journal and anything read from Apple Health stay on your iPhone. Your progress is saved to your account on our server, so a new phone can bring it back. A few features send your words, your voice, your name or a picture to be read or answered, and they are listed below. We run no ads and no advertising trackers. Today we sell no player information, and we would ask you before that ever changed.</p>
 
-<h2>What the app stores on your phone</h2>
+<h2>What stays on your phone</h2>
 <ul>
-<li>Your first name or nickname, and the kinds of shows you picked</li>
-<li>Your daily answers, points, streak and training results</li>
-<li>Your journal entries, opening line and self-ratings</li>
-<li>Any practice tape you record</li>
-<li>What you say when you tap “Say it”: the recording, the words your phone heard, and your pace, filler-word and hedge counts for your last 30 takes</li>
+<li>Your recordings: practice tapes, Confessionals and “Say it” takes</li>
+<li>Your journal entries</li>
+<li>Your heart rate, workouts, sleep and anything else read from Apple Health</li>
+<li>Your answer to the breathwork health check, and what you ask Ace to keep out of your body training</li>
 </ul>
-<p>None of this is uploaded to Unpaused.</p>
+<p>Recordings may also be in your own phone backup, like your photos. The words you say or type stay on your phone too, unless you use one of the features below that sends them.</p>
+
+<h2>Your account</h2>
+<p>When you enter your invitation code, the app looks up the first name, player number, character and top three you gave on unpaused.io. From then on, a copy of your progress is saved with your player number: rank, points, streak, daily answers and scores, training done, lessons, badges, the shows you picked, casting calls you locked in, breathwork sittings, and Ace's notes on your delivery (counts and scores, not your words). The score, date and game of each Confessional are part of it. The recording and the words are not.</p>
+<p>Each day you open the app, our server counts it against your player number, with the app version and how much live talk time you used. If the app hits an error, it sends the error message, where in the app it happened, the app version and your player number.</p>
+
+<h2>What other players can see</h2>
+<p>Your squad sees your first name, player number, character, rank, points this week, whether you were in today and your Live Show score. Players in your weekly leaderboard room see your standing and can open your badges. If you link Discord, we keep your Discord account's ID next to your player number, and what you write there is on Discord under its own terms.</p>
+
+<h2>Features that send your words, your voice or a picture</h2>
+<ul>
+<li><b>Ace's written notes.</b> If you say yes, the words of a take go to our server and are read by an AI model from Anthropic. That yes covers practice takes and Confessionals until you turn it off in the Booth. The recording is never sent.</li>
+<li><b>“Say it your way.”</b> Your words go to our server and are read by an AI model from Anthropic.</li>
+<li><b>Casting Tape Coach.</b> Six small still pictures from your tape, and the words you said, go to our server and are read by an AI model from Anthropic. The video is not sent.</li>
+<li><b>Proof of an application.</b> The screenshot you choose goes to our server and is read by an AI model from Anthropic. If that cannot settle it, a founder looks at it. We delete our copy once it is decided, and keep the result and a code made from the picture so it cannot be used twice.</li>
+<li><b>Talk to Ace.</b> While a call is open, your voice goes to our voice provider, ElevenLabs, and an AI model from Anthropic writes Ace's replies. Your first name and top three are sent too. “Coach this take” sends the words of that take the same way.</li>
+<li><b>Ace saying your name.</b> Your first name goes to our server and to ElevenLabs to be spoken in Ace's voice. We keep that short recording so it does not have to be made twice.</li>
+</ul>
+<p>Our server does not keep the words or the tape pictures you send this way. Anthropic and ElevenLabs handle them for us under their own terms and can hold them for a time. Anthropic's standard is up to 30 days, or longer if its safety systems flag something.</p>
+<p>Our server and database are run by Supabase.</p>
 
 <h2>Camera, microphone and speech recognition</h2>
-<p>The app asks for camera and microphone access only when you choose to record a practice tape, and for microphone and speech recognition access only when you tap “Say it” to answer out loud. Tapes and “Say it” recordings are saved on your phone and never uploaded to Unpaused.</p>
-<p>“Say it” uses your iPhone's speech recognition to turn what you say into text. The app asks your iPhone to do this on the device. On an iPhone that cannot, Apple's speech recognition service processes the audio under Apple's privacy policy. Unpaused does not receive it either way. The app does not read your photo library.</p>
-<p>If you choose a guided start with Ace's voice on, Ace says your first name out loud. To do that, the app sends your first name as text to our voice provider, ElevenLabs, which turns it into speech. It is used for that line only, and Unpaused does not keep it. Choose “I'll go on my own” or switch Ace's voice off and your name is not sent.</p>
-<p>You can turn any of these off at any time in your iPhone's Settings.</p>
+<p>The app uses your camera and microphone only when you record, answer out loud or talk to Ace. Your iPhone turns what you say into text on the device. On an iPhone that cannot, Apple's speech recognition service processes the audio under Apple's privacy policy, and Unpaused does not receive it. The app only sees a photo you pick yourself. You can turn any of these off at any time in your iPhone's Settings.</p>
 
 <h2>The waitlist on unpaused.io</h2>
 <p>If you take the character quiz on unpaused.io and claim a player number, we store your first name, your email address, your quiz result and answers, and the player number we give you. We also keep a one-way scrambled form of your internet address for an hour-by-hour limit on sign-ups, so one connection can't flood the list; it can't be turned back into your address. This is kept in our database at Supabase, in the United States. We use your email only to tell you about Unpaused and your invite, and we never sell it. Those emails are sent for us by Resend, which receives your email address and what the email says. Your player number stays yours: we never give it to anyone else, even if you leave. To be removed from the list, reply to any email we send you, or use the contact below, and we will delete your entry.</p>
@@ -55,19 +70,19 @@ a{color:var(--pink)}
 
 <h2>The beta for past Beast Games contestants</h2>
 <p>If you claim a beta spot on unpaused.io, we store your email address and the season you played. To confirm you were on the show, we ask for your official show photo, the name you used on the show and your number, and we ask you to confirm that they are yours. The page makes the picture smaller on your device before sending it, which removes hidden details such as where it was taken. We use the photo only for this check. The Unpaused founders look at it themselves, we do not use face recognition, and we do not post it. We delete it within a week of confirming you, and straight away if we turn it down or ask for another one.</p>
-<p>We keep a record of the check after the photo is gone: your name, season and number, how and when your number was confirmed, which founder confirmed it, and a code made from the file that shows whether the same picture was sent twice. It lets us compare player numbers later and keep one person to one account. If you join the beta waiting list, we store your email address and season. To ask for any of this to be deleted, use the contact below.</p>
+<p>We keep a record of the check after the photo is gone: your name, season and number, how and when your number was confirmed, which founder confirmed it, and a code made from the file that shows whether the same picture was sent twice. It lets us compare player numbers later and keep one person to one account. If you join the beta waiting list, we store your email address and season. As with the waitlist above, we also keep a one-way scrambled form of your internet address, to limit repeat sign-ups. To ask for any of this to be deleted, use the contact below.</p>
 
 <h2>TestFlight feedback</h2>
 <p>If you send a screenshot or comment through TestFlight, Apple passes it to the Unpaused team, along with basic device details Apple includes, so we can improve the app. Apple's handling of TestFlight data is described in <a href="https://www.apple.com/legal/privacy/data/en/test-flight/">Apple's TestFlight privacy notice</a>.</p>
 
 <h2>Deleting your data</h2>
-<p>Open your Player card and choose "Start over on this phone", or delete the app. Either one erases everything the app stored.</p>
+<p>“Start over” on your Player card, or deleting the app, erases what the app stored on your phone. Your saved account stays on our server so your invitation code can bring it back. To have the account, your leaderboard entries and your daily counts deleted too, email <a href="mailto:hello@wolheimstudios.com">hello@wolheimstudios.com</a> with your player number.</p>
 
 <h2>Age</h2>
 <p>The beta is for people 18 and older.</p>
 
 <h2>Changes</h2>
-<p>Later versions may add features such as shared squads and leaderboards that need a server. Before any data leaves your phone, we will update this notice and tell you in the app.</p>
+<p>When the app starts handling your information in a new way, we will update this notice.</p>
 
 <h2>Contact</h2>
 <p>Questions about privacy: ask in the beta Discord or reply to your beta invitation.</p>
