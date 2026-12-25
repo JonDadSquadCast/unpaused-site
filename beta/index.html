@@ -15,6 +15,7 @@ main{min-height:calc(100svh - 74px);display:grid;grid-template-columns:minmax(0,
 .t{display:grid;place-items:center;position:relative;width:var(--tw);height:calc(var(--tw)*1.32);font-size:calc(var(--tw)*.98);background:var(--tile);border-radius:10px;font-weight:900;font-variation-settings:"wdth" 82;line-height:1;box-shadow:inset 0 1px #ffffff17,0 24px 50px -12px #000}
 .t::after{content:"";position:absolute;inset:50% 0 auto;height:3px;background:#0b0608}
 .t.f{animation:fl 110ms cubic-bezier(.5,0,.9,.5)}@keyframes fl{50%{transform:rotateX(-84deg);filter:brightness(.55)}}
+.code{--tw:clamp(74px,8.4vw,126px)}.code .t{background:var(--bone);color:var(--ink)}.code .t::after{background:#140c1055}
 .left{position:relative;z-index:2;margin:20px 0 0;font-weight:850;font-size:clamp(24px,2.6vw,38px);line-height:1.1;text-shadow:0 2px 14px #000}
 .side{display:grid;align-content:center;gap:28px;padding:48px clamp(28px,5vw,80px);max-width:680px}
 h1{margin:0;font-weight:850;font-variation-settings:"wdth" 106;font-size:clamp(30px,3.5vw,50px);line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
@@ -39,25 +40,34 @@ fieldset{border:0;margin:0;padding:0}legend{font-weight:800;margin-bottom:8px;pa
 @keyframes drop{from{opacity:0;transform:translateY(-34px) scale(1.04)}}
 .pick{display:grid;place-items:center;min-height:60px;border-radius:999px;border:1.5px solid #8d7480;background:#21161b;font-weight:800;cursor:pointer;margin:0}.pick:hover{border-color:var(--bone)}.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.pick:focus-within{outline:3px solid var(--bone);outline-offset:3px}
 .own{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;margin:0;font-weight:600;min-height:44px;cursor:pointer}.own input{width:24px;height:24px;min-height:0;margin:1px 0 0;accent-color:var(--pink)}
+.st{display:grid;gap:16px}.st .cd{font-weight:900;color:#ffb3d4;font-size:1.25em;letter-spacing:.04em}.or{gap:2px 22px}.bk{justify-self:start;color:var(--taupe)}@media(max-width:820px){.or{justify-content:flex-start}}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:12px}.go:disabled{opacity:.55;cursor:default}
 a.go{display:inline-grid;place-items:center;text-decoration:none}
 .pv{border-top:1px solid #ffffff1f;padding:14px 24px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--taupe);background:#0e080b}
 .pv button{min-height:44px;border-radius:10px;border:1px solid #6b525d;background:none;padding:0 14px;font-weight:700}.pv button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
-@media(max-width:820px){main{display:block}.stage{height:40svh;min-height:300px;padding:20px 16px 8px}.stage::after{background:linear-gradient(180deg,#140c1055,#140c1000 40%,#140c10)}.brand{top:16px;left:20px}  .board{--tw:78px;gap:6px}.left{margin-top:12px}.side{padding:12px 20px 28px;gap:14px}.lamps{gap:4px}.card{width:auto;height:calc(40svh - 60px);min-height:240px;margin-bottom:0}li{grid-template-columns:92px 1fr;gap:10px;padding:8px 0;font-size:15px;line-height:1.3}.go{width:100%}.act{justify-content:center}}
+@media(max-width:820px){main{display:block}.stage{height:40svh;min-height:300px;padding:20px 16px 8px}.stage::after{background:linear-gradient(180deg,#140c1055,#140c1000 40%,#140c10)}.brand{top:16px;left:20px}  .board{--tw:78px;gap:6px}.code{--tw:68px}.left{margin-top:12px}.side{padding:12px 20px 28px;gap:14px}.lamps{gap:4px}.card{width:auto;height:calc(40svh - 60px);min-height:240px;margin-bottom:0}li{grid-template-columns:92px 1fr;gap:10px;padding:8px 0;font-size:15px;line-height:1.3}.go{width:100%}.act{justify-content:center}}
 @media(max-width:820px){.w .stage>img{object-position:50% 88%}.w .stage::after{background:linear-gradient(180deg,#140c1066,#140c1000 35%,#140c1000 72%,#140c10)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<main><section class="stage"><img src="stage.jpg" alt="An empty spotlight waiting on a game show stage"><div class="brand">UNPAUSED</div><div class="board" id="board" aria-hidden="true"></div><div class="card" id="card" hidden><img id="pic" alt="The photo you picked"><b id="tag"></b></div><p class="left" id="left" role="status"></p></section>
+<main><section class="stage"><img src="stage.jpg" alt="An empty spotlight waiting on a game show stage"><div class="brand">UNPAUSED</div><div class="board" id="board" aria-hidden="true"></div><div class="board code" id="code" role="img" hidden></div><div class="card" id="card" hidden><img id="pic" alt="The photo you picked"><b id="tag"></b></div><p class="left" id="left" role="status"></p></section>
 <section class="side"><h1 id="h"></h1><div class="lamps" id="lamps" role="img"></div>
-<div id="open"><p class="lead">You know how this works. 150 start, players get eliminated, and the ones who keep showing up stay.</p><ul><li><b>Who’s in</b><span>Seasons 1, 2 and 3. You’ll prove it with your official show photo</span></li><li><b>Keep it</b><span>5 full days, every week</span></li><li><b>One strike</b><span>Miss a week and the next 3 weeks are 6 days each</span></li><li><b>Miss again</b><span>You’re eliminated, and an alternate takes your seat</span></li></ul></div>
+<div id="open"><p class="lead">You know how this works. 150 start, players get eliminated, and the ones who keep showing up stay.</p><ul><li><b>Who’s in</b><span>Seasons 1, 2 and 3. You’ll prove it with your official show photo</span></li><li><b>Keep it</b><span>5 full days, every week, all in the app</span></li><li><b>One strike</b><span>Miss a week and the next 3 weeks are 6 days each</span></li><li><b>Miss again</b><span>You’re eliminated, and an alternate takes your seat</span></li></ul></div>
 <div class="act" id="act"><button class="go" id="claim">Claim my spot</button></div>
 <form id="f" hidden novalidate><div id="why" hidden><p class="lead">This is a competition. Players train five full days a week, and after one strike, the next miss eliminates them. Not everyone is ready for that yet. Their seats go to alternates.</p><ul><li><b>Eliminated</b><span>A player misses again and loses their spot</span></li><li><b>Seat opens</b><span>Their team is a player short, and the seat goes into the next wave</span></li><li><b>Your turn</b><span>Alternates come in by place in line, so join early</span></li></ul></div><fieldset><legend>Which season did you play?</legend><div class="seg"><label><input type="radio" name="season" id="s1" value="1"><span>Season 1</span></label><label><input type="radio" name="season" id="s2" value="2"><span>Season 2</span></label><label><input type="radio" name="season" id="s3" value="3"><span>Season 3</span></label></div></fieldset><div><label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="err"></div><p id="err" role="alert"></p><button class="go" id="send">Hold my spot</button><p class="fine">We only email you about Unpaused and your spot. <a href="https://www.unpaused.io/privacy/">Privacy</a></p></form>
-<form id="pf" hidden novalidate><p id="pm"></p>
+<form id="pf" hidden novalidate><p id="pm"></p><div id="st1" class="st">
 <label class="pick"><input type="file" id="file" accept="image/*"><span id="pt">Choose your official photo</span></label>
 <div class="two"><div><label for="nm">Your name on the show</label><input id="nm" autocomplete="name" maxlength="60"></div><div><label for="jn">Number</label><input id="jn" inputmode="numeric" maxlength="4" placeholder="456"></div></div>
 <label class="own"><input type="checkbox" id="own"><span>I’m the person in this photo, and this was my number.</span></label>
-<p id="perr" role="alert" class="er"></p><button class="go" id="ps">Send my photo</button>
-<p class="fine">Only the Unpaused founders see it. We never post it, and we delete it within a week of confirming you. We keep your name, season and number, and how we checked them. <a href="https://www.unpaused.io/privacy/">Privacy</a>. Can’t find yours? Write to <a href="mailto:hello@wolheimstudios.com">hello@wolheimstudios.com</a>.</p></form>
+<p id="perr" role="alert" class="er"></p><button class="go" id="nxt" type="button">Next</button></div>
+<div id="st2" class="st" hidden>
+<div id="w-code" class="st"><p>Write <b class="cd"></b> big on paper. Take a photo of yourself holding it, with your jersey on if you still have it.</p></div>
+<div id="w-email" class="st" hidden><p>Send a screenshot of an email you got from the show’s casting team. Cover everything except who sent it and the date.</p></div>
+<label class="pick" id="p2"><input type="file" id="file2" accept="image/*"><span id="pt2">Add the photo</span></label>
+<div id="w-moment" hidden><label for="mo">Where can we see you with your number?</label><input id="mo" maxlength="300" placeholder="Season 1, episode 3, about 14:20, front row"></div>
+<p id="perr2" role="alert" class="er"></p><button class="go" id="ps">Send my proof</button>
+<div class="act or" id="or"><button type="button" class="alt" data-w="code">Use a photo from today</button><button type="button" class="alt" data-w="email">Use a casting email</button><button type="button" class="alt" data-w="moment">Use my moment on the show</button></div>
+<button type="button" class="alt bk" id="bk">Back</button></div>
+<p class="fine">Only the Unpaused founders see what you send. We never post it, and we delete the pictures within a week of confirming you. We keep your name, season and number, and how we checked them. <a href="https://www.unpaused.io/privacy/">Privacy</a>. Can’t find yours? Write to <a href="mailto:hello@wolheimstudios.com">hello@wolheimstudios.com</a>.</p></form>
 <div id="done" hidden><div class="num" id="num"></div><p id="msg" style="margin-top:14px"></p><p style="margin-top:22px" id="nx" hidden><a class="go" href="https://www.unpaused.io/preview/#join">Get my app code</a></p></div>
 <p class="fine">Unpaused is not affiliated with or endorsed by Beast Games.</p></section></main>
 <div id="pv" hidden></div>
@@ -84,16 +94,22 @@ const view=()=>{if(mode==='done'||mode==='proof')return;const full=state!=='open
 const count=(v,me)=>{const q=n!==null&&Math.abs(n-v)<4;n=v;flip(v,q);lamps(me);$('left').textContent=`spots left of ${total}`};
 const finish=(h,big,msg)=>{mode='done';$('h').textContent=h;$('num').textContent=big;$('num').hidden=!big;$('msg').textContent=msg;show('done')};
 const keep={get:()=>{try{return localStorage.getItem('unp.beta')}catch{}},set:k=>{try{k?localStorage.setItem('unp.beta',k):localStorage.removeItem('unp.beta')}catch{}}};
-let key=(location.hash.match(/^#p=([0-9a-f]{48})$/)||[])[1]||(REAL?keep.get():null),shot=null;
-const AGAIN={blurry:'We couldn’t read that one. Send a sharper copy.',number:'We couldn’t see your number. Send the photo where it shows.',official:'That wasn’t the official show photo. Send the one the show took of you.',season:'That photo is from a different season than the one you picked. Write to us if you picked the wrong one.'};
+let key=(location.hash.match(/^#p=([0-9a-f]{48})$/)||[])[1]||(REAL?keep.get():null),shot=null,shot2=null,way='code',code='';
+const AGAIN={blurry:'We couldn’t read that one. Send a sharper copy.',number:'We couldn’t see your number. Send the photo where it shows.',official:'That wasn’t the official show photo. Send the one the show took of you.',code:'We couldn’t see the code on your page. Send a new photo holding it.',proof:'Your second proof didn’t show that it’s you. Try a photo from today with the code.',season:'That photo is from a different season than the one you picked. Write to us if you picked the wrong one.'};
 const until=d=>new Date(d).toLocaleString('en-US',{weekday:'long',hour:'numeric',minute:'2-digit'});
-const face=on=>{$('card').hidden=!on;$('board').hidden=on;$('left').hidden=on;$('lamps').hidden=on};
+const face=on=>{$('card').hidden=!on;$('code').hidden=true;$('board').hidden=on;$('left').hidden=on;$('lamps').hidden=on};
 const tag=()=>{const v=$('jn').value.trim();$('tag').textContent=[$('nm').value.trim(),v&&'No. '+v].filter(Boolean).join(', ')};
-const proof=r=>{mode='proof';if(r.key){key=r.key;REAL&&keep.set(key);history.replaceState(null,'',location.pathname+location.search+'#p='+key)}
+$('code').innerHTML='<span class="t"></span>'.repeat(4);
+const flipCode=async()=>{const t=[...$('code').children];$('code').setAttribute('aria-label','Your code is '+[...code].join(' '));t.forEach(async(x,i)=>{for(let k=still?0:3+i*2;k>=0;k--){x.textContent=(+code[i]+k)%10;x.classList.remove('f');void x.offsetWidth;x.classList.add('f');if(k){beep(1900,.03,.03);await zz(105)}}})};
+const pick=w=>{way=w;shot2=null;$('perr2').textContent='';for(const i of['code','email','moment'])$('w-'+i).hidden=i!==w;$('p2').hidden=w==='moment';$('pt2').textContent=w==='email'?'Choose the screenshot':'Add the photo';
+  document.querySelectorAll('#or [data-w]').forEach(b=>b.hidden=b.dataset.w===w);const c=w==='code';if(c){$('card').hidden=true;$('code').hidden=false;$('board').hidden=$('lamps').hidden=true;$('left').hidden=false;$('left').textContent='your code';flipCode()}else{face(true);$('pic').src=shot;tag()}
+  $('h').textContent={code:'Now a photo from today',email:'Now a casting email',moment:'Now your moment on the show'}[w]};
+const step=v=>{$('st1').hidden=v!==1;$('st2').hidden=v!==2;$('pm').hidden=v!==1;if(v===2)pick('code');else{$('h').textContent=$('pf').dataset.h;if(shot){$('pic').src=shot;face(true);tag()}}scrollTo({top:0,behavior:still?'auto':'smooth'})};
+const proof=r=>{mode='proof';code=r.code||'7402';shot2=null;if(r.key){key=r.key;REAL&&keep.set(key);history.replaceState(null,'',location.pathname+location.search+'#p='+key)}
   $('h').textContent=r.note?'One more photo, Player '+r.display:'Player '+r.display+' is held for you';
   $('pm').textContent=(r.note?AGAIN[r.note]+' ':`Send your official Beast Games season ${r.season} photo, the one with your number on it. `)+`You have until ${until(r.held_until)}. Bookmark this page to come back to it.`;
-  if(r.name)$('nm').value=r.name;if(r.jersey!=null)$('jn').value=r.jersey;show('pf')};
-const sent=r=>{keep.set(key);finish('Photo sent','PLAYER '+r.display,'A founder checks it by eye. While you wait, meet Ace and get the code that opens the app. Use the same email.');$('nx').hidden=false};
+  if(r.name)$('nm').value=r.name;if(r.jersey!=null)$('jn').value=r.jersey;$('pf').dataset.h=$('h').textContent;document.querySelectorAll('.cd').forEach(x=>x.textContent=code);show('pf');step(1)};
+const sent=r=>{keep.set(key);finish('Proof sent','PLAYER '+r.display,'A founder checks it by eye. While you wait, meet Ace and get the code that opens the app. Use the same email.');$('nx').hidden=false};
 const back=async()=>{if(!key)return false;const r=await rpc('beta_proof_me',{p_key:key});if(r.status==='gone'){keep.set(null);key=null;return false}
   if(r.status==='held')proof(r);else if(r.status==='proof')sent(r);else{finish('You’re in','PLAYER '+r.display,'Your photo is confirmed and your spot is yours. Keep it with five full days a week.');$('nx').hidden=false}return true};
 const held=r=>{if(!r.key)r.key='0'.repeat(48);proof(r);beep(110,.5,.4);new Audio('onb.welcome.mp3').play().catch(()=>{})};
@@ -104,15 +120,23 @@ $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
   if(!d||d==='small'){$('perr').textContent=d?'That picture is too small to read. Pick a bigger one.':'We can’t open that file. Pick a JPG or PNG.';return}
   shot=d;$('pic').src=d;$('card').hidden=true;void $('card').offsetWidth;face(true);tag();$('pt').textContent='Pick a different photo';beep(220,.25,.15)};
 $('nm').oninput=$('jn').oninput=tag;
-$('pf').onsubmit=async e=>{e.preventDefault();const err=(m,i)=>{$('perr').textContent=m;i&&$(i).focus()},nm=$('nm').value.trim(),jn=$('jn').value.trim();
+$('file2').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('perr2').textContent='';const d=await shrink(f);
+  if(!d||d==='small'){$('perr2').textContent=d?'That picture is too small to read. Pick a bigger one.':'We can’t open that file. Pick a JPG or PNG.';return}
+  if(d===shot){$('perr2').textContent='That’s your official photo again. This one has to be new.';return}
+  shot2=d;$('pic').src=d;face(true);$('tag').textContent=way==='code'?'Your code: '+code:'Casting email';$('pt2').textContent='Pick a different one';beep(220,.25,.15)};
+document.querySelectorAll('#or [data-w]').forEach(b=>b.onclick=()=>pick(b.dataset.w));$('bk').onclick=()=>step(1);
+$('nxt').onclick=()=>{const err=(m,i)=>{$('perr').textContent=m;i&&$(i).focus()},nm=$('nm').value.trim(),jn=$('jn').value.trim();
   if(!shot)return err('Choose your official photo first.','file');if(nm.length<2)return err('Enter your name on the show.','nm');if(!/^\d{1,4}$/.test(jn))return err('Enter the number on your jersey, digits only.','jn');
   if(!$('own').checked)return err('Tick the box to say the photo and number are yours.','own');
+  err('');step(2)};
+$('pf').onsubmit=async e=>{e.preventDefault();if($('st2').hidden)return $('nxt').click();const err=(m,i)=>{$('perr2').textContent=m;i&&$(i).focus()},nm=$('nm').value.trim(),jn=$('jn').value.trim(),mo=$('mo').value.trim();
+  if(way==='moment'?mo.length<8:!shot2)return err({code:'Add the photo of you holding the code.',email:'Choose the screenshot first.',moment:'Tell us the episode and roughly when.'}[way],way==='moment'?'mo':'file2');
   err('');$('ps').disabled=true;$('ps').textContent='Sending';let r;
-  try{r=REAL?await rpc('beta_proof_send',{p_key:key,p_name:nm,p_jersey:+jn,p_photo:shot.split(',')[1],p_mine:true}):{status:'proof'}}catch{r={status:'error'}}
-  $('ps').disabled=false;$('ps').textContent='Send my photo';
+  try{r=REAL?await rpc('beta_proof_send',{p_key:key,p_name:nm,p_jersey:+jn,p_photo:shot.split(',')[1],p_mine:true,p_way:way,p_photo2:way==='moment'?null:shot2.split(',')[1],p_moment:way==='moment'?mo:null}):{status:'proof'}}catch{r={status:'error'}}
+  $('ps').disabled=false;$('ps').textContent='Send my proof';
   if(r.status==='proof'||r.status==='confirmed'){if(REAL)await back();else sent({display:$('h').textContent.match(/\d{4}/)?.[0]||'0037'});beep(660,.4,.2)}
   else if(r.status==='gone'){keep.set(null);key=null;shot=null;mode='';history.replaceState(null,'',location.pathname+location.search);face(false);await load();view();$('left').textContent='Your 72 hours ran out. Claim again if spots are left'}
-  else err({bad_name:'Enter your name on the show.',bad_number:'Enter the number on your jersey, digits only.',not_stated:'Tick the box to say the photo and number are yours.',bad_photo:'We can’t read that file. Pick another copy.',too_many:'That’s ten photos. Write to hello@wolheimstudios.com and we’ll sort it out.'}[r.status]||'That didn’t send. Your photo is still here, so try again.')};
+  else err({bad_name:'Enter your name on the show.',bad_number:'Enter the number on your jersey, digits only.',not_stated:'Tick the box to say the photo and number are yours.',bad_photo:'We can’t read your official photo. Go back and pick another copy.',bad_photo2:'We can’t read that file. Pick another copy.',bad_moment:'Tell us the episode and roughly when.',too_many:'That’s ten photos. Write to hello@wolheimstudios.com and we’ll sort it out.'}[r.status]||'That didn’t send. Everything is still here, so try again.')};
 const load=async me=>{try{const s=await rpc('beta_status');total=s.total;state=s.state;next={wave:s.next_wave,spots:s.next_spots,at:s.next_opens_at};if(s.left!==n||me)count(s.left,me);view()}catch{if(n===null){$('left').textContent='Can’t load the count. Check your connection';$('h').textContent='Past Beast Games contestants only';show('open');}}};
 $('claim').onclick=()=>{form('claim');view();$('s1').focus()};
 $('f').onsubmit=async e=>{e.preventDefault();const season=+(document.querySelector('[name=season]:checked')?.value||0),em=$('em').value.trim(),err=(m,i)=>{$('err').textContent=m;i&&$(i).focus()};
@@ -125,7 +149,7 @@ $('f').onsubmit=async e=>{e.preventDefault();const season=+(document.querySelect
   else if(r.status==='exists')finish('You’re already in',"",mode==='claim'?'This email already holds a spot. Open the page you bookmarked to send your photo, or write to hello@wolheimstudios.com for a new link.':'This email already has a place. We’ll email you when it’s your turn.');
   else if(r.status==='soon'){await load()}else if(['full','closed'].includes(r.status)){await load();err('That was the last spot. Become an alternate for the next wave.')}
   else if(r.status==='use_list'){form('wait');$('h').textContent='Get back in line';err('You were eliminated from this wave. Become an alternate to return.')}
-  else err({need_link:'You need your private invitation link to claim a spot. Open the link we sent you.',slow_down:'Too many sign-ups from this connection. Try again in an hour.',bad_email:'Enter an email like you@example.com.'}[r.status]||'That didn’t go through. Try again.')};
+  else err({need_link:'You need your private invitation link to claim a spot. Open the link we sent you.',other_email:'This invitation is for a different email. Use the address we sent it to.',slow_down:'Too many sign-ups from this connection. Try again in an hour.',bad_email:'Enter an email like you@example.com.'}[r.status]||'That didn’t go through. Try again.')};
 if(REAL){$('pv').hidden=true;document.querySelector('main').style.minHeight='100svh';back().catch(()=>false).then(()=>load());setInterval(()=>document.hidden||mode==='done'||mode==='proof'||load(),15000)}
 else{const set=v=>{mode='';shot=null;face(false);$('nx').hidden=true;state=v?'open':'full';next={wave:2,spots:350,at:'2027-02-08T17:00:00Z'};count(v);view();document.querySelectorAll('.pv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===v))};document.querySelectorAll('.pv button').forEach(b=>b.onclick=()=>set(+b.dataset.n));set(117)}
 }</script></body></html>
