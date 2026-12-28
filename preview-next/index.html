@@ -54,6 +54,7 @@ button{font:inherit;color:inherit}
 .press>p:not(.mline){font-size:15px}
 .cold{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none}
 .cold.on{opacity:1;pointer-events:auto}
+#coldBoard{width:min(92vw,1180px)}
 .cold .dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(15,8,11,.55),rgba(9,4,7,.94) 70%);opacity:0;transition:opacity .35s;z-index:1;pointer-events:none}
 .cold.dark .dim{opacity:1}.cold.dark .beam{opacity:0;transition:opacity .25s}
 #acev{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;transition:opacity .4s;pointer-events:none}
@@ -323,7 +324,6 @@ footer a{color:var(--taupe)}
   <div class="cold" id="cold" aria-live="polite">
     <div class="beam a"></div><div class="beam b"></div>
     <div class="dim"></div><canvas id="acev" aria-hidden="true"></canvas>
-    <div class="glowword acen" id="acen" aria-hidden="true">I’M ACE.</div>
     <p class="vcap" id="vcap" aria-hidden="true"></p>
     <div class="flapline" id="coldBoard" aria-hidden="true"></div>
     <div class="glowword" id="glow" aria-hidden="true">UNPAUSED</div>
@@ -548,10 +548,10 @@ const setDiff=(id,d)=>{const e=document.getElementById(id+'d');if(e){e.setAttrib
 addThermal('th',['#2a0418','#b3125a','#FF2E88','#ffb3d4','#fff0f6'],{depth:NARROW?10:18,flow:.5,diffusion:.8});
 const glow=$('#glow');glow.style.filter='url(#th)';addThermal('th2',['#3a0620','#c2186a','#FF2E88','#ffc2dc','#fff4f8'],{depth:5,flow:.3,diffusion:.35});
 /* ---------- the cold open ---------- */
-const COLD=NARROW?[["YOU KNEW THE"," ANSWER."],["YOU SAW THE","BLINDSIDE","COMING."],["SO WHY ARE","YOU STILL","WATCHING?"]]:[["YOU KNEW THE ANSWER."],["YOU SAW THE BLINDSIDE","COMING."],["SO WHY ARE YOU","STILL WATCHING?"]];
-const COLS=NARROW?12:22;
+const COLD=NARROW?[["YOU KNEW THE"," ANSWER."],["YOU SAW THE","BLINDSIDE","COMING."],["SO WHY ARE","YOU STILL","WATCHING?"]]:[["YOU KNEW","THE ANSWER."],["YOU SAW THE","BLINDSIDE","COMING."],["SO WHY ARE YOU","STILL WATCHING?"]];
+const COLS=NARROW?12:16;
 const pad=s=>{const p=COLS-s.length,l=Math.floor(p/2);return ' '.repeat(Math.max(0,l))+s+' '.repeat(Math.max(0,p-l))};
-const tw=NARROW?'calc((100cqi - 11*2px)/12)':'calc((100cqi - 21*5px)/22)';
+const tw=NARROW?'calc((100cqi - 11*2px)/12)':'calc((100cqi - 15*6px)/16)';
 let introRun=0,introDone=false;
 const cap=(html,on=true)=>{const c=$('#cap');c.innerHTML=html;c.classList.toggle('on',on)};
 const finishIntro=()=>{if(introDone)return;introDone=true;introRun++;if(cur){cur.pause();cur=null}if(typeof VOICE!=='undefined')VOICE.stop();duck(false);$('#intro').classList.add('gone');document.body.classList.remove('lock');$('#hero').classList.add('in');startBed();S.whoosh(.7);
@@ -561,61 +561,99 @@ const finishIntro=()=>{if(introDone)return;introDone=true;introRun++;if(cur){cur
    without routing the voice through WebAudio (the clip plays exactly as approved). PH: phrase times from the clip. */
 const VOICE=(()=>{const cv=$('#acev'),ctx=cv.getContext('2d');const ENV='3AGJKMNIIOOJC?EIKMKD=510000000332100441?IKQXXRTWUNIE<7CFIUWK:BFCHQTRLD:49=BA:>?<111;@DIJIGC?<>?<9:7310000000014JTUSNHDB>8:<FOLGUXPE=<9531000000000000000146@LQMC8=@AA<598100000000000000<FQPKTXXRPICEEQVTQLGGD=:65300000000';
   const PH=[[1.25,3.30,'I’m going to coach you to get *cast,*'],[3.72,4.47,'and then to *win.*'],[5.14,5.62,'First,'],[6.19,6.97,'what do I call you?']];
+  /* ACE drawn in the brand face (Archivo Black weight), sampled onto the same flip tiles as the wall */
+  let CELLS=[],GC=0,GR=0,GB=18;
+  const buildAce=()=>{const narrow=W<700;GB=narrow?12:18;let fs=Math.min(W*(narrow?.36:.25),H*.36);const o=document.createElement('canvas'),x=o.getContext('2d');
+    x.font=`900 ${fs}px Archivo, "Arial Black", sans-serif`;{const ch=x.measureText('E').actualBoundingBoxAscent||fs*.72;fs=fs*Math.max(5,Math.round(ch/GB))*GB/ch;x.font=`900 ${fs}px Archivo, "Arial Black", sans-serif`}const capA=x.measureText('E').actualBoundingBoxAscent||fs*.72;const tw0=x.measureText('ACE').width;o.width=Math.ceil(tw0+GB*2);o.height=Math.ceil(capA+GB*3);
+    x.font=`900 ${fs}px Archivo, "Arial Black", sans-serif`;x.textBaseline='alphabetic';x.fillStyle='#fff';x.fillText('ACE',GB,GB+Math.round(capA/GB)*GB);
+    const d=x.getImageData(0,0,o.width,o.height).data;GC=Math.floor(o.width/GB);GR=Math.floor(o.height/GB);CELLS=[];
+    for(let r=0;r<GR;r++)for(let c=0;c<GC;c++){let cov=0;for(const fx of [.25,.75])for(const fy of [.25,.75]){const px=Math.floor(c*GB+GB*fx),py=Math.floor(r*GB+GB*fy);if(d[(py*o.width+px)*4+3]>128)cov++}if(cov>=(narrow?4:3)){const j=(Math.imul(c*31+r*17+7,2654435761)>>>0)/4294967296;CELLS.push({c,r,ti:.35+(c/GC)*1.25+(r/GR)*.12+j*.09,hit:false})}}};
+  /* the voice tiles also spell what matters as he says it */
+  const WORDS=[{w:'CAST',a:2.98,b:3.75},{w:'WIN',a:4.22,b:5.05},{w:'YOU?',a:6.72,b:8.25}];
+  const buildWords=()=>{const maxR=Math.max(4,Math.round((W<700?H*.19:H*.2)/Sz)),c0=Math.floor(W/2/Sz),r0=Math.floor(H/2/Sz);
+    WORDS.forEach(o=>{const m=new Uint8Array(cols*rows);const x=document.createElement('canvas').getContext('2d');let fs=Math.round((W<700?maxR*2-3:maxR+2)*Sz/.72);
+      x.font=`900 ${fs}px Archivo, "Arial Black", sans-serif`;let w0=x.measureText(o.w).width;const lim=W*(W<700?.9:.7);if(w0>lim){fs=Math.floor(fs*lim/w0);x.font=`900 ${fs}px Archivo, "Arial Black", sans-serif`;w0=x.measureText(o.w).width}
+      {const ch=x.measureText('E').actualBoundingBoxAscent||fs*.72;fs=fs*Math.max(5,Math.floor(ch/Sz))*Sz/ch;x.font=`900 ${fs}px Archivo, "Arial Black", sans-serif`;w0=x.measureText(o.w).width}const capW=Math.round((x.measureText('E').actualBoundingBoxAscent||fs*.72)/Sz)*Sz;
+      const cv2=x.canvas;cv2.width=Math.ceil(w0)+Sz*2;cv2.height=capW+Sz*3;x.font=`900 ${fs}px Archivo, "Arial Black", sans-serif`;x.fillStyle='#fff';x.textBaseline='alphabetic';x.fillText(o.w,Sz,Sz+capW);
+      const d=x.getImageData(0,0,cv2.width,cv2.height).data,wc=Math.floor(cv2.width/Sz),wr=Math.floor(cv2.height/Sz),cs=c0-Math.floor(wc/2),rs=r0-Math.floor(wr/2);
+      for(let r=0;r<wr;r++)for(let c=0;c<wc;c++){let cov=0;for(const fx of [.25,.75])for(const fy of [.25,.75]){const px=Math.floor(c*Sz+Sz*fx),py=Math.floor(r*Sz+Sz*fy);if(d[(py*cv2.width+px)*4+3]>128)cov++}
+        const C=cs+c,R=rs+r;if(cov>=3&&C>=0&&C<cols&&R>=0&&R<rows)m[R*cols+C]=1}o.m=m})};
   const ramp=[[42,4,24],[179,18,90],[255,46,136],[255,179,212],[255,240,246]];
   const col=v=>{v=Math.max(0,Math.min(.999,v))*(ramp.length-1);const a=v|0,k=v-a,A=ramp[a],B=ramp[a+1];return `rgb(${A[0]+(B[0]-A[0])*k|0},${A[1]+(B[1]-A[1])*k|0},${A[2]+(B[2]-A[2])*k|0})`};
   const env=t=>{if(t<0)return 0;const i=t*30,a=i|0,k=i-a,v=c=>c<ENV.length?(ENV.charCodeAt(c)-48)/40:0;return v(a)*(1-k)+v(a+1)*k};
-  let W=0,H=0,Sz=20,cols=0,rows=0,lit=null,raf=0,clock=null,t0=0,idle=false,run=0,lastOn=-9,phI=-1,words=[];
-  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;Sz=W<700?15:20;cols=Math.ceil(W/Sz)+1;rows=Math.ceil(H/Sz)+1;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);lit=new Float32Array(cols*rows);
-    $('#cold').style.setProperty('--vh',Math.round(Math.min(H*.25,W<700?H*.24:H*.26))+'px')};
+  const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
+  let W=0,H=0,Sz=20,cols=0,rows=0,lit=null,raf=0,clock=null,mode='off',tI=0,done=null,lastOn=-9,phI=-1,words=[],vh=200,hitAll=false;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;Sz=W<700?12:20;cols=Math.ceil(W/Sz)+1;rows=Math.ceil(H/Sz)+1;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);lit=new Float32Array(cols*rows);
+    vh=Math.round(W<700?H*.25:H*.29);$('#cold').style.setProperty('--vh',vh+'px')};
   const vcap=$('#vcap');
-  const setPhrase=i=>{phI=i;const grp=i<2?[0,1]:[2,3];if(i===0||i===2){vcap.classList.remove('out');vcap.innerHTML='';words=[];
-      grp.forEach(g=>{const [a,b,txt]=PH[g];const ws=txt.split(' ');const L=txt.replace(/\*/g,'').length;let off=0;ws.forEach(w=>{const k=w.includes('*');const clean=w.replace(/\*/g,'');const el=document.createElement('i');el.textContent=clean;if(k)el.className='k';vcap.appendChild(el);vcap.appendChild(document.createTextNode(' '));words.push({el,t:a+(b-a)*(off/L)});off+=clean.length+1})})}};
-  const frame=now=>{raf=0;const t=clock?clock():(now-t0)/1000;const cx=W/2,cy=H/2;const half=Math.ceil(cols/2);
-    const maxR=Math.max(4,Math.round((W<700?H*.2:H*.3)/Sz));ctx.clearRect(0,0,W,H);
-    /* the glow behind the band breathes with his voice */
-    const e0=idle?.12:env(t);const g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.55);g.addColorStop(0,`rgba(255,46,136,${.10+e0*.30})`);g.addColorStop(.45,`rgba(176,36,106,${.04+e0*.10})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    const r0=Math.floor(cy/Sz),c0=Math.floor(cx/Sz);
-    for(let x=0;x<cols;x++){const d=Math.abs(x-c0)/half;const lag=d*.5;
-      let e=idle?(.08+.05*Math.sin(now/600+x*.35)):env(t-lag);e*=(1-d*.6)*(.78+.22*Math.sin(x*1.9+t*11)+.0);
+  const setPhrase=i=>{phI=i;if(i===0||i===2){vcap.classList.remove('out');vcap.innerHTML='';words=[];
+      (i<2?[0,1]:[2,3]).forEach(g=>{const [a,b,txt]=PH[g];const L=txt.replace(/\*/g,'').length;let off=0;txt.split(' ').forEach(w=>{const k=w.includes('*'),c0=w.replace(/\*/g,'');const el=document.createElement('i');el.textContent=c0;if(k)el.className='k';vcap.appendChild(el);vcap.appendChild(document.createTextNode(' '));words.push({el,t:a+(b-a)*(off/L)});off+=c0.length+1})})}};
+  const rr=(x,y,w,h,r)=>{ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()};
+  /* the name board: it builds in the middle, then lifts to sit above his voice */
+  const drawAce=(ti,lift,bright,boardA,label)=>{const sc=1-(W<700?.2:.34)*lift;const b=GB*sc,gw=GC*b,gh=GR*b;
+    const cx=W/2,cy=H/2-vh*lift,x0=cx-gw/2,y0=cy-gh/2,pad=Math.max(1.5,b*.07),rad=Math.max(2,b*.12);
+    const gg=ctx.createRadialGradient(cx,cy,0,cx,cy,gw*.75);gg.addColorStop(0,`rgba(255,46,136,${.06+.22*bright*boardA})`);gg.addColorStop(1,'rgba(255,46,136,0)');ctx.fillStyle=gg;ctx.fillRect(cx-gw,cy-gw,gw*2,gw*2);
+    ctx.fillStyle='#2b1d24';for(let r=0;r<GR;r++)for(let c=0;c<GC;c++){const nx=(c+.5)/GC*2-1,ny=(r+.5)/GR*2-1,f=Math.max(0,Math.min(1,(1.12-Math.hypot(nx,ny*.8))*2.2));if(f<=0)continue;ctx.globalAlpha=boardA*f;rr(x0+c*b+pad,y0+r*b+pad,b-pad*2,b-pad*2,rad)}ctx.globalAlpha=boardA;
+    ctx.shadowColor='rgba(255,46,136,.85)';
+    for(const t of CELLS){const e=ti-t.ti;if(e<0)continue;const ph=Math.min(1,e/.18),sy=Math.abs(Math.cos(ph*Math.PI)),on=ph>=.5;const x=x0+t.c*b+pad,y=y0+t.r*b+pad,w=b-pad*2,h=w*sy;
+      if(on){ctx.shadowBlur=W<700?0:b*.7*bright;ctx.fillStyle=col(.35+bright*.55)}else{ctx.shadowBlur=0;ctx.fillStyle='#3a2830'}rr(x,y+(w-h)/2,w,Math.max(1,h),rad);
+      if(on&&h>6){ctx.shadowBlur=0;ctx.fillStyle='rgba(15,8,11,.55)';ctx.fillRect(x,y+w/2-.5,w,1)}}
+    ctx.shadowBlur=0;
+    if(label>0){ctx.globalAlpha=boardA*label;ctx.fillStyle='#F8F2EA';const fs=W<700?13:16;ctx.font=`800 ${fs}px Archivo, system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='top';
+      if('letterSpacing' in ctx)ctx.letterSpacing=(fs*.32)+'px';ctx.fillText('YOUR COACH',cx+(('letterSpacing' in ctx)?fs*.16:0),y0+gh+fs*.8);if('letterSpacing' in ctx)ctx.letterSpacing='0px'}
+    ctx.globalAlpha=1};
+  const drawBand=(t,now,amp,flat)=>{const cx=W/2,cy=H/2,half=Math.ceil(cols/2),maxR=Math.max(4,Math.round((W<700?H*.19:H*.2)/Sz));
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.55);const e0=amp?env(t):0;g.addColorStop(0,`rgba(255,46,136,${(.05+e0*.3)*Math.max(flat,amp?1:0)})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const r0=Math.floor(cy/Sz),c0=Math.floor(cx/Sz);let wk=0,wm=null;if(amp===1)for(const o of WORDS){const k=Math.min(cl(t,o.a,o.a+.12),1-cl(t,o.b-.25,o.b));if(k>0&&o.m){wk=k;wm=o.m}}
+    for(let x=0;x<cols;x++){const d=Math.abs(x-c0)/half;let e=0;
+      if(amp===1)e=env(t-d*.5)*(1-d*.6)*(.78+.22*Math.sin(x*1.9+t*11));else if(amp===2)e=(.08+.05*Math.sin(now/600+x*.35))*(1-d*.6);
       const h=e*maxR;
-      for(let y=Math.max(0,r0-maxR-2);y<=Math.min(rows-1,r0+maxR+2);y++){const dy=Math.abs(y-r0);const i=y*cols+x;
-        const tg=dy<=h?Math.max(.18,1-dy/(h+1)*.75)*(.55+e*.6):0;const cur0=lit[i];lit[i]=tg>cur0?cur0+(tg-cur0)*.55:cur0+(tg-cur0)*.14;
-        const v=lit[i];if(v<.03)continue;const px=x*Sz+(cx-c0*Sz-Sz/2),py=y*Sz+(cy-r0*Sz-Sz/2);const sq=Math.min(1,v*2.2);const hh=(Sz-3)*sq;
-        ctx.globalAlpha=Math.min(1,v*1.6);ctx.fillStyle=col(v);ctx.fillRect(px+1.5,py+1.5+(Sz-3-hh)/2,Sz-3,hh);
+      for(let y=Math.max(0,r0-maxR-2);y<=Math.min(rows-1,r0+maxR+2);y++){const dy=Math.abs(y-r0),i=y*cols+x;
+        let tg=dy<=h&&amp?Math.max(.18,1-dy/(h+1)*.75)*(.55+e*.6):0;if(dy===0)tg=Math.max(tg,.24*flat*(1-d*.5));if(wm){if(wm[i])tg=Math.max(tg,.97*wk);else tg*=1-.82*wk}
+        const c1=lit[i];lit[i]=tg>c1?c1+(tg-c1)*.55:c1+(tg-c1)*.14;const v=lit[i];if(v<.03)continue;
+        const px=x*Sz+(cx-c0*Sz-Sz/2),py=y*Sz+(cy-r0*Sz-Sz/2),hh=(Sz-3)*Math.min(1,v*2.2);ctx.globalAlpha=Math.min(1,v*1.6);ctx.fillStyle=col(v);ctx.fillRect(px+1.5,py+1.5+(Sz-3-hh)/2,Sz-3,hh);
         if(hh>6){ctx.globalAlpha=.55;ctx.fillStyle='#0F080B';ctx.fillRect(px+1.5,py+Sz/2-.5,Sz-3,1)}}}
-    ctx.globalAlpha=1;
-    if(!idle){const e=env(t);if(e>.45&&t-lastOn>.9){lastOn=t;WALL.ripple(cx,cy,true,640)}
-      PH.forEach(([a],i)=>{if(t>=a-.06&&phI<i)setPhrase(i)});words.forEach(w=>{if(t>=w.t-.04)w.el.classList.add('on')})}
+    ctx.globalAlpha=1};
+  const frame=now=>{raf=0;ctx.clearRect(0,0,W,H);
+    if(mode==='intro'){const ti=(now-tI)/1000;
+      for(const c of CELLS)if(!c.hit&&ti>=c.ti){c.hit=true;S.clack(.8)}
+      if(!hitAll&&ti>=1.8){hitAll=true;S.thump(66);WALL.ripple(W/2,H/2,true,700)}
+      const flare=ti<1.8?.72:ti<2.15?.72+.28*Math.max(0,1-(ti-1.8)/.35):.72;const lift=io(cl(ti,2.15,2.9));const bright=flare*(1-.4*lift);
+      drawBand(0,now,0,cl(ti,2.45,2.95));drawAce(ti,lift,bright,cl(ti,0,.3),1-cl(ti,2.15,2.5));
+      if(ti>=2.98&&done){const d=done;done=null;d()}}
+    else if(mode==='voice'||mode==='rest'){const t=clock?clock():0;const e=mode==='voice'?env(t):.1;
+      drawBand(t,now,mode==='voice'?1:2,mode==='voice'?1:.6);drawAce(9,1,.5+e*.55,1,0);
+      if(mode==='voice'){if(e>.45&&t-lastOn>.9){lastOn=t;WALL.ripple(W/2,H/2,true,640)}
+        PH.forEach(([a],i)=>{if(t>=a-.06&&phI<i)setPhrase(i)});words.forEach(w=>{if(t>=w.t-.04)w.el.classList.add('on')})}}
     raf=requestAnimationFrame(frame)};
-  return{start(clk){size();run++;idle=false;lastOn=-9;phI=-1;words=[];vcap.innerHTML='';clock=clk;t0=performance.now();if(!raf)raf=requestAnimationFrame(frame)},
-    rest(){idle=true;clock=null},
-    stop(){if(raf)cancelAnimationFrame(raf);raf=0;idle=false;clock=null;if(lit)lit.fill(0);ctx.clearRect(0,0,W,H);vcap.innerHTML=''},size}})();
+  const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+  return{intro(){size();buildAce();buildWords();mode='intro';hitAll=false;CELLS.forEach(c=>c.hit=false);tI=performance.now();go();S.low();return new Promise(r=>{done=r})},
+    start(clk){if(!GC){size();buildAce();buildWords()}mode='voice';lastOn=-9;phI=-1;words=[];vcap.innerHTML='';clock=clk;go()},
+    cont(clk){clock=clk},rest(){mode='rest'},
+    stop(){if(raf)cancelAnimationFrame(raf);raf=0;mode='off';clock=null;if(done){const d=done;done=null;d()}if(lit)lit.fill(0);ctx.clearRect(0,0,W,H);vcap.innerHTML=''},size(){size();buildAce();buildWords()}}})();
 addEventListener('resize',()=>{if($('#cold').classList.contains('voice'))VOICE.size()});
 /* unlock the voice clip inside the press-play tap, so iPhone lets it play after the cuts */
 let helloPrime=Promise.resolve();
 const primeHello=()=>{const el=ACE['onb.hello']||(ACE['onb.hello']=new Audio('ace/onb.hello.mp3'));el.preload='auto';helloPrime=new Promise(res=>{try{el.muted=true;const p=el.play();if(p&&p.then)p.then(()=>{if(el.muted){el.pause();el.currentTime=0;el.muted=false}res()}).catch(()=>{el.muted=false;res()});else{el.pause();el.muted=false;res()}}catch(e){el.muted=false;res()}})};
-const runIntro=async()=>{const my=++introRun;introDone=false;const alive=()=>introRun===my;const cold=$('#cold'),acen=$('#acen');acen.style.filter='url(#th)';
-  $('#intro').classList.remove('gone');document.body.classList.add('lock');$('#press').style.display='none';cold.classList.add('on');cold.classList.remove('dark','voice','asked');acen.classList.remove('on');VOICE.stop();
-  const b=$('#coldBoard');b.style.display='';glow.classList.remove('on');glow.style.cssText='';glow.style.filter='url(#th)';$('#ask').classList.remove('on');cap('',false);$('#ask .say').textContent='What do I call you?';
+const runIntro=async()=>{const my=++introRun;introDone=false;const alive=()=>introRun===my;const cold=$('#cold');
+  $('#intro').classList.remove('gone');document.body.classList.add('lock');$('#press').style.display='none';cold.classList.add('on');cold.classList.remove('dark','voice','asked');VOICE.stop();
+  const b=$('#coldBoard');b.style.cssText='';glow.classList.remove('on');$('#ask').classList.remove('on');cap('',false);$('#ask .say').textContent='What do I call you?';
   startBed();if(reduce){$('#ask').classList.add('on');aceSay('onb.hello',[$('#introOrb')]);return}
-  /* three fast cuts on the board */
-  for(const scene of COLD){if(!alive())return;const last=scene===COLD[COLD.length-1];const rows=mkBoard(b,scene.map(()=>' '.repeat(COLS)),tw);S.whoosh(.3);
-    await Promise.all(scene.map((l,i)=>write(rows[i],pad(l),i*90,true)));if(!alive())return;
+  /* three cuts at real split-flap pace, each held long enough to read */
+  for(const scene of COLD){if(!alive())return;const last=scene===COLD[COLD.length-1];const rows=mkBoard(b,scene.map(()=>' '.repeat(COLS)),tw);S.whoosh(.4);
+    await Promise.all(scene.map((l,i)=>write(rows[i],pad(l),i*260)));if(!alive())return;
     if(last){rows[rows.length-1].forEach(t=>{if(t.ch!==' ')t.c.classList.add('hot')});S.thump(58)}else S.thump(84);
-    await sleep(last?450:220)}
+    await sleep(last?1150:850)}
   if(!alive())return;
-  /* slam the wordmark, focus it fast */
-  b.style.display='none';glow.classList.add('on');S.heavy();WALL.ripple(innerWidth/2,innerHeight/2,true,900);
-  const t0=performance.now();const focus=()=>{const p=Math.min(1,(performance.now()-t0)/650);setDiff('th',.75-(.55)*(1-Math.pow(1-p,3)));if(p<1&&alive())requestAnimationFrame(focus)};requestAnimationFrame(focus);
-  await sleep(950);if(!alive())return;
-  /* it collapses into one point of light, the room goes dark, and he speaks */
-  S.whoosh(.35);glow.style.transition='opacity .35s var(--in,ease-in),transform .4s cubic-bezier(.7,0,.84,0)';glow.style.transform='scale(.02,.6)';glow.style.opacity='0';cold.classList.add('dark');duck(true);
-  await sleep(380);if(!alive())return;glow.classList.remove('on');
-  S.thump(46);await sleep(280);if(!alive())return;S.thump(46);await sleep(220);if(!alive())return;
-  cold.classList.add('voice');acen.classList.add('on');S.low&&osc('sine',55,ac?ac.currentTime:0,1.2,.35,40,.01);
-  await Promise.race([helloPrime,sleep(1500)]);if(!alive())return;let said;if(soundOn){said=aceSay('onb.hello',[$('#introOrb')]);const el=ACE['onb.hello'];VOICE.start(()=>el.currentTime)}
-  else{VOICE.start(null);said=sleep(7300)}
+  /* the room goes dark and Ace's name builds on the board before he says a word */
+  S.whoosh(.5);b.style.transition='opacity .45s,transform .6s var(--out)';b.style.opacity='0';b.style.transform='scale(.94)';cold.classList.add('dark');duck(true);
+  await sleep(500);if(!alive())return;b.style.display='none';
+  cold.classList.add('voice');await VOICE.intro();if(!alive())return;
+  await Promise.race([helloPrime,sleep(1500)]);if(!alive())return;
+  let said;if(soundOn){said=aceSay('onb.hello',[$('#introOrb')]);const el=ACE['onb.hello'];VOICE.start(()=>el.currentTime)}
+  else{const t0=performance.now();VOICE.start(()=>(performance.now()-t0)/1000);said=sleep(7300)}
   await said;if(!alive())return;duck(true);
+  {const tE=performance.now();VOICE.cont(()=>7.27+(performance.now()-tE)/1000);await sleep(950);if(!alive())return}
   VOICE.rest();cold.classList.add('asked');$('#ask').classList.add('on');S.pop(300,700);try{$('#nm').focus({preventScroll:true})}catch(e){}};
 /* names: kept on this device; offensive names are refused (standing rule: filter all names) */
 const BAD=['fuck','shit','cunt','bitch','nigg','fag','dick','cock','pussy','slut','whore','rape','nazi','hitler','kike','spic','chink','retard','twat','wank','porn','anal','sex','penis','vagina','tits','boob','kkk','isis','hoe','jizz','cum','damn','bastard','asshole','dildo','molest','pedo'];
