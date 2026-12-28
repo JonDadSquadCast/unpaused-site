@@ -1,5 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unpaused beta for past Beast Games contestants</title>
+<meta name="description" content="Train five full days a week to keep yours. One strike, then you’re eliminated. Free, iPhone only, 18 and over."><meta property="og:type" content="website"><meta property="og:site_name" content="Unpaused"><meta property="og:title" content="150 seats for past Beast Games contestants"><meta property="og:description" content="Train five full days a week to keep yours. One strike, then you’re eliminated. Free, iPhone only, 18 and over.">
+<meta property="og:image" content="https://www.unpaused.io/beta/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Five chairs on a dark stage, one of them empty under a white spotlight. 150 seats. Train five days a week to keep yours."><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
@@ -111,7 +113,7 @@ const proof=r=>{mode='proof';code=r.code||'7402';shot2=null;if(r.key){key=r.key;
   if(r.name)$('nm').value=r.name;if(r.jersey!=null)$('jn').value=r.jersey;$('pf').dataset.h=$('h').textContent;document.querySelectorAll('.cd').forEach(x=>x.textContent=code);show('pf');step(1)};
 const sent=r=>{keep.set(key);finish('Proof sent','PLAYER '+r.display,'A founder checks it by eye. While you wait, meet Ace and get the code that opens the app. Use the same email.');$('nx').hidden=false};
 const back=async()=>{if(!key)return false;const r=await rpc('beta_proof_me',{p_key:key});if(r.status==='gone'){keep.set(null);key=null;return false}
-  if(r.status==='held')proof(r);else if(r.status==='proof')sent(r);else{finish('You’re in','PLAYER '+r.display,'Your photo is confirmed and your spot is yours. Keep it with five full days a week.');$('nx').hidden=false}return true};
+  if(r.status==='held')proof(r);else if(r.status==='proof')sent(r);else{finish('You’re in','PLAYER '+r.display,'Your photo is confirmed and your spot is yours. '+(Date.now()<Date.UTC(2027,0,8,5)?'We’ll email your install link on Friday, January 8. ':'')+'Keep it with five full days a week.');$('nx').hidden=false}return true};
 const held=r=>{if(!r.key)r.key='0'.repeat(48);proof(r);beep(110,.5,.4);new Audio('onb.welcome.mp3').play().catch(()=>{})};
 // The picture is redrawn small before it leaves the phone, which also drops its location and other hidden details.
 const shrink=async f=>{const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();const k=Math.min(1,1400/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);if(Math.min(c.width,c.height)<200)return 'small';
