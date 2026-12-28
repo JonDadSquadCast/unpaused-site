@@ -62,59 +62,99 @@ const draw=now=>{const tw=state.tw,W=tw*C,H=tw*R,p=Math.max(1,tw*.06),rad=tw*.14
 /* ---------- captions ---------- */
 const say=(s,ace)=>{cap.classList.remove('on');setTimeout(()=>{cap.innerHTML=s?`<span>${s}</span>`:'';cap.dataset.ace=ace?'1':'';if(s)cap.classList.add('on')},reduce?0:240)};
 
-/* ---------- the ten beats (seconds) ---------- */
-const seats=()=>{const s=window.__seats?.()||{total:150,open:150,confirmed:0,un:0};return s};
+/* ---------- moments: each opens out of one tile. Swappable: {img}, {video} or {yt,start} ---------- */
+const DEF={
+ blindside:{label:'THE BLINDSIDE',img:'stage.jpg'},elim:{label:'ONE WRONG MOVE',img:'shows.webp'},wager:{label:'THE WAGER',img:'spirit.webp'},
+ plate:{label:'THE PLATE',img:'stage.jpg'},dump:{label:'THE DUMPING',img:'seat.jpg'},finish:{label:'THE FINISH LINE',img:'squad.webp'},
+ evict:{label:'THE EVICTION',img:'seat.jpg'},fall:{label:'THE FALL',img:'body.webp'},pitch:{label:'THE PITCH',img:'been.webp'},
+ offer:{label:'THE OFFER',img:'mind.webp'},climb:{label:'THE CLIMB',img:'body.webp'},lights:{label:'THE LIGHTS',img:'spirit.webp'},
+ room:{label:'THE ROOM',img:'seat.jpg'},casting:{label:'THE CASTING CALL',img:'been.webp'}};
+let CL={};
+const MONT=['blindside','elim','wager','plate','dump','finish','evict','fall','pitch'];
+let layer,players={},ytReady=null,active=null;
+const buildLayer=()=>{const wrap=document.createElement('div');wrap.className='fstage';cv.parentNode.insertBefore(wrap,cv);wrap.appendChild(cv);layer=document.createElement('div');layer.className='fdive';wrap.appendChild(layer);
+  if(window.FILM_PRIVATE){const l=document.createElement('div');l.className='fpriv';l.textContent=window.FILM_PRIVATE;wrap.appendChild(l)}
+  const needYT=Object.values(CL).some(c=>c.yt);if(needYT){ytReady=new Promise(res=>{window.onYouTubeIframeAPIReady=res;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)})}
+  for(const [k,c] of Object.entries(CL)){const el=document.createElement('div');el.className='fclip';el.dataset.k=k;layer.appendChild(el);
+    if(c.img){el.style.backgroundImage=`url(${c.img})`;c.ready=true}
+    else if(c.video){const v=document.createElement('video');v.src=c.video;v.muted=true;v.playsInline=true;v.preload='auto';v.loop=true;el.appendChild(v);c.el=v;c.ready=true}
+    else if(c.yt){const host=document.createElement('div');el.appendChild(host);ytReady.then(()=>{players[k]=new YT.Player(host,{videoId:c.yt,playerVars:{start:Math.floor(c.start||0),autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,mute:1},
+      events:{onReady:e=>{e.target.mute();e.target.seekTo(c.start||0,true);setTimeout(()=>e.target.pauseVideo(),400);c.ready=true}}})})}}
+  sizeLayer()};
+const sizeLayer=()=>{if(!layer)return;const W=cv.clientWidth,H=cv.clientHeight,iw=Math.max(W,H*16/9)*1.18,ih=iw*9/16;layer.style.width=W+'px';layer.style.height=H+'px';
+  layer.querySelectorAll('iframe,video').forEach(f=>{f.style.width=iw+'px';f.style.height=ih+'px';f.style.left=(W-iw)/2+'px';f.style.top=(H-ih)/2+'px'})};
+/* open a moment out of tile [r,c], hold, then close back into it */
+const dive=(k,[r,c],hold=1.1)=>{const now=performance.now();state.dive={k,r,c,t0:now,i:.42,h:hold,o:.34};const cl=CL[k];
+  layer.querySelectorAll('.fclip').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
+  if(cl.yt&&players[k]){try{players[k].seekTo(cl.start||0,true);players[k].playVideo()}catch{}}if(cl.el){cl.el.currentTime=cl.start||0;cl.el.play().catch(()=>{})}
+  whoosh()};
+const diveTick=now=>{const d=state.dive;if(!d){cv.style.transform='';cv.style.filter='';layer.style.clipPath='inset(50%)';return}
+  const t=(now-d.t0)/1000;let e;if(t<d.i)e=t/d.i;else if(t<d.i+d.h)e=1;else if(t<d.i+d.h+d.o)e=1-(t-d.i-d.h)/d.o;else{const cl=CL[d.k];if(cl.yt&&players[d.k])try{players[d.k].pauseVideo()}catch{}if(cl.el)cl.el.pause();state.dive=null;diveTick(now);return}
+  const E=t<d.i?1-Math.pow(1-e,3):e*e*(3-2*e),tw=state.tw,W=tw*C,H=tw*R,x0=d.c*tw,y0=d.r*tw,s=1+E*5;
+  cv.style.transformOrigin=`${x0+tw/2}px ${y0+tw/2}px`;cv.style.transform=`scale(${s})`;cv.style.filter=`blur(${E*7}px) brightness(${1-E*.4})`;
+  const L=x0*(1-E),T=y0*(1-E),Rr=(W-x0-tw)*(1-E),B2=(H-y0-tw)*(1-E),rad=tw*.14*(1-E)+E*10;layer.style.clipPath=`inset(${T}px ${Rr}px ${B2}px ${L}px round ${rad}px)`};
+const whoosh=()=>{const a=A();if(!a)return;const t=a.currentTime,n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.5,a.sampleRate),dd=b.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2);n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(2400,t+.35);const g=a.createGain();g.gain.value=.12;n.connect(f);f.connect(g);g.connect(master);n.start(t)};
+
+/* ---------- voice and music ---------- */
+let VO={},bed=null,bedGain=null;
+const vo=(k,cap)=>{const a=VO[k];if(cap)say(cap,1);if(!a)return;try{a.currentTime=0;a.muted=false;a.play().catch(()=>{})}catch{}duckBed(true);a.onended=()=>duckBed(false)};
+const duckBed=on=>{if(!bedGain||!audioCtx)return;const t=audioCtx.currentTime;bedGain.gain.cancelScheduledValues(t);bedGain.gain.setTargetAtTime(on?.13:.32,t,.15)};
+const startBed=async src=>{const a=A();if(!a||!src)return;try{const buf=await(await fetch(src)).arrayBuffer();const b=await a.decodeAudioData(buf);bed=a.createBufferSource();bed.buffer=b;bed.loop=true;bedGain=a.createGain();bedGain.gain.value=0;bed.connect(bedGain);bedGain.connect(a.destination);bed.start();bedGain.gain.setTargetAtTime(.32,a.currentTime,.8)}catch{}};
+const stopBed=()=>{if(bedGain&&audioCtx)bedGain.gain.setTargetAtTime(0,audioCtx.currentTime,.25);setTimeout(()=>{try{bed&&bed.stop()}catch{}},1200)};
+
+/* ---------- the beats (seconds) ---------- */
 const station=(g,head,rows,status,top)=>{if(!NAR){text(g,top,head,'pink',4);text(g,top,status,'pink',C-4-12);rows.forEach(([a,b,ink],i)=>{text(g,top+3+i*2,a,'bone',4);text(g,top+3+i*2,b,ink||'bone',C-4-12)})}
   else{text(g,top,head,'pink',1);rows.forEach(([a,b,ink],i)=>{text(g,top+3+i*4,a,'bone',1);text(g,top+4+i*4,b,ink||'pink',C-1-b.length)})}};
+const seats=()=>window.__seats?.()||{total:150,open:150,confirmed:0,un:0};
+const midRow=()=>R>>1;
+const labelBoard=(head,label)=>{const g=blank();if(head)lines(g,NAR?2:1,head,'pink');const L=wrap(label,C-2);L.forEach((l,i)=>text(g,midRow()-(L.length-1)+i*2,l,'bone'));return g};
+const tileOf=label=>{const L=wrap(label,C-2),l=L[0],x=Math.floor((C-l.length)/2);return [midRow()-(L.length-1),x+Math.floor(l.length/2)]};
 const B=[
- {d:7,run(){set(blank(),{wave:0});at(.5,()=>{const g=blank();g[R>>1][C>>1]={v:.9};set(g,{wave:0})});
-   at(1.3,()=>{const g=blank(),top=NAR?8:4;let r=lines(g,top,"YOU'VE WATCHED THOUSANDS",'bone');r=lines(g,r+1,'GET CAST AND WIN','bone');set(g,{wave:1300})});at(2.9,thump)}},
- {d:7,run(){const top=NAR?6:3,base=g=>{lines(g,top,'NEXT TIME IT','bone');return g};
-   set(base(text2(blank(),top+(NAR?3:2),'COULD BE','bone')),{wave:700});at(1.7,()=>set(base(text2(blank(),top+(NAR?3:2),'SHOULD BE','pink')),{wave:600}));
-   at(3.4,()=>set(base(text2(blank(),top+(NAR?3:2),'CAN BE','hot')),{wave:600}));
-   at(4.8,()=>{const g=base(text2(blank(),top+(NAR?3:2),'CAN BE','hot'));lit(g,mask('YOU',NAR?12:10,NAR?top+8:top+5,NAR?.98:.5),.95);set(g,{wave:500,dir:'o'});state.glow=1;thump()})}},
- {d:10,run(){state.glow=0;const rows=[['ISLAND SURVIVAL','CASTING'],['DATING VILLA','CLOSING'],['CASH COMPETITION','CASTING'],['KITCHEN DUEL','OPEN']];
-   const top=NAR?1:1;const build=n=>{const g=blank();station(g,'NOW CASTING',rows.slice(0,n),'STATUS',top);return g};
-   for(let i=0;i<=4;i++)at(.2+i*.55,()=>set(build(i),{wave:500,dir:'x'}));
-   say('Hundreds of thousands apply. Most of them walk in cold.',1);
-   at(4.6,()=>{const g=build(4);const y=NAR?top+20:top+13;if(NAR){text(g,y,'NEXT WINNER','pink',1);text(g,y+1,'YOU?','hot',C-5)}else{text(g,y+1,'NEXT WINNER','pink',4);text(g,y+1,'YOU?','hot',C-16)}set(g,{wave:500})});
-   at(5.6,()=>{chime();blinkWord('YOU?')})}},
- {d:12,run(){say('');set(blank(),{wave:600,dir:'o',sound:false});
+ {d:7,run(){set(blank(),{wave:0});at(.4,()=>{const g=blank();g[R>>1][C>>1]={v:.9};set(g,{wave:0})});
+   at(.9,()=>{const g=blank(),top=NAR?8:5;let r=lines(g,top,"YOU'VE WATCHED THOUSANDS",'bone');lines(g,r+1,'GET CAST AND WIN','bone');set(g,{wave:1300})});
+   at(1.2,()=>vo('cold','Hundreds of thousands apply. Most of them walk in cold.'));at(2.6,thump)}},
+ {d:6,run(){say('');const top=NAR?6:3,row=top+(NAR?3:2),base=g=>{lines(g,top,'NEXT TIME IT','bone');return g};
+   set(base(text2(blank(),row,'COULD BE','bone')),{wave:600});at(1.3,()=>set(base(text2(blank(),row,'SHOULD BE','pink')),{wave:500}));
+   at(2.6,()=>set(base(text2(blank(),row,'CAN BE','hot')),{wave:500}));
+   at(3.7,()=>{const g=base(text2(blank(),row,'CAN BE','hot'));lit(g,mask('YOU',NAR?12:10,NAR?top+8:top+5,NAR?.98:.5),.95);set(g,{wave:450,dir:'o'});state.glow=1;thump()})}},
+ {d:MONT.length*1.65+.4,run(){state.glow=0;MONT.forEach((k,i)=>{const lab=CL[k].label;at(i*1.65,()=>set(labelBoard('EVERY MOMENT',lab),{wave:260,jit:50}));at(i*1.65+.32,()=>dive(k,tileOf(lab),.95))})}},
+ {d:7.5,run(){const lab=CL.offer.label;set(labelBoard('',lab),{wave:300});at(.3,()=>dive('offer',tileOf(lab),2.3));at(.5,()=>vo('mind','Every show is a game. I teach you the math the cameras never show.'));
+   at(3.6,()=>{const head=g=>{const r=lines(g,1,'THE OFFER $52,000','pink');lines(g,r,'PLAY NO DEAL 100 TIMES','bone');return g};const n=4,cw=NAR?3:8,gapc=Math.floor((C-n*cw)/(n+1)),tot=[52,27,14,7];
+     for(let s=1;s<=6;s++)at(3.6+s*.4,()=>{const g=head(blank());tot.forEach((T,i)=>{const h=Math.round(T/52*(R-(NAR?12:7))*s/6),x0=gapc+i*(cw+gapc);for(let k=0;k<h;k++)for(let w=0;w<cw;w++)g[R-2-k][x0+w]={v:.4+k/(R*1.2)}});if(s===6)text(g,R-1,NAR?'MOST GET LESS':'MOST TAKE HOME LESS','pink');set(g,{wave:200,jit:50})})})}},
+ {d:6,run(){const lab=CL.climb.label;set(labelBoard('',lab),{wave:300});at(.3,()=>dive('climb',tileOf(lab),1.9));at(.6,()=>vo('body','Train for the challenge before it’s real.'));
+   const top=NAR?3:1;for(let s=0;s<4;s++)at(3+s*.75,()=>{const g=blank();text(g,top,'HANG','pink');const sec=String(14+s).padStart(2,'0');lit(g,mask(NAR?sec:'0:'+sec,11,top+(NAR?6:2),NAR?.8:.55),.9);if(NAR)text(g,top+19,'SECONDS','bone');set(g,{wave:200,jit:40});tone('sine',880,.05,.05)})}},
+ {d:6,run(){const lab=CL.lights.label;set(labelBoard('',lab),{wave:300});at(.3,()=>dive('lights',tileOf(lab),1.7));at(.6,()=>vo('spirit','And I keep you steady when the lights hit.'));
+   at(2.9,()=>{state.b1=performance.now();let lastW='';state.tick=now=>{const t=(now-state.b1)/1000,ph=Math.min(1,t/2.2),w='BREATHE',g=blank(),rad=2+ph*(NAR?11:8);
+     for(let r=0;r<R;r++)for(let c=0;c<C;c++){const d=Math.hypot((c-C/2+.5)/(NAR?1:1.6),r-R/2+.5),k=Math.abs(d-rad),k2=Math.abs(d-rad*.55);if(k<.6)g[r][c]={v:.85};else if(k2<.45)g[r][c]={v:.5}}
+     text(g,R>>1,w,'bone');if(w!==lastW){lastW=w;tone('sine',196,1.4,.08)}set(g,{wave:0,jit:0,sound:false})}})}},
+ {d:12,run(){state.tick=null;say('');set(blank(),{wave:600,dir:'o',sound:false});
    const top=NAR?4:0,rows=NAR?9:10,m=mask('ACE',rows,top,NAR?.86:.46);
    at(.9,()=>{const g=blank();lit(g,m,.88);set(g,{wave:1400,dir:'x'})});at(2.4,thump);
-   at(3.0,()=>{if(hello){try{hello.currentTime=0;hello.muted=false;hello.play().catch(()=>{})}catch{}}state.voice=performance.now();say('I’m Ace. I’m going to coach you to get cast, and then to win.')});
-   state.tick=now=>{if(!state.voice)return;const t=hello&&!hello.paused?hello.currentTime:(now-state.voice)/1000;if(t>4.6&&hello&&!hello.paused)hello.pause();
+   at(3.0,()=>{duckBed(true);if(hello){try{hello.currentTime=0;hello.muted=false;hello.play().catch(()=>{})}catch{}}state.voice=performance.now();say('I’m Ace. I’m going to coach you to get cast, and then to win.')});
+   state.tick=now=>{if(!state.voice)return;const t=hello&&!hello.paused?hello.currentTime:(now-state.voice)/1000;if(t>4.6&&hello&&!hello.paused){hello.pause();duckBed(false)}
      const e=t<4.6?envAt(t):0,g=blank();lit(g,m,.88);const cy=NAR?top+rows+8:R-3,hm=NAR?5:3;
      for(let c=0;c<C;c++){const d=Math.abs(c-C/2+.5)/(C/2),wob=.55+.45*Math.sin(c*1.3+t*9),h=Math.round(e*hm*wob*(1-d*.7));for(let r=-h;r<=h;r++)if(g[cy+r])g[cy+r][c]={v:Math.max(.3,1-Math.abs(r)/(h+1)*.7)};if(!h)g[cy][c]={v:.25}}
      const w=t>2.98&&t<3.9?'CAST':t>4.2&&t<5.6?'WIN':'';if(w)text(g,cy+(NAR?7:4),w,'hot');set(g,{wave:0,jit:0,sound:false})}}},
- {d:10,run(){state.tick=null;state.voice=0;say('Every show is a game. I teach you the math the cameras never show.',1);
-   const top=1,head=g=>{const r=lines(g,top,'THE OFFER $52,000','pink');lines(g,r,'PLAY NO DEAL 100 TIMES','bone');return g};
-   set(head(blank()),{wave:800});const n=4,cw=NAR?3:8,gapc=Math.floor((C-n*cw)/(n+1)),tot=[52,27,14,7];
-   const label=NAR?['LESS','','','MORE']:['WALK AWAY WITH LESS','','','MORE'];
-   for(let s=1;s<=10;s++)at(1+s*.5,()=>{const g=head(blank());tot.forEach((T,i)=>{const h=Math.round(T/52*(R-(NAR?12:7))*s/10),x0=gapc+i*(cw+gapc);for(let k=0;k<h;k++)for(let w=0;w<cw;w++)g[R-2-k][x0+w]={v:.4+k/(R*1.2)}});
-     if(s===10){text(g,R-1,NAR?'MOST GET LESS':'MOST TAKE HOME LESS','pink')}set(g,{wave:250,jit:60});clack(.6)});at(6.2,thump)}},
- {d:8,run(){say('Train for the challenge before it’s real.',1);const top=NAR?3:1;
-   for(let s=0;s<8;s++)at(s,()=>{const g=blank();text(g,top,'HANG','pink');const sec=String(12+s).padStart(2,'0');lit(g,mask(NAR?sec:'0:'+sec,NAR?11:11,top+(NAR?6:2),NAR?.8:.55),.9);if(NAR)text(g,top+19,'SECONDS','bone');
-     const y=R-2;for(let c=0;c<C;c++){const k=(c+s*3)%8;g[y-(k===0?2:k===1?1:0)][c]={v:.55}}set(g,{wave:200,jit:40});tone('sine',880,.05,.05)})}},
- {d:8,run(){say('And I keep you steady when the lights hit.',1);let lastW='';
-   state.tick=now=>{const t=(now-state.b0)/1000,ph=t<3?t/3:t<4.5?1:1-(t-4.5)/3.5,w=t<3?'IN':t<4.5?'HOLD':'OUT',g=blank(),rad=2+ph*(NAR?11:8);
-     for(let r=0;r<R;r++)for(let c=0;c<C;c++){const d=Math.hypot((c-C/2+.5)/(NAR?1:1.6),r-R/2+.5),k=Math.abs(d-rad),k2=Math.abs(d-rad*.55);if(k<.6)g[r][c]={v:.85};else if(k2<.45)g[r][c]={v:.5}}
-     text(g,R>>1,w,'bone');if(w!==lastW){lastW=w;tone('sine',w==='IN'?220:w==='OUT'?165:196,1.2,.08)}set(g,{wave:0,jit:0,sound:false})}}},
- {d:10,run(){state.tick=null;say('');const rows=[['WORK THE ROOM','NOW BOARDING','pink'],['CLOSE YOUR GAP','NOW BOARDING','pink'],['ROAD TO CASTING','NOW BOARDING','pink']];
-   const build=n=>{const g=blank();station(g,'YOUR ROAD',rows.slice(0,n),'STATUS',NAR?2:1);if(n===4)lines(g,NAR?R-3:R-2,'US PATENT PENDING','bone');return g};
-   for(let i=1;i<=4;i++)at(.2+i*1.1,()=>{set(build(i),{wave:500});if(i<4)chime()})}},
- {d:10,run(){say('Wave one is 150 seats, for past Beast Games contestants only. Train five days a week to keep yours.',1);
-   const top=0;const head=g=>{let r=lines(g,top,'WAVE ONE 150 SEATS','pink');r=lines(g,r,'PAST BEAST GAMES CONTESTANTS ONLY','bone');return r};
+ {d:9,run(){state.tick=null;state.voice=0;say('');const rows=[['WORK THE ROOM','NOW BOARDING','pink'],['CLOSE YOUR GAP','NOW BOARDING','pink'],['ROAD TO CASTING','NOW BOARDING','pink']];
+   const top=NAR?2:1,build=n=>{const g=blank();station(g,'YOUR ROAD',rows.slice(0,n),'STATUS',top);if(n===4)lines(g,NAR?R-3:R-2,'US PATENT PENDING','bone');return g};
+   const rowTile=i=>NAR?[top+3+i*4,3]:[top+3+i*2,8];
+   at(.2,()=>{set(build(1),{wave:500});chime()});at(.7,()=>dive('room',rowTile(0),1.1));
+   at(2.8,()=>{set(build(2),{wave:500});chime()});
+   at(3.9,()=>{set(build(3),{wave:500});chime()});at(4.4,()=>dive('casting',rowTile(2),1.1));
+   at(6.6,()=>set(build(4),{wave:500}))}},
+ {d:10,run(){vo('seats','Wave one is 150 seats, for past Beast Games contestants only. Train five days a week to keep yours.');
+   const head=g=>{let r=lines(g,0,'WAVE ONE 150 SEATS','pink');r=lines(g,r,'PAST BEAST GAMES CONTESTANTS ONLY','bone');return r};
    const g0=blank(),r0=head(g0);set(g0,{wave:700});
    const s=seats(),slots=[],bw=NAR?15:30,bh=Math.ceil(s.total/bw),x0=Math.floor((C-bw)/2),y0=r0+Math.max(1,Math.floor((R-2-r0-bh)/2));for(let r=0;r<bh;r++)for(let c=0;c<bw;c++)slots.push([y0+r,x0+c]);const use=slots.slice(0,s.total);
    const ord=use.map((_,i)=>i).sort((a,b)=>((Math.sin(a*12.9898)*43758.5)%1+1)%1-((Math.sin(b*12.9898)*43758.5)%1+1)%1);
-   at(1.4,()=>{const g=blank();head(g);use.forEach(([r,c],i)=>{const j=ord.indexOf(i);g[r][c]=j<s.confirmed?{v:.95}:j<s.confirmed+s.un?{v:.45,blink:1}:{v:.12}});set(g,{wave:1600,dir:'o'})});
-   const cd=()=>{const ms=Math.max(0,Date.UTC(2027,0,14,5)-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;return NAR?`${d}D ${String(h).padStart(2,'0')}H ${String(m).padStart(2,'0')}M ${String(sc).padStart(2,'0')}S`:`CLAIMS CLOSE IN ${d}D ${String(h).padStart(2,'0')}H ${String(m).padStart(2,'0')}M ${String(sc).padStart(2,'0')}S`};
-   for(let k=0;k<7;k++)at(3+k,()=>{const g=blank();head(g);use.forEach(([r,c],i)=>{const j=ord.indexOf(i);g[r][c]=j<s.confirmed?{v:.95}:j<s.confirmed+s.un?{v:.45,blink:1}:{v:.12}});text(g,R-1,cd(),'pink');set(g,{wave:120,jit:30})})}},
- {d:8,run(){say('Your number’s waiting. Go claim it.',1);const y=NAR?9:5;
+   const lamps=g=>use.forEach(([r,c],i)=>{const j=ord.indexOf(i);g[r][c]=j<s.confirmed?{v:.95}:j<s.confirmed+s.un?{v:.45,blink:1}:{v:.12}});
+   at(1.2,()=>{const g=blank();head(g);lamps(g);set(g,{wave:1500,dir:'o'})});
+   const cd=()=>{const ms=Math.max(0,Date.UTC(2027,0,14,5)-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60,p=v=>String(v).padStart(2,'0');return (NAR?'':'CLAIMS CLOSE IN ')+`${d}D ${p(h)}H ${p(m)}M ${p(sc)}S`};
+   for(let k=0;k<7;k++)at(3+k,()=>{const g=blank();head(g);lamps(g);text(g,R-1,cd(),'pink');set(g,{wave:120,jit:30})})}},
+ {d:6.5,run(){const y=NAR?9:5;at(.2,()=>vo('claim','Your number’s waiting. Go claim it.'));
    const build=d=>{const g=blank();text(g,y,'PLAYER','bone');const x=Math.floor((C-4)/2);[...d].forEach((ch,i)=>g[y+3][x+i]={ch,ink:'hot'});lines(g,y+(NAR?8:7),'YOUR NUMBER IS WAITING','bone');return g};
-   for(let k=0;k<6;k++)at(.3+k*.6,()=>set(build(Array.from({length:4},()=>GLYPH[26+(Math.random()*10|0)]).join('')),{wave:200}));
-   at(4.1,()=>set(build('____'),{wave:300}));at(6.2,()=>{thump();finish()})}}
+   for(let k=0;k<5;k++)at(.3+k*.55,()=>set(build(Array.from({length:4},()=>GLYPH[26+(Math.random()*10|0)]).join('')),{wave:200}));
+   at(3.2,()=>set(build('____'),{wave:300}));at(5.2,()=>{thump();finish()})}}
 ];
 function text2(g,row,s,ink){lines(g,row,s,ink);return g}
 function blinkWord(w){for(const row of cells)for(const cell of row)if(cell.to&&cell.to.ch&&w.includes(cell.to.ch)&&cell.to.ink==='hot'){cell.to={...cell.to,blink:1};cell.shown=cell.to}}
@@ -126,14 +166,18 @@ const start=()=>{beatI=-1;let acc=0;B.forEach(b=>{b.s=acc;acc+=b.d});state.total
 function loop(now){if(done)return;const el=(now-t0)/1000;
   const i=B.findIndex(b=>el>=b.s&&el<b.s+b.d);if(i!==beatI&&i>=0){beatI=i;state.b0=t0+B[i].s*1000;state.tick=null;timers=timers.filter(x=>x.t<=now&&false);B[i].run()}
   const due=timers.filter(x=>x.t<=now);timers=timers.filter(x=>x.t>now);due.forEach(x=>x.fn());
-  if(state.tick)state.tick(now);draw(now);raf=requestAnimationFrame(loop)}
-function finish(){if(done)return;done=true;cancelAnimationFrame(raf);timers=[];if(hello)try{hello.pause()}catch{}
+  if(state.tick)state.tick(now);draw(now);diveTick(now);raf=requestAnimationFrame(loop)}
+function finish(){if(done)return;done=true;cancelAnimationFrame(raf);timers=[];if(hello)try{hello.pause()}catch{}Object.values(VO).forEach(a=>{try{a.pause()}catch{}});Object.values(players).forEach(p=>{try{p.pauseVideo()}catch{}});stopBed();state.dive=null;
   const root=cv.closest('#film');root.classList.add('out');setTimeout(()=>onEnd&&onEnd(),reduce?0:650)}
-const resize=()=>{if(!cv)return;fit()};
+const resize=()=>{if(!cv)return;fit();sizeLayer()};
 window.FILM={
   /* call inside the tap, so iPhone lets Ace's clip play later */
-  prime(src){A();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();hello=new Audio(src);hello.preload='auto';hello.muted=true;hello.playsInline=true;const p=hello.play();if(p)p.then(()=>{if(hello.muted)hello.pause()}).catch(()=>{})},
-  play(canvas,caption,end){cv=canvas;ctx=cv.getContext('2d');cap=caption;onEnd=end;done=false;state={};cells=null;C=R=0;fit();addEventListener('resize',resize);
+  /* call inside the tap, so iPhone lets every clip play later */
+  prime(base){A();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();const mk=src=>{const a=new Audio(src);a.preload='auto';a.muted=true;a.playsInline=true;const p=a.play();if(p)p.then(()=>{if(a.muted)a.pause()}).catch(()=>{});return a};
+    hello=mk(base.hello);for(const k of ['cold','mind','body','spirit','seats','claim'])VO[k]=mk(base.ace+'film.'+k+'.mp3');state.bedSrc=base.bed},
+  play(canvas,caption,end){cv=canvas;ctx=cv.getContext('2d');cap=caption;onEnd=end;done=false;const bs=state.bedSrc;state={};cells=null;C=R=0;
+    CL={};for(const [k,d] of Object.entries(DEF)){const o=(window.FILM_CLIPS||{})[k];CL[k]=Object.assign({},d,{img:(window.FILM_IMG||'')+d.img},o||{});if(o&&(o.yt||o.video))delete CL[k].img}
+    fit();if(!layer)buildLayer();else sizeLayer();addEventListener('resize',resize);startBed(bs);
     (document.fonts?document.fonts.load('900 40px Archivo').then(start,start):start())},
   stop(){finish()},
   /* testing: jump the clock */
