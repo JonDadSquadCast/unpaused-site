@@ -62,6 +62,7 @@ a.go{display:inline-grid;place-items:center;text-decoration:none}
 .dl{font-size:clamp(18px,1.5vw,21px);line-height:1.4;margin:0 0 26px;color:var(--bone);max-width:34ch}.dl b{color:#ffb3d4}
 .dact{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}
 .dplay{display:inline-flex;align-items:center;gap:12px}.dplay svg{width:16px;fill:currentColor}
+.dplay[hidden]{display:none}.dplay[hidden]+.dskip{background:var(--pink);border-color:var(--pink);color:var(--ink)}
 .dskip{border:1.5px solid #ffffff55;background:#140c1099;border-radius:999px;min-height:60px;padding:0 26px;font-weight:800;font-size:17px}.dskip:hover{border-color:var(--bone)}
 .tl{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
 .tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--pink) 0 12%,#ffffff2e 12%)}
@@ -93,8 +94,8 @@ a.go{display:inline-grid;place-items:center;text-decoration:none}
 <p class="dl">Wave one is <b>150 seats</b>, only for past Beast Games contestants. Claim yours before they’re gone.</p>
 <p class="dmini" id="dMini" aria-hidden="true"></p><div class="dact"><button class="go dplay" id="dPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>What is Unpaused</button><button class="dskip" id="dSkip" type="button">Skip to claim my Player Number</button></div>
 <ol class="tl" aria-label="Timeline"><li class="now"><i></i><b>Now</b><span>Wave one claims are open</span></li><li><i></i><b>Fri, Jan 8</b><span>The app opens for players who are in</span></li><li><i></i><b>Wed, Jan 13</b><span>Wave one claims close at midnight ET</span></li><li><i></i><b id="tlN">Next</b><span id="tlNs">Waves two and three bring more seats</span></li></ol></div>
-<div class="dlive" aria-live="polite"><div><div class="dcl" id="dCdl">Claims close in</div><div class="cd4" id="dCd" role="timer"></div></div>
-<div class="dseat"><div class="num" id="dLeft">—</div><p id="dLeftT">seats left of 150</p></div>
+<div class="dlive"><div><div class="dcl" id="dCdl">Claims close in</div><div class="cd4" id="dCd" role="timer"></div></div>
+<div class="dseat" aria-live="polite"><div class="num" id="dLeft">—</div><p id="dLeftT">seats left of 150</p></div>
 <div class="lamps" id="dLamps" role="img"></div>
 <div class="key"><span><i class="l0" style="background:#2b1e24;box-shadow:inset 0 0 0 1px #5d4550"></i>Open</span><span><i style="background:#7a2a50"></i>Claimed, being checked</span><span><i style="background:#ff70ae;box-shadow:0 0 6px #ff2e88"></i>Verified</span></div>
 <p class="dfine">Counts only. No names are shown. Unpaused is not affiliated with or endorsed by Beast Games.</p></div>
@@ -212,10 +213,11 @@ const tick=()=>{let ms=Math.max(0,CLOSE-Date.now());if(!ms){$('dCdl').textConten
   const v=[d,h,m,sc].map(x=>String(Math.min(99,x)).padStart(2,'0')).join('');[...v].forEach((c,i)=>{if(cdPrev[i]===c)return;const t=CT[i];t.textContent=c;if(!still&&cdPrev){t.classList.remove('f');void t.offsetWidth;t.classList.add('f')}});cdPrev=v;
   $('dMini').dataset.c=ms?`claims close in ${d}d ${h}h ${m}m`:'claims are closed';mini();$('dCd').setAttribute('aria-label',`${d} days, ${h} hours, ${m} minutes left to claim`)};
 tick();setInterval(()=>{if(!door.hidden)tick()},1000);
-const enter=()=>{door.hidden=true;$('film').hidden=true;document.body.style.overflow='';scrollTo({top:0});const h=$('h');h.tabIndex=-1;h.focus({preventScroll:true})};
-if(!key&&location.hash!=='#claim'){door.hidden=false;document.body.style.overflow='hidden'}
+const M=document.querySelector('main');const enter=()=>{M.inert=false;door.inert=false;door.hidden=true;$('film').hidden=true;document.body.style.overflow='';scrollTo({top:0});const h=$('h');h.tabIndex=-1;h.focus({preventScroll:true})};
+if(!location.pathname.includes('beta-next')){$('dPlay').hidden=true;$('dSkip').textContent='Claim my Player Number'}
+if(!key&&location.hash!=='#claim'){M.inert=true;door.hidden=false;document.body.style.overflow='hidden'}
 $('dSkip').onclick=()=>{beep(880,.06,.05);enter()};
-$('dPlay').onclick=()=>{$('film').hidden=false;$('fDone').focus()};
+$('dPlay').onclick=()=>{door.inert=true;$('film').hidden=false;$('fDone').focus()};
 $('fDone').onclick=enter;$('fSkip').onclick=enter;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('film').hidden)enter()});
 if(REAL){$('pv').hidden=true;document.querySelector('main').style.minHeight='100svh';back().catch(()=>false).then(()=>load());setInterval(()=>document.hidden||mode==='done'||mode==='proof'||load(),15000)}
