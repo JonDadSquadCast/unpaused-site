@@ -78,8 +78,8 @@ const buildLayer=()=>{const wrap=document.createElement('div');wrap.className='f
   for(const [k,c] of Object.entries(CL)){const el=document.createElement('div');el.className='fclip';el.dataset.k=k;layer.appendChild(el);
     if(c.img){el.style.backgroundImage=`url(${c.img})`;c.ready=true}
     else if(c.video){const v=document.createElement('video');v.src=c.video;v.muted=true;v.playsInline=true;v.preload='auto';v.loop=true;el.appendChild(v);c.el=v;c.ready=true}
-    else if(c.yt){const host=document.createElement('div');el.appendChild(host);ytReady.then(()=>{players[k]=new YT.Player(host,{videoId:c.yt,playerVars:{start:Math.floor(c.start||0),autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0,mute:1},
-      events:{onReady:e=>{e.target.mute();e.target.seekTo(c.start||0,true);setTimeout(()=>e.target.pauseVideo(),400);c.ready=true}}})})}}
+    else if(c.yt){const host=document.createElement('div');el.appendChild(host);ytReady.then(()=>{players[k]=new YT.Player(host,{videoId:c.yt,playerVars:{start:Math.floor(c.start||0),autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,cc_load_policy:0,modestbranding:1,playsinline:1,rel:0,mute:1},
+      events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch{}e.target.seekTo(c.start||0,true);setTimeout(()=>e.target.pauseVideo(),400);c.ready=true}}})})}}
   sizeLayer()};
 const sizeLayer=()=>{if(!layer)return;const W=cv.clientWidth,H=cv.clientHeight,iw=Math.max(W,H*16/9)*1.18,ih=iw*9/16;layer.style.width=W+'px';layer.style.height=H+'px';
   layer.querySelectorAll('iframe,video').forEach(f=>{f.style.width=iw+'px';f.style.height=ih+'px';f.style.left=(W-iw)/2+'px';f.style.top=(H-ih)/2+'px'})};
