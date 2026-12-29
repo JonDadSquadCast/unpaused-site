@@ -71,6 +71,7 @@ input{flex:1;font:inherit;font-size:19px;font-weight:800;letter-spacing:.14em;ba
 .enter:active{transform:scale(.97)}.enter:focus-visible{outline:3px solid var(--bone);outline-offset:4px}
 @media(max-width:420px){.see{font-size:16px;padding-right:16px;gap:12px}}.ask{grid-auto-flow:dense}.see{grid-column:1/-1;grid-row:2;justify-self:start;display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:var(--pink);border-radius:999px;padding:8px 30px 8px 8px;min-height:76px;font:900 clamp(19px,1.9vw,24px)/1.1 var(--f);font-variation-settings:"wdth" 108;box-shadow:0 0 0 8px rgba(255,46,136,.22),0 0 60px -8px rgba(255,46,136,.8);transition:transform .15s var(--out)}.see small{display:block;font-weight:700;font-size:14px;font-variation-settings:normal;opacity:.75}.see .ic{width:60px;height:60px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}.see .ic svg{width:22px;fill:var(--pink);margin-left:4px}.see:active{transform:scale(.97)}.see:focus-visible{outline:3px solid var(--bone);outline-offset:4px}
 .lede{display:grid;gap:10px}.ask .sub{max-width:26ch}.tagl{margin:0;font-weight:700;font-size:14px;color:var(--taupe);line-height:1.5}.tagl b{color:var(--pink);font-weight:900}.see2{grid-column:1/-1;grid-row:3;justify-self:start;color:var(--bone);font-weight:800;font-size:16px;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:5px;text-decoration-thickness:2px;padding:6px 0}
+.see.bg{grid-row:1;margin-bottom:14px}.more a:first-child{border:2px solid var(--pink);border-radius:999px;padding:0 22px;min-height:52px;text-decoration:none}.lede{grid-column:1/-1;grid-row:2}.more{grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}.more a,.more button{appearance:none;border:0;background:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0;color:var(--bone);font:800 16px/1.2 var(--f);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:5px;text-decoration-thickness:2px}.more :focus-visible{outline:3px solid var(--bone);outline-offset:3px;border-radius:4px}.ask form,.ask .enter{grid-column:1/-1;grid-row:4}.ask form{max-width:520px;width:100%}.legal{margin:0;grid-column:1/-1;grid-row:5;font-size:14px;color:var(--taupe)}
 .msg{min-height:1.5em;font-size:15px;font-weight:700;margin:0;color:var(--bone)}
 .tc{color:var(--taupe)}
 .tc i{flex:1;height:4px;border-radius:2px;background:rgba(248,242,234,.18);position:relative;overflow:hidden}
@@ -88,14 +89,15 @@ input{flex:1;font:inherit;font-size:19px;font-weight:800;letter-spacing:.14em;ba
     </h1>
   <div class="ask">
     <div class="lede"><p class="sub" id="sub">Train your mind, body and spirit to get cast and win on the shows you watch.</p><p class="tagl">AI audition and training coach <b>·</b> A community that trains together <b>·</b> U.S. patent pending</p></div>
-    <a class="see" href="/preview/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span><span>See what Unpaused is<small>90 seconds · sound on</small></span></a>
-    <a class="see2" href="/preview/#join">Find your character and get a player number</a>
+    <a class="see bg" href="/beta/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span><span><span id="bgt">Played Beast Games? Claim your seat</span><small id="bgs">150 seats, past contestants only</small></span></a>
+    <nav class="more" aria-label="More"><a href="/preview/">See what Unpaused is</a><a href="/preview/#join">Get a player number</a><button type="button" id="pw" aria-expanded="false" aria-controls="f">I have a passphrase</button></nav>
     <button class="enter" id="enter" type="button" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span>Press play to enter</button>
-    <form id="f" novalidate>
-      <label for="p">Have an invite? Type your passphrase</label>
+    <form id="f" novalidate hidden>
+      <label for="p">Type your passphrase</label>
       <div class="field" id="field"><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required><button class="play" id="go" type="submit" aria-label="Press play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></button></div>
       <p class="msg" id="m" aria-live="polite"></p>
     </form>
+    <p class="legal">Unpaused is not affiliated with or endorsed by Beast Games.</p>
   </div>
 </main>
 <div class="tc" aria-hidden="true"><span>Private preview</span><i></i><span>00:00</span></div>
@@ -213,6 +215,8 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();if(!inp.value.trim()){$
 if(reduce){LINES.forEach((l,r)=>[...l].forEach((c,i)=>set(R[r][i],c)));[...'YOU'].forEach((c,i)=>set(W[10+i],c));peakNow()}
 else{LINES.forEach((l,r)=>rowIn(R[r],l,250+r*620));setTimeout(()=>{[...'YOU'].forEach((c,i)=>setTimeout(()=>roll(W[10+i],c,4),i*60));cycle()},250+6*620+250)}
 let saved=null;try{saved=localStorage.getItem(K)}catch(e){}/* a returning visitor is recognised, but the screen always waits for them to press play */
-if(saved){open(saved).then(h=>{if(h===null||opened)return;document.body.classList.add('back');const en=$('#enter');en.hidden=false;$('#f').hidden=true;en.addEventListener('click',()=>{if(opened)return;en.disabled=true;clack(1);launch(h,false)});try{en.focus({preventScroll:true})}catch(e){}}).catch(()=>{})}
-setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},300);}
+if(saved){open(saved).then(h=>{if(h===null||opened)return;document.body.classList.add('back');const en=$('#enter');en.hidden=false;$('#f').hidden=true;$('#pw').hidden=true;en.addEventListener('click',()=>{if(opened)return;en.disabled=true;clack(1);launch(h,false)});try{en.focus({preventScroll:true})}catch(e){}}).catch(()=>{})}
+$('#pw').addEventListener('click',()=>{const f=$('#f');f.hidden=!f.hidden;$('#pw').setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden)inp.focus()});
+/* the seat count on the button is the live one; if it can't load, the button still says what it is */
+fetch('https://ioaxwmuubgltjehboppt.supabase.co/rest/v1/rpc/beta_status',{method:'POST',headers:{apikey:'sb_publishable_WAl-rQvAj6VR040TG_iYjg_WrKuvQqp','Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():0).then(s=>{if(!s)return;if(s.state==='open')$('#bgs').textContent=s.left+' of '+s.total+' seats left';else if(s.state!=='soon'){$('#bgt').textContent='Played Beast Games? Get in line';$('#bgs').textContent='Every seat is taken. Alternates come next'}}).catch(()=>{});}
 </script></body></html>
