@@ -80,7 +80,7 @@ const buildLayer=()=>{const wrap=document.createElement('div');wrap.className='f
     if(c.img){el.style.backgroundImage=`url(${c.img})`;c.ready=true}
     else if(c.video){const v=document.createElement('video');v.src=c.video;v.muted=true;v.playsInline=true;v.preload='auto';v.loop=true;el.appendChild(v);c.el=v;c.ready=true}
     else if(c.yt){const host=document.createElement('div');el.appendChild(host);ytReady.then(()=>{players[k]=new YT.Player(host,{videoId:c.yt,playerVars:{start:Math.max(0,Math.floor((c.start||0)-2)),autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,cc_load_policy:0,modestbranding:1,playsinline:1,rel:0,mute:1},
-      events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch{}sizeLayer();warm(e.target,c);c.ready=true}}})})}}
+      events:{onStateChange:e=>{if(e.data===1)try{e.target.setOption('captions','track',{});e.target.unloadModule('captions')}catch{}},onReady:e=>{e.target.mute();try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch{}sizeLayer();warm(e.target,c);c.ready=true}}})})}}
   sizeLayer()};
 /* the moment opens into a 16:9 window inside the board, so nothing in the picture is cropped by the board's shape;
    only YouTube's own top title strip and bottom bar (a fixed ~60px band) are cut off */
@@ -88,8 +88,8 @@ const WIN={x:0,y:0,w:0,h:0};
 const sizeLayer=()=>{if(!layer)return;const W=cv.clientWidth,H=cv.clientHeight;layer.style.width=W+'px';layer.style.height=H+'px';
   let w=W,h=W*9/16;if(h>H){h=H;w=H*16/9}WIN.w=w;WIN.h=h;WIN.x=(W-w)/2;WIN.y=(H-h)/2;
   layer.querySelectorAll('.fclip').forEach(e=>{e.style.inset='auto';e.style.left=WIN.x+'px';e.style.top=WIN.y+'px';e.style.width=w+'px';e.style.height=h+'px'});
-  const band=Math.min(64,h*.14),ih=h+band*2,iw=ih*16/9;
-  layer.querySelectorAll('iframe,video').forEach(f=>{f.style.width=iw+'px';f.style.height=ih+'px';f.style.left=(w-iw)/2+'px';f.style.top=-band+'px'})};
+  const bt=Math.min(40,h*.09),bb=Math.min(64,h*.14),ih=h+bt+bb,iw=ih*16/9;
+  layer.querySelectorAll('iframe,video').forEach(f=>{f.style.width=iw+'px';f.style.height=ih+'px';f.style.left=(w-iw)/2+'px';f.style.top=-bt+'px'})};
 /* open a moment out of tile [r,c], hold, then close back into it */
 window.__fp=()=>Object.fromEntries(Object.entries(players).map(([k,p])=>{try{return[k,[p.getPlayerState(),+p.getCurrentTime().toFixed(1)]]}catch{return[k,'x']}}));
 /* warm clips one at a time: many players buffering at once make some of them never start */
