@@ -13,9 +13,10 @@ let C,R,NAR,cv,ctx,cells,cap,raf,t0,audioCtx,master,hello,done,onEnd,lastClack=0
 /* ---------- sound: synthesized in code, nothing licensed ---------- */
 const A=()=>{if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.55;master.connect(audioCtx.destination)}catch{return null}}return audioCtx};
 const tone=(type,f,dur,peak,f2)=>{const a=A();if(!a)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)};
-const clack=(v=1)=>{const n=performance.now();if(n-lastClack<22)return;lastClack=n;tone('square',1500+Math.random()*600,.028,.028*v)};
-const thump=()=>{tone('sine',110,.45,.5,42)};
-const chime=()=>{tone('sine',1318,.9,.07);tone('sine',1975,.7,.035)};
+const emit=(n,x)=>{try{window.__snd&&window.__snd(n,x)}catch{}};
+const clack=(v=1)=>{const n=performance.now();if(n-lastClack<22)return;lastClack=n;emit('clack',v);tone('square',1500+Math.random()*600,.028,.028*v)};
+const thump=()=>{emit('thump');tone('sine',110,.45,.5,42)};
+const chime=()=>{emit('chime');tone('sine',1318,.9,.07);tone('sine',1975,.7,.035)};
 
 /* ---------- grid ---------- */
 const blank=()=>Array.from({length:R},()=>Array.from({length:C},()=>null));
@@ -97,13 +98,13 @@ const diveTick=now=>{const d=state.dive;if(!d){cv.style.transform='';cv.style.fi
   const E=t<d.i?1-Math.pow(1-e,3):e*e*(3-2*e),tw=state.tw,W=tw*C,H=tw*R,x0=d.c*tw,y0=d.r*tw,s=1+E*5;
   cv.style.transformOrigin=`${x0+tw/2}px ${y0+tw/2}px`;cv.style.transform=`scale(${s})`;cv.style.filter=`blur(${E*7}px) brightness(${1-E*.4})`;
   const L=x0*(1-E),T=y0*(1-E),Rr=(W-x0-tw)*(1-E),B2=(H-y0-tw)*(1-E),rad=tw*.14*(1-E)+E*10;layer.style.clipPath=`inset(${T}px ${Rr}px ${B2}px ${L}px round ${rad}px)`};
-const whoosh=()=>{const a=A();if(!a)return;const t=a.currentTime,n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.5,a.sampleRate),dd=b.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2);n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(2400,t+.35);const g=a.createGain();g.gain.value=.12;n.connect(f);f.connect(g);g.connect(master);n.start(t)};
+const whoosh=()=>{emit('whoosh');const a=A();if(!a)return;const t=a.currentTime,n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.5,a.sampleRate),dd=b.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2);n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(2400,t+.35);const g=a.createGain();g.gain.value=.12;n.connect(f);f.connect(g);g.connect(master);n.start(t)};
 
 /* ---------- voice and music ---------- */
 let VO={},bed=null,bedGain=null;
-const vo=(k,cap)=>{const a=VO[k];if(cap)say(cap,1);if(!a)return;try{a.currentTime=0;a.muted=false;a.play().catch(()=>{})}catch{}duckBed(true);a.onended=()=>duckBed(false)};
-const duckBed=on=>{if(!bedGain||!audioCtx)return;const t=audioCtx.currentTime;bedGain.gain.cancelScheduledValues(t);bedGain.gain.setTargetAtTime(on?.13:.32,t,.15)};
-const startBed=async src=>{const a=A();if(!a||!src)return;try{const buf=await(await fetch(src)).arrayBuffer();const b=await a.decodeAudioData(buf);bed=a.createBufferSource();bed.buffer=b;bed.loop=true;bedGain=a.createGain();bedGain.gain.value=0;bed.connect(bedGain);bedGain.connect(a.destination);bed.start();bedGain.gain.setTargetAtTime(.32,a.currentTime,.8)}catch{}};
+const vo=(k,cap)=>{emit('vo',k);const a=VO[k];if(cap)say(cap,1);if(!a)return;try{a.currentTime=0;a.muted=false;a.play().catch(()=>{})}catch{}duckBed(true);a.onended=()=>duckBed(false)};
+const duckBed=on=>{emit('duck',on);if(!bedGain||!audioCtx)return;const t=audioCtx.currentTime;bedGain.gain.cancelScheduledValues(t);bedGain.gain.setTargetAtTime(on?.13:.32,t,.15)};
+const startBed=async src=>{emit('bed',src);const a=A();if(!a||!src)return;try{const buf=await(await fetch(src)).arrayBuffer();const b=await a.decodeAudioData(buf);bed=a.createBufferSource();bed.buffer=b;bed.loop=true;bedGain=a.createGain();bedGain.gain.value=0;bed.connect(bedGain);bedGain.connect(a.destination);bed.start();bedGain.gain.setTargetAtTime(.32,a.currentTime,.8)}catch{}};
 const stopBed=()=>{if(bedGain&&audioCtx)bedGain.gain.setTargetAtTime(0,audioCtx.currentTime,.25);setTimeout(()=>{try{bed&&bed.stop()}catch{}},1200)};
 
 /* ---------- the beats (seconds) ---------- */
@@ -134,8 +135,8 @@ const B=[
  {d:12,run(){at(10.7,()=>pre('room',2));state.tick=null;say('');set(blank(),{wave:600,dir:'o',sound:false});
    const top=NAR?4:0,rows=NAR?9:10,m=mask('ACE',rows,top,NAR?.86:.46);
    at(.9,()=>{const g=blank();lit(g,m,.88);set(g,{wave:1400,dir:'x'})});at(2.4,thump);
-   at(3.0,()=>{duckBed(true);if(hello){try{hello.currentTime=0;hello.muted=false;hello.play().catch(()=>{})}catch{}}state.voice=performance.now();say('I’m Ace. I’m going to coach you to get cast, and then to win.')});
-   state.tick=now=>{if(!state.voice)return;const t=hello&&!hello.paused?hello.currentTime:(now-state.voice)/1000;if(t>4.6&&hello&&!hello.paused){hello.pause();duckBed(false)}
+   at(3.0,()=>{duckBed(true);emit('hello');if(hello){try{hello.currentTime=0;hello.muted=false;hello.play().catch(()=>{})}catch{}}state.voice=performance.now();say('I’m Ace. I’m going to coach you to get cast, and then to win.')});
+   state.tick=now=>{if(!state.voice)return;const t=hello&&!hello.paused?hello.currentTime:(now-state.voice)/1000;if(t>4.6&&hello&&!hello.paused){hello.pause();emit('helloStop');duckBed(false)}
      const e=t<4.6?envAt(t):0,g=blank();lit(g,m,.88);const cy=NAR?top+rows+8:R-3,hm=NAR?5:3;
      for(let c=0;c<C;c++){const d=Math.abs(c-C/2+.5)/(C/2),wob=.55+.45*Math.sin(c*1.3+t*9),h=Math.round(e*hm*wob*(1-d*.7));for(let r=-h;r<=h;r++)if(g[cy+r])g[cy+r][c]={v:Math.max(.3,1-Math.abs(r)/(h+1)*.7)};if(!h)g[cy][c]={v:.25}}
      const w=t>2.98&&t<3.9?'CAST':t>4.2&&t<5.6?'WIN':'';if(w)text(g,cy+(NAR?7:4),w,'hot');set(g,{wave:0,jit:0,sound:false})}}},
@@ -171,7 +172,7 @@ function loop(now){if(done)return;const el=(now-t0)/1000;
   const i=B.findIndex(b=>el>=b.s&&el<b.s+b.d);if(i!==beatI&&i>=0){beatI=i;state.b0=t0+B[i].s*1000;state.tick=null;timers=timers.filter(x=>x.t<=now&&false);B[i].run()}
   const due=timers.filter(x=>x.t<=now);timers=timers.filter(x=>x.t>now);due.forEach(x=>x.fn());
   if(state.tick)state.tick(now);draw(now);diveTick(now);raf=requestAnimationFrame(loop)}
-function finish(){if(done)return;done=true;cancelAnimationFrame(raf);timers=[];if(hello)try{hello.pause()}catch{}Object.values(VO).forEach(a=>{try{a.pause()}catch{}});Object.values(players).forEach(p=>{try{p.pauseVideo()}catch{}});stopBed();state.dive=null;
+function finish(){if(done)return;done=true;emit('end');cancelAnimationFrame(raf);timers=[];if(hello)try{hello.pause()}catch{}Object.values(VO).forEach(a=>{try{a.pause()}catch{}});Object.values(players).forEach(p=>{try{p.pauseVideo()}catch{}});stopBed();state.dive=null;
   const root=cv.closest('#film');root.classList.add('out');setTimeout(()=>onEnd&&onEnd(),reduce?0:650)}
 const resize=()=>{if(!cv)return;fit();sizeLayer()};
 window.FILM={
