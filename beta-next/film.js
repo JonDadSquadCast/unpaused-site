@@ -82,8 +82,14 @@ const buildLayer=()=>{const wrap=document.createElement('div');wrap.className='f
     else if(c.yt){const host=document.createElement('div');el.appendChild(host);ytReady.then(()=>{players[k]=new YT.Player(host,{videoId:c.yt,playerVars:{start:Math.max(0,Math.floor((c.start||0)-2)),autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,cc_load_policy:0,modestbranding:1,playsinline:1,rel:0,mute:1},
       events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch{}sizeLayer();warm(e.target,c);c.ready=true}}})})}}
   sizeLayer()};
-const sizeLayer=()=>{if(!layer)return;const W=cv.clientWidth,H=cv.clientHeight,iw=Math.max(W,H*16/9)*1.42,ih=iw*9/16;layer.style.width=W+'px';layer.style.height=H+'px';
-  layer.querySelectorAll('iframe,video').forEach(f=>{f.style.width=iw+'px';f.style.height=ih+'px';f.style.left=(W-iw)/2+'px';f.style.top=(H-ih)/2+'px'})};
+/* the moment opens into a 16:9 window inside the board, so nothing in the picture is cropped by the board's shape;
+   only YouTube's own top title strip and bottom bar (a fixed ~60px band) are cut off */
+const WIN={x:0,y:0,w:0,h:0};
+const sizeLayer=()=>{if(!layer)return;const W=cv.clientWidth,H=cv.clientHeight;layer.style.width=W+'px';layer.style.height=H+'px';
+  let w=W,h=W*9/16;if(h>H){h=H;w=H*16/9}WIN.w=w;WIN.h=h;WIN.x=(W-w)/2;WIN.y=(H-h)/2;
+  layer.querySelectorAll('.fclip').forEach(e=>{e.style.inset='auto';e.style.left=WIN.x+'px';e.style.top=WIN.y+'px';e.style.width=w+'px';e.style.height=h+'px'});
+  const band=Math.min(64,h*.14),ih=h+band*2,iw=ih*16/9;
+  layer.querySelectorAll('iframe,video').forEach(f=>{f.style.width=iw+'px';f.style.height=ih+'px';f.style.left=(w-iw)/2+'px';f.style.top=-band+'px'})};
 /* open a moment out of tile [r,c], hold, then close back into it */
 window.__fp=()=>Object.fromEntries(Object.entries(players).map(([k,p])=>{try{return[k,[p.getPlayerState(),+p.getCurrentTime().toFixed(1)]]}catch{return[k,'x']}}));
 /* warm clips one at a time: many players buffering at once make some of them never start */
@@ -97,7 +103,7 @@ const diveTick=now=>{const d=state.dive;if(!d){cv.style.transform='';cv.style.fi
   const t=(now-d.t0)/1000;let e;if(t<d.i)e=t/d.i;else if(t<d.i+d.h)e=1;else if(t<d.i+d.h+d.o)e=1-(t-d.i-d.h)/d.o;else{const cl=CL[d.k];if(cl.yt&&players[d.k])try{players[d.k].pauseVideo()}catch{}if(cl.el)cl.el.pause();state.dive=null;diveTick(now);return}
   const E=t<d.i?1-Math.pow(1-e,3):e*e*(3-2*e),tw=state.tw,W=tw*C,H=tw*R,x0=d.c*tw,y0=d.r*tw,s=1+E*5;
   cv.style.transformOrigin=`${x0+tw/2}px ${y0+tw/2}px`;cv.style.transform=`scale(${s})`;cv.style.filter=`blur(${E*7}px) brightness(${1-E*.4})`;
-  const L=x0*(1-E),T=y0*(1-E),Rr=(W-x0-tw)*(1-E),B2=(H-y0-tw)*(1-E),rad=tw*.14*(1-E)+E*10;layer.style.clipPath=`inset(${T}px ${Rr}px ${B2}px ${L}px round ${rad}px)`};
+  const lp=(p,q)=>p+(q-p)*E,L=lp(x0,WIN.x),T=lp(y0,WIN.y),Rr=lp(W-x0-tw,W-WIN.x-WIN.w),B2=lp(H-y0-tw,H-WIN.y-WIN.h),rad=tw*.14*(1-E)+E*10;layer.style.clipPath=`inset(${T}px ${Rr}px ${B2}px ${L}px round ${rad}px)`};
 const whoosh=()=>{emit('whoosh');const a=A();if(!a)return;const t=a.currentTime,n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.5,a.sampleRate),dd=b.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=(Math.random()*2-1)*Math.pow(1-i/dd.length,2);n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(400,t);f.frequency.exponentialRampToValueAtTime(2400,t+.35);const g=a.createGain();g.gain.value=.12;n.connect(f);f.connect(g);g.connect(master);n.start(t)};
 
 /* ---------- voice and music ---------- */
