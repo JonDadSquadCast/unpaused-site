@@ -79,14 +79,15 @@ const buildLayer=()=>{const wrap=document.createElement('div');wrap.className='f
     if(c.img){el.style.backgroundImage=`url(${c.img})`;c.ready=true}
     else if(c.video){const v=document.createElement('video');v.src=c.video;v.muted=true;v.playsInline=true;v.preload='auto';v.loop=true;el.appendChild(v);c.el=v;c.ready=true}
     else if(c.yt){const host=document.createElement('div');el.appendChild(host);ytReady.then(()=>{players[k]=new YT.Player(host,{videoId:c.yt,playerVars:{start:Math.floor(c.start||0),autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,cc_load_policy:0,modestbranding:1,playsinline:1,rel:0,mute:1},
-      events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch{}e.target.seekTo(c.start||0,true);setTimeout(()=>e.target.pauseVideo(),400);c.ready=true}}})})}}
+      events:{onReady:e=>{e.target.mute();try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch{}e.target.seekTo(Math.max(0,(c.start||0)-1.2),true);sizeLayer();setTimeout(()=>e.target.pauseVideo(),400);c.ready=true}}})})}}
   sizeLayer()};
-const sizeLayer=()=>{if(!layer)return;const W=cv.clientWidth,H=cv.clientHeight,iw=Math.max(W,H*16/9)*1.18,ih=iw*9/16;layer.style.width=W+'px';layer.style.height=H+'px';
+const sizeLayer=()=>{if(!layer)return;const W=cv.clientWidth,H=cv.clientHeight,iw=Math.max(W,H*16/9)*1.42,ih=iw*9/16;layer.style.width=W+'px';layer.style.height=H+'px';
   layer.querySelectorAll('iframe,video').forEach(f=>{f.style.width=iw+'px';f.style.height=ih+'px';f.style.left=(W-iw)/2+'px';f.style.top=(H-ih)/2+'px'})};
 /* open a moment out of tile [r,c], hold, then close back into it */
+const pre=(k,lead=1.2)=>{const cl=CL[k];if(!cl||!cl.yt||!players[k])return;try{players[k].seekTo(Math.max(0,(cl.start||0)-lead),true);players[k].playVideo();cl.pre=performance.now()}catch{}};
 const dive=(k,[r,c],hold=1.1)=>{const now=performance.now();state.dive={k,r,c,t0:now,i:.42,h:hold,o:.34};const cl=CL[k];
   layer.querySelectorAll('.fclip').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
-  if(cl.yt&&players[k]){try{players[k].seekTo(cl.start||0,true);players[k].playVideo()}catch{}}if(cl.el){cl.el.currentTime=cl.start||0;cl.el.play().catch(()=>{})}
+  if(cl.yt&&players[k]){try{if(!(cl.pre&&now-cl.pre<3500))players[k].seekTo(cl.start||0,true);players[k].playVideo();cl.pre=0}catch{}}if(cl.el){cl.el.currentTime=cl.start||0;cl.el.play().catch(()=>{})}
   whoosh()};
 const diveTick=now=>{const d=state.dive;if(!d){cv.style.transform='';cv.style.filter='';layer.style.clipPath='inset(50%)';return}
   const t=(now-d.t0)/1000;let e;if(t<d.i)e=t/d.i;else if(t<d.i+d.h)e=1;else if(t<d.i+d.h+d.o)e=1-(t-d.i-d.h)/d.o;else{const cl=CL[d.k];if(cl.yt&&players[d.k])try{players[d.k].pauseVideo()}catch{}if(cl.el)cl.el.pause();state.dive=null;diveTick(now);return}
@@ -117,11 +118,11 @@ const B=[
    set(base(text2(blank(),row,'COULD BE','bone')),{wave:600});at(1.3,()=>set(base(text2(blank(),row,'SHOULD BE','pink')),{wave:500}));
    at(2.6,()=>set(base(text2(blank(),row,'CAN BE','hot')),{wave:500}));
    at(3.7,()=>{const g=base(text2(blank(),row,'CAN BE','hot'));lit(g,mask('YOU',NAR?12:10,NAR?top+8:top+5,NAR?.98:.5),.95);set(g,{wave:450,dir:'o'});state.glow=1;thump()})}},
- {d:MONT.length*1.65+.4,run(){state.glow=0;MONT.forEach((k,i)=>{const lab=CL[k].label;at(i*1.65,()=>set(labelBoard('EVERY MOMENT',lab),{wave:260,jit:50}));at(i*1.65+.32,()=>dive(k,tileOf(lab),.95))})}},
- {d:7.5,run(){const lab=CL.offer.label;set(labelBoard('',lab),{wave:300});at(.3,()=>dive('offer',tileOf(lab),2.3));at(.5,()=>vo('mind','Every show is a game. I teach you the math the cameras never show.'));
+ {d:MONT.length*1.65+.4,run(){state.glow=0;MONT.forEach((k,i)=>{const lab=CL[k].label;at(i*1.65,()=>set(labelBoard('EVERY MOMENT',lab),{wave:260,jit:50}));const t=i*1.65+.32,p=Math.max(0,t-1.2);at(p,()=>pre(k,t-p));at(t,()=>dive(k,tileOf(lab),.95))});at(MONT.length*1.65+.4-.9,()=>pre('offer',1.2))}},
+ {d:7.5,run(){const lab=CL.offer.label;set(labelBoard('',lab),{wave:300});at(.3,()=>dive('offer',tileOf(lab),2.3));at(6.6,()=>pre('climb',1.2));at(.5,()=>vo('mind','Every show is a game. I teach you the math the cameras never show.'));
    at(3.6,()=>{const head=g=>{const r=lines(g,1,'THE OFFER $52,000','pink');lines(g,r,'PLAY NO DEAL 100 TIMES','bone');return g};const n=4,cw=NAR?3:8,gapc=Math.floor((C-n*cw)/(n+1)),tot=[52,27,14,7];
      for(let s=1;s<=6;s++)at(3.6+s*.4,()=>{const g=head(blank());tot.forEach((T,i)=>{const h=Math.round(T/52*(R-(NAR?12:7))*s/6),x0=gapc+i*(cw+gapc);for(let k=0;k<h;k++)for(let w=0;w<cw;w++)g[R-2-k][x0+w]={v:.4+k/(R*1.2)}});if(s===6)text(g,R-1,NAR?'MOST GET LESS':'MOST TAKE HOME LESS','pink');set(g,{wave:200,jit:50})})})}},
- {d:6,run(){const lab=CL.climb.label;set(labelBoard('',lab),{wave:300});at(.3,()=>dive('climb',tileOf(lab),1.9));at(.6,()=>vo('body','Train for the challenge before it’s real.'));
+ {d:6,run(){const lab=CL.climb.label;set(labelBoard('',lab),{wave:300});at(.3,()=>dive('climb',tileOf(lab),1.9));at(5.1,()=>pre('lights',1.2));at(.6,()=>vo('body','Train for the challenge before it’s real.'));
    const top=NAR?3:1;for(let s=0;s<4;s++)at(3+s*.75,()=>{const g=blank();text(g,top,'HANG','pink');const sec=String(14+s).padStart(2,'0');lit(g,mask(NAR?sec:'0:'+sec,11,top+(NAR?6:2),NAR?.8:.55),.9);if(NAR)text(g,top+19,'SECONDS','bone');set(g,{wave:200,jit:40});tone('sine',880,.05,.05)})}},
  {d:6,run(){const lab=CL.lights.label;set(labelBoard('',lab),{wave:300});at(.3,()=>dive('lights',tileOf(lab),1.7));at(.6,()=>vo('spirit','And I keep you steady when the lights hit.'));
    at(2.9,()=>{state.b1=performance.now();let lastW='';state.tick=now=>{const t=(now-state.b1)/1000,ph=Math.min(1,t/2.2),w='BREATHE',g=blank(),rad=2+ph*(NAR?11:8);
@@ -138,7 +139,7 @@ const B=[
  {d:9,run(){state.tick=null;state.voice=0;say('');const rows=[['WORK THE ROOM','NOW BOARDING','pink'],['CLOSE YOUR GAP','NOW BOARDING','pink'],['ROAD TO CASTING','NOW BOARDING','pink']];
    const top=NAR?2:1,build=n=>{const g=blank();station(g,'YOUR ROAD',rows.slice(0,n),'STATUS',top);if(n===4)lines(g,NAR?R-3:R-2,'US PATENT PENDING','bone');return g};
    const rowTile=i=>NAR?[top+3+i*4,3]:[top+3+i*2,8];
-   at(.2,()=>{set(build(1),{wave:500});chime()});at(.7,()=>dive('room',rowTile(0),1.1));
+   at(.2,()=>{set(build(1),{wave:500});chime()});at(0,()=>pre('room',.7));at(.7,()=>dive('room',rowTile(0),1.1));at(3.2,()=>pre('casting',1.2));
    at(2.8,()=>{set(build(2),{wave:500});chime()});
    at(3.9,()=>{set(build(3),{wave:500});chime()});at(4.4,()=>dive('casting',rowTile(2),1.1));
    at(6.6,()=>set(build(4),{wave:500}))}},
