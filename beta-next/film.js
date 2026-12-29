@@ -88,8 +88,8 @@ const sizeLayer=()=>{if(!layer)return;const W=cv.clientWidth,H=cv.clientHeight,i
 window.__fp=()=>Object.fromEntries(Object.entries(players).map(([k,p])=>{try{return[k,[p.getPlayerState(),+p.getCurrentTime().toFixed(1)]]}catch{return[k,'x']}}));
 /* warm clips one at a time: many players buffering at once make some of them never start */
 let warmQ=Promise.resolve();const warm=(p,c)=>{warmQ=warmQ.then(()=>new Promise(r=>{const at0=Math.max(0,(c.start||0)-2);try{p.seekTo(at0,true);p.playVideo()}catch{}setTimeout(()=>{try{p.pauseVideo();p.seekTo(at0,true)}catch{}r()},1300)}))};
-const pre=(k,lead=2)=>{const cl=CL[k];if(!cl||!cl.yt||!players[k])return;try{players[k].seekTo(Math.max(0,(cl.start||0)-lead),true);players[k].playVideo();cl.pre=performance.now()}catch{}};
-const dive=(k,[r,c],hold=1.1)=>{const now=performance.now();for(const [kk,pl] of Object.entries(players))if(kk!==k&&!(CL[kk].pre&&now-CL[kk].pre<2600))try{pl.pauseVideo()}catch{};state.dive={k,r,c,t0:now,i:.42,h:hold,o:.34};const cl=CL[k];
+const pre=(k,lead=2)=>{const cl=CL[k];if(!cl||!cl.yt||!players[k])return;try{players[k].unloadModule('captions');players[k].unloadModule('cc');players[k].seekTo(Math.max(0,(cl.start||0)-lead),true);players[k].playVideo();cl.pre=performance.now()}catch{}};
+const dive=(k,[r,c],hold=1.1)=>{const now=performance.now();sizeLayer();for(const [kk,pl] of Object.entries(players))if(kk!==k&&!(CL[kk].pre&&now-CL[kk].pre<2600))try{pl.pauseVideo()}catch{};state.dive={k,r,c,t0:now,i:.42,h:hold,o:.34};const cl=CL[k];
   layer.querySelectorAll('.fclip').forEach(e=>e.classList.toggle('on',e.dataset.k===k));
   if(cl.yt&&players[k]){try{if(!(cl.pre&&now-cl.pre<3500))players[k].seekTo(cl.start||0,true);players[k].playVideo();cl.pre=0}catch{}}if(cl.el){cl.el.currentTime=cl.start||0;cl.el.play().catch(()=>{})}
   whoosh()};
