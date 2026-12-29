@@ -88,7 +88,7 @@ const WIN={x:0,y:0,w:0,h:0};
 const sizeLayer=()=>{if(!layer)return;const W=cv.clientWidth,H=cv.clientHeight;layer.style.width=W+'px';layer.style.height=H+'px';
   let w=W,h=W*9/16;if(h>H){h=H;w=H*16/9}WIN.w=w;WIN.h=h;WIN.x=(W-w)/2;WIN.y=(H-h)/2;
   layer.querySelectorAll('.fclip').forEach(e=>{e.style.inset='auto';e.style.left=WIN.x+'px';e.style.top=WIN.y+'px';e.style.width=w+'px';e.style.height=h+'px'});
-  const bt=Math.min(40,h*.09),bb=Math.min(64,h*.14),ih=h+bt+bb,iw=ih*16/9;
+  const bt=Math.min(52,h*.12),bb=Math.min(64,h*.14),ih=h+bt+bb,iw=ih*16/9;
   layer.querySelectorAll('iframe,video').forEach(f=>{f.style.width=iw+'px';f.style.height=ih+'px';f.style.left=(w-iw)/2+'px';f.style.top=-bt+'px'})};
 /* open a moment out of tile [r,c], hold, then close back into it */
 window.__fp=()=>Object.fromEntries(Object.entries(players).map(([k,p])=>{try{return[k,[p.getPlayerState(),+p.getCurrentTime().toFixed(1)]]}catch{return[k,'x']}}));
