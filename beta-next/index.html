@@ -82,13 +82,8 @@ a.go{display:inline-grid;place-items:center;text-decoration:none}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--taupe)}.key span{display:inline-flex;gap:7px;align-items:center}.key i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .dmini{display:none;margin:-10px 0 22px;font-weight:800;font-size:16px;color:#ffb3d4}@media(max-width:900px){.dmini{display:block}}
 .dfine{font-size:13px;color:var(--taupe);margin:0}
-#film{position:fixed;inset:0;z-index:30;background:#0b0608;display:grid;place-items:center;text-align:center;padding:24px}#film[hidden]{display:none}
-#film{align-content:center;justify-items:center;gap:22px;transition:opacity .6s,transform .6s cubic-bezier(.5,0,.75,0)}#film.out{opacity:0;transform:translateY(-6vh)}
-#fBoard{display:block;border-radius:10px;box-shadow:0 30px 80px -30px #000;will-change:transform,filter}
-.fstage{position:relative;overflow:hidden;border-radius:10px}.fdive{position:absolute;left:0;top:0;clip-path:inset(50%);pointer-events:none;background:#000}
-.fclip{position:absolute;inset:0;opacity:0;background:#000 center/cover no-repeat}.fclip.on{opacity:1}.fclip iframe,.fclip video{position:absolute;border:0;object-fit:cover}
-.fpriv{position:absolute;left:12px;top:10px;font-weight:800;font-size:12px;letter-spacing:.04em;color:#ffb3d4;background:#140c10cc;padding:5px 9px;border-radius:6px;z-index:2}
-.fcap{min-height:3.2em;max-width:40ch;margin:0;font-weight:700;font-size:clamp(17px,1.6vw,22px);line-height:1.35;color:var(--bone);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}.fcap.on{opacity:1;transform:none}
+#film{position:fixed;inset:0;z-index:30;background:#000}#film[hidden]{display:none}
+.fvid{width:100%;height:100%;object-fit:contain;display:block}
 #film .fx{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));background:none;border:1.5px solid #ffffff40;color:var(--bone);border-radius:999px;min-height:48px;padding:0 20px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}#film .fx:hover{border-color:var(--bone)}
 @media(max-width:900px){.dz{grid-template-columns:1fr;padding-top:72px;align-items:start}.tl{grid-template-columns:1fr 1fr;row-gap:18px}.tl::before{display:none}}
 @media(max-width:420px){.dact{flex-direction:column;align-items:stretch}.dact .go,.dact .dskip{width:100%}}
@@ -106,7 +101,7 @@ a.go{display:inline-grid;place-items:center;text-decoration:none}
 <div class="key"><span><i class="l0" style="background:#2b1e24;box-shadow:inset 0 0 0 1px #5d4550"></i>Open</span><span><i style="background:#7a2a50"></i>Claimed, being checked</span><span><i style="background:#ff70ae;box-shadow:0 0 6px #ff2e88"></i>Verified</span></div>
 <p class="dfine">Counts only. No names are shown. Unpaused is not affiliated with or endorsed by Beast Games.</p></div>
 </div></div>
-<div id="film" hidden role="dialog" aria-label="What is Unpaused"><canvas id="fBoard" aria-hidden="true"></canvas><p class="fcap" id="fCap" aria-live="polite"></p><button class="fx" id="fSkip" type="button">Skip to claim</button></div>
+<div id="film" hidden role="dialog" aria-label="What is Unpaused"><button class="fx" id="fSkip" type="button">Skip to claim</button></div>
 <main><section class="stage"><img src="stage.jpg" alt="An empty spotlight waiting on a game show stage"><div class="brand">UNPAUSED</div><div class="board" id="board" aria-hidden="true"></div><div class="board code" id="code" role="img" hidden></div><div class="card" id="card" hidden><img id="pic" alt="The photo you picked"><b id="tag"></b></div><p class="left" id="left" role="status"></p></section>
 <section class="side"><h1 id="h"></h1><div class="lamps" id="lamps" role="img"></div>
 <div id="open"><p class="lead">You know how this works. 150 start, players get eliminated, and the ones who keep showing up stay.</p><ul><li><b>Who’s in</b><span>Seasons 1, 2 and 3. You’ll prove it with your official show photo</span></li><li><b>Keep it</b><span>5 full days, every week, all in the app</span></li><li><b>One strike</b><span>Miss a week and the next 3 weeks are 6 days each</span></li><li><b>Miss again</b><span>You’re eliminated, and an alternate takes your seat</span></li></ul></div>
@@ -222,11 +217,10 @@ tick();setInterval(()=>{if(!door.hidden)tick()},1000);
 const M=document.querySelector('main');const enter=()=>{M.inert=false;door.inert=false;door.hidden=true;$('film').hidden=true;document.body.style.overflow='';scrollTo({top:0});const h=$('h');h.tabIndex=-1;h.focus({preventScroll:true})};
 if(!key&&location.hash!=='#claim'){M.inert=true;door.hidden=false;document.body.style.overflow='hidden'}
 $('dSkip').onclick=()=>{beep(880,.06,.05);enter()};
-$('dPlay').onclick=()=>{FILM.prime({hello:'../preview/ace/onb.hello.mp3',ace:'ace/',bed:'plan.mp3'});door.inert=true;const f=$('film');f.classList.remove('out');f.hidden=false;$('fSkip').focus({preventScroll:true});FILM.play($('fBoard'),$('fCap'),enter)};
+$('dPlay').onclick=()=>{door.inert=true;const f=$('film');f.classList.remove('out');f.hidden=false;$('fSkip').focus({preventScroll:true});FILM.play(f,enter)};
 $('fSkip').onclick=()=>{FILM.stop()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('film').hidden)FILM.stop()});
 window.__seats=()=>{const t=total||150,nn=n??t,cf=S3&&S3.total===t?S3.confirmed:0,un=S3&&S3.total===t?S3.held+S3.proof:t-nn;return{total:t,open:nn,confirmed:cf,un}};
 if(REAL){$('pv').hidden=true;document.querySelector('main').style.minHeight='100svh';back().catch(()=>false).then(()=>load());setInterval(()=>document.hidden||mode==='done'||mode==='proof'||load(),15000)}
 else{const set=v=>{mode='';shot=null;face(false);$('nx').hidden=true;state=v?'open':'full';next={wave:2,spots:350,at:'2027-02-08T17:00:00Z'};count(v);view();document.querySelectorAll('.pv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===v))};document.querySelectorAll('.pv button').forEach(b=>b.onclick=()=>set(+b.dataset.n));set(117)}
-}</script><script>window.FILM_IMG="img/"</script><script src="film.js"></script>
+}</script><script src="/film/player.js"></script>
 </body></html>

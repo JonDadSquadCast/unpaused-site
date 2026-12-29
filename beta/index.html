@@ -50,7 +50,58 @@ a.go{display:inline-grid;place-items:center;text-decoration:none}
 @media(max-width:820px){main{display:block}.stage{height:40svh;min-height:300px;padding:20px 16px 8px}.stage::after{background:linear-gradient(180deg,#140c1055,#140c1000 40%,#140c10)}.brand{top:16px;left:20px}  .board{--tw:78px;gap:6px}.code{--tw:68px}.left{margin-top:12px}.side{padding:12px 20px 28px;gap:14px}.lamps{gap:4px}.card{width:auto;height:calc(40svh - 60px);min-height:240px;margin-bottom:0}li{grid-template-columns:92px 1fr;gap:10px;padding:8px 0;font-size:15px;line-height:1.3}.go{width:100%}.act{justify-content:center}}
 @media(max-width:820px){.w .stage>img{object-position:50% 88%}.w .stage::after{background:linear-gradient(180deg,#140c1066,#140c1000 35%,#140c1000 72%,#140c10)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* front door: what Unpaused is, the timeline, live seats; then the film or straight to the claim */
+#door{position:fixed;inset:0;z-index:20;overflow-y:auto;background:var(--ink);display:grid}
+#door[hidden]{display:none}
+.dz{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(76px,9vh,110px) clamp(20px,5vw,80px) clamp(28px,5vh,56px);max-width:1440px;margin:0 auto;width:100%}
+.dbg{position:fixed;inset:0;z-index:-1;background:url(stage.jpg) 50% 70%/cover;opacity:.32}
+.dbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,#140c1066,#140c10 75%)}
+.dtop{position:absolute;top:22px;left:clamp(20px,5vw,80px);right:clamp(20px,5vw,80px);display:flex;justify-content:space-between;align-items:center;font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:.06em}
+.dtop span{font-weight:700;letter-spacing:0;font-variation-settings:normal;font-size:14px;color:var(--taupe)}
+.dh{margin:0 0 14px;font-weight:850;font-variation-settings:"wdth" 106;font-size:clamp(34px,4.4vw,62px);line-height:1.03;letter-spacing:-.015em;text-wrap:balance}
+.dl{font-size:clamp(18px,1.5vw,21px);line-height:1.4;margin:0 0 26px;color:var(--bone);max-width:34ch}.dl b{color:#ffb3d4}
+.dact{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}
+.dplay{display:inline-flex;align-items:center;gap:12px}.dplay svg{width:16px;fill:currentColor}
+.dplay[hidden]{display:none}.dplay[hidden]+.dskip{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.dskip{border:1.5px solid #ffffff55;background:#140c1099;border-radius:999px;min-height:60px;padding:0 26px;font-weight:800;font-size:17px}.dskip:hover{border-color:var(--bone)}
+.tl{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--pink) 0 12%,#ffffff2e 12%)}
+.tl li{display:block;border:0;padding:0 12px 0 0;position:relative}
+.tl i{display:block;width:20px;height:20px;border-radius:50%;background:#2b1e24;box-shadow:inset 0 0 0 2px #6b525d;margin-bottom:12px;position:relative}
+.tl li.now i{background:var(--pink);box-shadow:0 0 0 5px #ff2e8833,0 0 18px var(--pink)}
+.tl b{display:block;font-weight:850;font-size:15px;color:#ffb3d4;white-space:normal}.tl span{display:block;font-size:15px;line-height:1.35;color:#e9dfd6;margin-top:3px}
+.dlive{background:#1b1116e6;border-radius:22px;padding:clamp(20px,2.4vw,32px);box-shadow:0 0 0 1px #ffffff1f,0 40px 80px -30px #000;display:grid;gap:18px}
+.dcl{font-weight:800;font-size:15px;color:var(--taupe)}
+.cd4{display:flex;gap:clamp(8px,1vw,14px);align-items:flex-start}
+.cd4>div{display:grid;justify-items:center;gap:6px}.cd4 small{font-size:13px;color:var(--taupe);font-weight:700}
+.cd4 .pair{display:flex;gap:4px;--tw:clamp(30px,3.1vw,48px)}
+.cd4 .t{border-radius:7px;font-size:calc(var(--tw)*.92)}
+.dseat{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.dseat .num{font-size:clamp(44px,4.6vw,66px)}.dseat p{font-weight:700}
+.lamps i.u{background:#7a2a50;box-shadow:none;animation:ub 2.6s ease-in-out infinite}.lamps i.x{background:#120a0e;box-shadow:inset 0 0 0 1px #2a1d23}
+@keyframes ub{50%{background:#3a1a2a}}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--taupe)}.key span{display:inline-flex;gap:7px;align-items:center}.key i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dmini{display:none;margin:-10px 0 22px;font-weight:800;font-size:16px;color:#ffb3d4}@media(max-width:900px){.dmini{display:block}}
+.dfine{font-size:13px;color:var(--taupe);margin:0}
+#film{position:fixed;inset:0;z-index:30;background:#000}#film[hidden]{display:none}
+.fvid{width:100%;height:100%;object-fit:contain;display:block}
+#film .fx{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));background:none;border:1.5px solid #ffffff40;color:var(--bone);border-radius:999px;min-height:48px;padding:0 20px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}#film .fx:hover{border-color:var(--bone)}
+@media(max-width:900px){.dz{grid-template-columns:1fr;padding-top:72px;align-items:start}.tl{grid-template-columns:1fr 1fr;row-gap:18px}.tl::before{display:none}}
+@media(max-width:420px){.dact{flex-direction:column;align-items:stretch}.dact .go,.dact .dskip{width:100%}}
+
 </style></head><body>
+<div id="door" hidden><div class="dbg"></div><div class="dz">
+<div class="dtop"><div>UNPAUSED</div><span>U.S. patent pending</span></div>
+<div><h1 class="dh">Train your mind, body and spirit to get cast and win on the shows you watch.</h1>
+<p class="dl">Wave one is <b>150 seats</b>, only for past Beast Games contestants. Claim yours before they’re gone.</p>
+<p class="dmini" id="dMini" aria-hidden="true"></p><div class="dact"><button class="go dplay" id="dPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>What is Unpaused</button><button class="dskip" id="dSkip" type="button">Skip to claim my Player Number</button></div>
+<ol class="tl" aria-label="Timeline"><li class="now"><i></i><b>Now</b><span>Wave one claims are open</span></li><li><i></i><b>Fri, Jan 8</b><span>The app opens for players who are in</span></li><li><i></i><b>Wed, Jan 13</b><span>Wave one claims close at midnight ET</span></li><li><i></i><b id="tlN">Next</b><span id="tlNs">Waves two and three bring more seats</span></li></ol></div>
+<div class="dlive"><div><div class="dcl" id="dCdl">Claims close in</div><div class="cd4" id="dCd" role="timer"></div></div>
+<div class="dseat" aria-live="polite"><div class="num" id="dLeft">—</div><p id="dLeftT">seats left of 150</p></div>
+<div class="lamps" id="dLamps" role="img"></div>
+<div class="key"><span><i class="l0" style="background:#2b1e24;box-shadow:inset 0 0 0 1px #5d4550"></i>Open</span><span><i style="background:#7a2a50"></i>Claimed, being checked</span><span><i style="background:#ff70ae;box-shadow:0 0 6px #ff2e88"></i>Verified</span></div>
+<p class="dfine">Counts only. No names are shown. Unpaused is not affiliated with or endorsed by Beast Games.</p></div>
+</div></div>
+<div id="film" hidden role="dialog" aria-label="What is Unpaused"><button class="fx" id="fSkip" type="button">Skip to claim</button></div>
 <main><section class="stage"><img src="stage.jpg" alt="An empty spotlight waiting on a game show stage"><div class="brand">UNPAUSED</div><div class="board" id="board" aria-hidden="true"></div><div class="board code" id="code" role="img" hidden></div><div class="card" id="card" hidden><img id="pic" alt="The photo you picked"><b id="tag"></b></div><p class="left" id="left" role="status"></p></section>
 <section class="side"><h1 id="h"></h1><div class="lamps" id="lamps" role="img"></div>
 <div id="open"><p class="lead">You know how this works. 150 start, players get eliminated, and the ones who keep showing up stay.</p><ul><li><b>Who’s in</b><span>Seasons 1, 2 and 3. You’ll prove it with your official show photo</span></li><li><b>Keep it</b><span>5 full days, every week, all in the app</span></li><li><b>One strike</b><span>Miss a week and the next 3 weeks are 6 days each</span></li><li><b>Miss again</b><span>You’re eliminated, and an alternate takes your seat</span></li></ul></div>
@@ -83,8 +134,10 @@ const T=[...$('board').children];let L=[],order=[];
 const beep=(f,d,v)=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=f>900?'square':'sine';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
 addEventListener('pointerdown',()=>{try{ac??=new AudioContext();ac.resume()}catch{}},true);
 const flip=(v,quick)=>{const me=++run;[...String(v).padStart(3,'0')].forEach(async(c,i)=>{const t=T[i];if(t.textContent===c)return;let k=still?0:quick?1:4+i*2;await zz(still?0:i*60);for(;k>=0;k--){if(me!==run)return;t.textContent=(+c+k)%10;t.classList.remove('f');void t.offsetWidth;t.classList.add('f');beep(1900,.03,.03);await zz(105)}})};
-const lamps=me=>{if(L.length!==total){$('lamps').innerHTML='<i></i>'.repeat(total);L=[...$('lamps').children];const h=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)};order=L.map((_,i)=>i).sort((a,b)=>h(a)-h(b))}
-  const taken=total-n;order.forEach((x,i)=>{L[x].className=i<taken?(me&&i===taken-1?'me':'on'):''});$('lamps').setAttribute('aria-label',`${taken} of ${total} spots taken`)};
+let S3=null,DL=[];const lamps=me=>{const h=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)};if(L.length!==total){$('lamps').innerHTML='<i></i>'.repeat(total);$('dLamps').innerHTML='<i></i>'.repeat(total);L=[...$('lamps').children];DL=[...$('dLamps').children];order=L.map((_,i)=>i).sort((a,b)=>h(a)-h(b))}
+  const taken=total-n,s=S3&&S3.total===total&&S3.open===n?S3:{confirmed:0,held:taken,proof:0,lost:0},cf=s.confirmed,un=s.held+s.proof,lo=s.lost||0;
+  const cls=i=>i<cf?'on':i<cf+un?'u':i<cf+un+lo?'x':'';order.forEach((x,i)=>{const c=cls(i);L[x].className=me&&i===taken-1&&c?'me':c;DL[x].className=c});
+  const lab=`${n} of ${total} seats open, ${un} claimed and being checked, ${cf} verified`;$('lamps').setAttribute('aria-label',lab);$('dLamps').setAttribute('aria-label',lab);$('dLeft').textContent=n;$('dMini').dataset.s=`${n} of ${total} seats left`;mini();$('dLeftT').textContent=`seats left of ${total}`};
 const show=(...v)=>{for(const i of['open','act','f','pf','done'])$(i).hidden=!v.includes(i)};
 const day=d=>new Date(d).toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'America/New_York'});
 const nextLine=()=>next.spots?`Wave ${['','one','two','three'][next.wave]} brings at least ${next.spots} more spots${next.at?', opening '+day(next.at):''}.`:'';
@@ -139,7 +192,7 @@ $('pf').onsubmit=async e=>{e.preventDefault();if($('st2').hidden)return $('nxt')
   if(r.status==='proof'||r.status==='confirmed'){if(REAL)await back();else sent({display:$('h').textContent.match(/\d{4}/)?.[0]||'0037'});beep(660,.4,.2)}
   else if(r.status==='gone'){keep.set(null);key=null;shot=null;mode='';history.replaceState(null,'',location.pathname+location.search);face(false);await load();view();$('left').textContent='Your 72 hours ran out. Claim again if spots are left'}
   else err({bad_name:'Enter your name on the show.',bad_number:'Enter the number on your jersey, digits only.',not_stated:'Tick the box to say the photo and number are yours.',bad_photo:'We can’t read your official photo. Go back and pick another copy.',bad_photo2:'We can’t read that file. Pick another copy.',bad_moment:'Tell us the episode and roughly when.',too_many:'That’s ten photos. Write to hello@wolheimstudios.com and we’ll sort it out.'}[r.status]||'That didn’t send. Everything is still here, so try again.')};
-const load=async me=>{try{const s=await rpc('beta_status');total=s.total;state=s.state;next={wave:s.next_wave,spots:s.next_spots,at:s.next_opens_at};if(s.left!==n||me)count(s.left,me);view()}catch{if(n===null){$('left').textContent='Can’t load the count. Check your connection';$('h').textContent='Past Beast Games contestants only';show('open');}}};
+const load=async me=>{try{const s=await rpc('beta_status');total=s.total;state=s.state;next={wave:s.next_wave,spots:s.next_spots,at:s.next_opens_at};try{S3=await rpc('beta_spot_states')}catch{S3=null}if(next.at){$('tlN').textContent=day(next.at);$('tlNs').textContent=`Wave ${['','one','two','three'][next.wave]||'two'} opens with ${next.spots||'more'} seats`}if(s.left===n&&!me)lamps();if(s.left!==n||me)count(s.left,me);view()}catch{if(n===null){$('left').textContent='Can’t load the count. Check your connection';$('h').textContent='Past Beast Games contestants only';show('open');}}};
 $('claim').onclick=()=>{form('claim');view();$('s1').focus()};
 $('f').onsubmit=async e=>{e.preventDefault();const season=+(document.querySelector('[name=season]:checked')?.value||0),em=$('em').value.trim(),err=(m,i)=>{$('err').textContent=m;i&&$(i).focus()};
   if(!season)return err('Pick the season you played.','s1');if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em))return err('Enter an email like you@example.com.','em');
@@ -152,6 +205,22 @@ $('f').onsubmit=async e=>{e.preventDefault();const season=+(document.querySelect
   else if(r.status==='soon'){await load()}else if(['full','closed'].includes(r.status)){await load();err('That was the last spot. Become an alternate for the next wave.')}
   else if(r.status==='use_list'){form('wait');$('h').textContent='Get back in line';err('You were eliminated from this wave. Become an alternate to return.')}
   else err({front_busy:'A lot of people are claiming right now, and we check every photo by hand. Try again in a few hours, or write to hello@wolheimstudios.com.',need_link:'Claiming from here is closed right now. Open the link from your group, or write to hello@wolheimstudios.com.',other_email:'This invitation is for a different email. Use the address we sent it to.',slow_down:'Too many sign-ups from this connection. Try again in an hour.',bad_email:'Enter an email like you@example.com.'}[r.status]||'That didn’t go through. Try again.')};
+/* front door: shown to newcomers; anyone with a claim in progress goes straight to it */
+const CLOSE=Date.UTC(2027,0,14,5,0,0),door=$('door');
+$('dCd').innerHTML=['days','hours','min','sec'].map(u=>`<div><div class="pair"><span class="t"></span><span class="t"></span></div><small>${u}</small></div>`).join('');
+const CT=[...$('dCd').querySelectorAll('.t')];let cdPrev='';
+const mini=()=>{const e=$('dMini');e.textContent=[e.dataset.s,e.dataset.c].filter(Boolean).join(' · ')};
+const tick=()=>{let ms=Math.max(0,CLOSE-Date.now());if(!ms){$('dCdl').textContent='Wave one claims are closed'}const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sc=Math.floor(ms/1e3)%60;
+  const v=[d,h,m,sc].map(x=>String(Math.min(99,x)).padStart(2,'0')).join('');[...v].forEach((c,i)=>{if(cdPrev[i]===c)return;const t=CT[i];t.textContent=c;if(!still&&cdPrev){t.classList.remove('f');void t.offsetWidth;t.classList.add('f')}});cdPrev=v;
+  $('dMini').dataset.c=ms?`claims close in ${d}d ${h}h ${m}m`:'claims are closed';mini();$('dCd').setAttribute('aria-label',`${d} days, ${h} hours, ${m} minutes left to claim`)};
+tick();setInterval(()=>{if(!door.hidden)tick()},1000);
+const M=document.querySelector('main');const enter=()=>{M.inert=false;door.inert=false;door.hidden=true;$('film').hidden=true;document.body.style.overflow='';scrollTo({top:0});const h=$('h');h.tabIndex=-1;h.focus({preventScroll:true})};
+if(!key&&location.hash!=='#claim'){M.inert=true;door.hidden=false;document.body.style.overflow='hidden'}
+$('dSkip').onclick=()=>{beep(880,.06,.05);enter()};
+$('dPlay').onclick=()=>{door.inert=true;const f=$('film');f.classList.remove('out');f.hidden=false;$('fSkip').focus({preventScroll:true});FILM.play(f,enter)};
+$('fSkip').onclick=()=>{FILM.stop()};
+window.__seats=()=>{const t=total||150,nn=n??t,cf=S3&&S3.total===t?S3.confirmed:0,un=S3&&S3.total===t?S3.held+S3.proof:t-nn;return{total:t,open:nn,confirmed:cf,un}};
 if(REAL){$('pv').hidden=true;document.querySelector('main').style.minHeight='100svh';back().catch(()=>false).then(()=>load());setInterval(()=>document.hidden||mode==='done'||mode==='proof'||load(),15000)}
 else{const set=v=>{mode='';shot=null;face(false);$('nx').hidden=true;state=v?'open':'full';next={wave:2,spots:350,at:'2027-02-08T17:00:00Z'};count(v);view();document.querySelectorAll('.pv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===v))};document.querySelectorAll('.pv button').forEach(b=>b.onclick=()=>set(+b.dataset.n));set(117)}
-}</script></body></html>
+}</script><script src="/film/player.js"></script>
+</body></html>
