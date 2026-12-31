@@ -1,53 +1,153 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
-<title>Contestant photo check</title>
+<title>Unpaused founders' portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#140c10;--pink:#FF2E88;--bone:#F8F2EA;--taupe:#C9B9AA;--out:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--ink);color:var(--bone);font:500 17px/1.5 Archivo,system-ui,sans-serif}
-main{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-.stage{position:relative;overflow:hidden;display:grid;place-items:center;padding:72px 28px 40px;background:url(../stage.jpg) 50% 70%/cover}
-.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#140c1099,#140c1066 50%,#140c10e6)}
-.brand{position:absolute;z-index:2;top:24px;left:28px;font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:.06em}
-.shot{position:relative;z-index:1;max-width:100%;max-height:calc(100svh - 130px);border-radius:12px;box-shadow:0 0 0 1px #ffffff2e,0 40px 80px -18px #000;background:#1b1116}
-.pair{position:relative;z-index:1;display:flex;gap:18px;justify-content:center;align-items:flex-start;max-width:100%}figure{margin:0;flex:0 1 auto}.pair .shot{display:block;max-height:calc(100svh - 170px)}.pair:has(#f2:not([hidden])) .shot{width:clamp(130px,25vw,380px);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;cursor:zoom-in}.pair .shot.big{object-fit:contain}figcaption{margin-top:10px;text-shadow:0 1px 8px #000;font-weight:750;font-size:15px}#shot2{object-fit:contain!important}[hidden]{display:none!important}
-.shot.in{animation:in .45s var(--out)}@keyframes in{from{opacity:0;transform:translateY(18px)}}
-.side{display:grid;align-content:center;gap:26px;padding:48px clamp(28px,5vw,80px);max-width:660px}
-h1{margin:0;font-weight:850;font-variation-settings:"wdth" 106;font-size:clamp(32px,3.6vw,52px);line-height:1.05;letter-spacing:-.01em;overflow-wrap:anywhere}
-p{margin:0;color:#e9dfd6}.no{font-weight:900;font-variation-settings:"wdth" 112;font-size:clamp(64px,8vw,116px);line-height:.95;color:#ffb3d4;font-variant-numeric:tabular-nums}
-dl{margin:0}dl div{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:12px 0;border-top:1px solid #ffffff1f}dt{font-weight:850}dd{margin:0;color:#e9dfd6;overflow-wrap:anywhere}dd a{color:inherit}
+:root{color-scheme:dark;--ink:#140c10;--up:#21161b;--line:#ffffff1f;--pink:#FF2E88;--rose:#ffb3d4;--bone:#F8F2EA;--soft:#e9dfd6;--taupe:#C9B9AA;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--ink);color:var(--bone);font:500 17px/1.5 Archivo,system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+p,h1,h2,dl,dd,figure,blockquote,ul{margin:0;padding:0}ul{list-style:none}
+:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+header{display:flex;align-items:center;gap:40px;padding:0 32px;height:72px;border-bottom:1px solid var(--line);flex:none}
+.brand{font-weight:900;font-variation-settings:"wdth" 112;letter-spacing:.06em}
+nav{display:flex;gap:32px;height:100%}
+nav button{height:100%;font-weight:700;color:var(--taupe);border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+nav button[aria-current=page]{color:var(--bone);border-bottom-color:var(--pink)}nav button:hover{color:var(--bone)}
+nav b{font-weight:850;color:var(--rose);margin-left:6px;font-variant-numeric:tabular-nums}
+#who{margin-left:auto;color:var(--taupe);font-size:15px;white-space:nowrap}
+main{flex:1;display:grid}
+.view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.stage{position:relative;overflow:hidden;display:flex;gap:20px;align-items:center;justify-content:center;padding:32px;background:url(../stage.jpg) 50% 70%/cover}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#140c1099,#140c1066 50%,#140c10d9)}
+.stage.seat{background:url(../seat.jpg) 50% 72%/cover}.stage.seat::before{background:linear-gradient(180deg,#140c1080,#140c1000 40%,#140c1000 60%,#140c10b3)}
+figure{position:relative;flex:0 1 420px;max-width:420px}
+figure button{display:block;width:100%;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #ffffff2e,0 40px 80px -18px #000;background:#1b1116;aspect-ratio:3/4;cursor:zoom-in}
+figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+figcaption{margin-top:12px;font-weight:700;font-size:15px;text-shadow:0 1px 8px #000}
+.moment{position:relative;max-width:420px;flex:0 1 420px;font-weight:700;font-size:22px;line-height:1.35;text-shadow:0 1px 12px #000}
+.side{display:grid;align-content:center;gap:24px;padding:28px clamp(28px,5vw,80px);max-width:680px}
+.in{animation:in .4s var(--out)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.id{display:grid;gap:4px}
+.no{font-weight:900;font-variation-settings:"wdth" 112;font-size:clamp(60px,6vw,88px);line-height:.95;color:var(--rose);font-variant-numeric:tabular-nums}
+h1{font-weight:850;font-variation-settings:"wdth" 106;font-size:clamp(30px,3.2vw,46px);line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:balance}
+.sub{color:var(--taupe)}
+h2{font-size:15px;font-weight:700;color:var(--taupe);margin-bottom:6px}
+blockquote{font-size:clamp(20px,1.7vw,24px);line-height:1.35;font-weight:600;overflow-wrap:anywhere;text-wrap:pretty}
+blockquote.none{font-size:17px;font-weight:500;color:var(--taupe)}
+.look li{padding:8px 0;border-top:1px solid var(--line);color:var(--soft)}.look li:last-child{border-bottom:1px solid var(--line)}.look b{color:var(--bone);font-weight:850;font-variant-numeric:tabular-nums}
 .warn{padding:14px 18px;border-radius:14px;background:#4a1730;font-weight:650;color:#ffe3ef}
-button{font:inherit;color:inherit;cursor:pointer}.acts{display:grid;gap:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.go,.alt{border-radius:999px;min-height:60px;padding:0 20px;font-weight:850;transition:transform .15s var(--out)}.go{border:0;background:var(--pink);color:var(--ink);font-size:19px}.alt{border:1.5px solid #8d7480;background:#21161b;font-weight:750}.two .alt{line-height:1.2;padding:8px 14px}.go:active,.alt:active{transform:scale(.98)}button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--bone);outline-offset:3px}.fine{font-size:14px;color:var(--taupe)}#say:empty{display:none}#say{font-weight:700;color:#ffb3d4}[hidden]{display:none!important}
-@media(max-width:820px){main{display:block}.stage{padding:60px 20px 16px;background-position:50% 40%}.shot{max-height:52svh}.brand{top:18px;left:20px}.side{padding:16px 20px 32px;gap:16px}.no{font-size:64px}.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-direction:row-reverse}h1{font-size:30px}}
+.acts{display:grid;gap:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.go,.alt{border-radius:999px;min-height:60px;padding:8px 22px;font-weight:850;text-align:center;line-height:1.2;transition:transform .15s var(--out),border-color .15s;text-decoration:none;display:grid;place-items:center;color:inherit}
+.go{background:var(--pink);color:var(--ink);font-size:19px}.alt{border:1.5px solid #8d7480;background:var(--up);font-weight:750}.alt:hover{border-color:var(--bone)}
+.go:active,.alt:active{transform:scale(.98)}button:disabled{opacity:.5;cursor:default}
+.link{justify-self:start;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--soft)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--taupe);font-size:15px}
+label{font-weight:750;display:block;margin-bottom:8px}
+textarea,input{width:100%;border-radius:14px;border:1.5px solid #8d7480;background:var(--up);padding:14px 18px;min-height:56px;display:block}textarea{min-height:92px;resize:vertical}::placeholder{color:#a89a94}
+#say{position:fixed;left:0;right:0;bottom:24px;margin:0 auto;width:max-content;z-index:9;background:var(--bone);color:var(--ink);border-radius:14px;padding:14px 22px;font-weight:700;max-width:min(560px,calc(100vw - 32px));box-shadow:0 18px 50px #000a}#say:empty{display:none}
+.quiet{grid-column:1/-1;position:relative;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:48px 24px;background:url(../stage.jpg) 50% 70%/cover}.quiet::before{content:"";position:absolute;inset:0;background:#140c10b3}.quiet>*{position:relative;max-width:44ch}
+.all{width:100%;max-width:1080px;margin:0 auto;padding:40px 32px 80px;display:grid;gap:32px;align-content:start}
+.top{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:end}.top p{color:var(--taupe);margin-top:6px}
+.grp h2{font-size:17px;color:var(--bone);font-weight:850;margin:0 0 8px}.grp h2 span{color:var(--taupe);font-weight:600;margin-left:6px}
+.p{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:baseline;width:100%;padding:14px 0;border-top:1px solid var(--line)}
+.grp li:last-child .p{border-bottom:1px solid var(--line)}
+.p:hover .nm{text-decoration:underline;text-underline-offset:4px}.p .n{font-weight:900;font-variation-settings:"wdth" 108;color:var(--rose);font-variant-numeric:tabular-nums}.p .nm{font-weight:750;overflow-wrap:anywhere}.p .st{color:var(--taupe)}
+.one{width:100%;max-width:760px;margin:0 auto;padding:32px 32px 80px;display:grid;gap:32px;align-content:start}
+dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:9px 0;border-top:1px solid var(--line)}dl div:last-child{border-bottom:1px solid var(--line)}dt{font-weight:750}dd{color:var(--soft);overflow-wrap:anywhere}dd a{color:inherit}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94svh;margin:auto}dialog::backdrop{background:#0b0609e6}dialog img{display:block;max-width:96vw;max-height:94svh;border-radius:12px;cursor:zoom-out}
+@media(max-width:900px){
+header{flex-wrap:wrap;height:auto;gap:0;padding:16px 20px 0}#who{font-size:14px}nav{order:3;width:100%;height:52px;gap:22px;margin-top:4px}nav button{font-size:16px}
+.view{display:block}.stage{padding:16px 20px;gap:12px}figure button{aspect-ratio:4/5}figcaption{font-size:14px;margin-top:8px}.stage.seat{height:26svh;min-height:190px;background-position:50% 88%}
+.side{padding:20px 20px 40px;gap:20px;max-width:none}.id{grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.id .no{grid-row:1/3;font-size:52px}.id h1{font-size:26px;align-self:end}.id .sub{font-size:15px;align-self:start}
+.look li{padding:8px 0;font-size:16px}
+.all,.one{padding:24px 20px 64px}.top{grid-template-columns:1fr;gap:16px}.p{grid-template-columns:52px minmax(0,1fr);gap:2px 14px}.p .st{grid-column:2;font-size:15px}dl div{grid-template-columns:112px minmax(0,1fr)}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main><section class="stage"><div class="brand">UNPAUSED</div><div class="pair" id="pair"><figure><img class="shot" id="shot" alt="The official photo this player sent" hidden><figcaption id="c1" hidden>Official photo</figcaption></figure><figure id="f2" hidden><img class="shot" id="shot2" alt="The second proof this player sent"><figcaption id="c2"></figcaption></figure></div></section>
-<section class="side"><div class="head"><div class="no" id="no" hidden></div><h1 id="h">Opening</h1></div><p id="lead"></p><p class="warn" id="warn" hidden></p>
-<dl id="facts" hidden><div><dt>Proof</dt><dd id="pr"></dd></div><div><dt>Show tag</dt><dd id="se"></dd></div><div><dt>Player</dt><dd id="pl"></dd></div><div><dt>Email</dt><dd id="em"></dd></div></dl>
-<p id="say" role="status"></p>
-<div class="acts" id="main" hidden><button class="go" data-do="yes">Yes, this is them</button><div class="row"><button class="alt" id="more">Ask for another</button><button class="alt" id="nope">Turn down</button></div></div>
-<div class="acts" id="why" hidden><p>Why do you need another photo? They get 72 more hours. Their page shows the reason, but nothing emails them yet.</p><div class="row two"><button class="alt" data-do="again" data-note="blurry">It’s too blurry</button><button class="alt" data-do="again" data-note="number">The number doesn’t show</button><button class="alt" data-do="again" data-note="official">It isn’t the official photo</button><button class="alt" data-do="again" data-note="season">It’s from another season</button><button class="alt" data-do="again" data-note="code">The code doesn’t show</button><button class="alt" data-do="again" data-note="proof">Second proof is weak</button></div><button class="alt" data-back>Back</button></div>
-<div class="acts" id="sure" hidden><p id="sq"></p><button class="go" data-do="no">Turn down and free the spot</button><button class="alt" data-back>Back</button></div>
-<p class="fine" id="count"></p></section></main>
+</style></head><body>
+<header><div class="brand">UNPAUSED</div><nav id="nav" hidden><button data-v="new">New claims<b></b></button><button data-v="missed">Missed weeks<b></b></button><button data-v="all">Everyone</button></nav><div id="who"></div></header>
+<main id="m"></main><div id="say" role="status"></div><dialog id="zoom" aria-label="Photo, full size"><img alt=""></dialog>
 <script>{
 const TEST=new URLSearchParams(location.search).get('api')&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname),API=TEST?'/rpc/':'https://ioaxwmuubgltjehboppt.supabase.co/rest/v1/rpc/',KEY='sb_publishable_WAl-rQvAj6VR040TG_iYjg_WrKuvQqp';
-const $=i=>document.getElementById(i),key=location.hash.slice(1);let q=[],cur,turn=0,r0={};
-const rpc=async(f,b)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_key:key,...b})});if(!r.ok)throw 0;return r.json()};
-const acts=v=>{for(const i of['main','why','sure'])$(i).hidden=i!==v};
-const empty=(h,p)=>{cur=null;acts();for(const i of['shot','c1','f2','no','facts','warn'])$(i).hidden=true;$('h').textContent=h;$('lead').textContent=p;$('lead').hidden=!p};
-const show=async()=>{const me=++turn;cur=q[0];$('count').textContent=`${q.length} waiting, ${r0.confirmed} confirmed, ${r0.holding} still to send a photo`;
-  if(!cur)return empty('All caught up','New photos show up here on their own.');
-  $('lead').hidden=true;$('shot').hidden=$('c1').hidden=$('f2').hidden=true;$('no').hidden=false;const W=(cur.how||'').split('+')[1];$('pr').textContent={code:`A photo from today. The paper should say ${cur.code}`,email:'A casting email. Check the sender and the date',moment:cur.moment}[W]||'Official photo only';$('c2').textContent={code:'Today, holding '+cur.code,email:'Casting email'}[W]||'';$('no').textContent=cur.jersey;$('h').textContent=cur.name;$('facts').hidden=false;$('se').textContent=`BG-S${cur.season}-PL-${String(cur.jersey).padStart(4,'0')}`;$('pl').textContent=cur.display;
-  const a=document.createElement('a');a.href='mailto:'+encodeURIComponent(cur.email);a.textContent=cur.email;$('em').replaceChildren(a);
-  $('warn').hidden=!cur.same;if(cur.same)$('warn').textContent=cur.same.map(x=>x.why==='photo'?`Player ${x.display} (${x.name}) sent this exact photo.`:`Player ${x.display} (${x.name}) gave the same number.`).join(' ');
-  acts('main');const yes=$('main').querySelector('.go');yes.disabled=true;
-  try{const p=await rpc('beta_check_photo',{p_id:cur.id});if(me!==turn)return;if(p.status!=='ok')throw 0;const i=$('shot');i.src='data:image/jpeg;base64,'+p.photo;await i.decode();if(me!==turn)return;if(p.photo2){const j=$('shot2');j.src='data:image/jpeg;base64,'+p.photo2;await j.decode();if(me!==turn)return;$('f2').hidden=false}i.hidden=$('c1').hidden=false;i.classList.remove('in');void i.offsetWidth;i.classList.add('in');yes.disabled=false}catch{if(me===turn)$('say').textContent='The photo didn’t load. Refresh the page to try again.'}};
-const load=async()=>{const r=await rpc('beta_check_list',{});if(r.status!=='ok'){r0={};q=[];$('count').textContent='';return empty('This link has ended','Ask Claude for a new founder link.')}r0=r;const was=cur?.id;q=r.waiting;if(!cur||!q.some(x=>x.id===was))await show();else{q.sort((a,b)=>(b.id===was)-(a.id===was));$('count').textContent=`${q.length} waiting, ${r.confirmed} confirmed, ${r.holding} still to send a photo`}};
-document.querySelectorAll('[data-do]').forEach(b=>b.onclick=async()=>{if(!cur)return;const c=cur,d=b.dataset.do;document.querySelectorAll('button').forEach(x=>x.disabled=true);
-  try{const r=await rpc('beta_check_do',{p_id:c.id,p_do:d,p_note:b.dataset.note||null});const ok={confirmed:`${c.name} is in, as Player ${c.display}.`,again:`${c.name} has 72 hours to send another. Email them so they know.`,reopened:`${c.name} was turned down and the spot is open again.`,lost:`${c.name} was turned down. The spot moves to the next wave.`,already_done:'Someone already decided that one.'}[r.status];if(r.status==='number_taken'){$('say').textContent=`Someone from season ${c.season} is already confirmed with number ${c.jersey}. Write to both of them before you decide.`;document.querySelectorAll('button').forEach(x=>x.disabled=false);return}if(!ok)throw 0;$('say').textContent=ok;cur=null;document.querySelectorAll('button').forEach(x=>x.disabled=false);await load()}
-  catch{$('say').textContent='That didn’t save. Try again.';document.querySelectorAll('button').forEach(x=>x.disabled=false)}});
-document.querySelectorAll('.shot').forEach(i=>i.onclick=()=>i.classList.toggle('big'));$('more').onclick=()=>{$('say').textContent='';acts('why')};$('nope').onclick=()=>{$('say').textContent='';$('sq').textContent=`Turn down ${cur.name}? They lose the hold on this spot. This can’t be undone.`;acts('sure')};
-document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>acts('main'));
-load().catch(()=>empty('Can’t connect','Check your connection and refresh.'));setInterval(()=>document.hidden||load().catch(()=>{}),30000);
+const $=i=>document.getElementById(i),key=location.hash.slice(1),M=$('m');
+/* window.DEMO is set only in the preview, with made-up people */
+const rpc=window.DEMO||(async(f,b)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_key:key,...b})});if(!r.ok)throw 0;return r.json()});
+/* every word from a player goes in as text, never as markup */
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a))n==='class'?e.className=v:n.startsWith('on')?e[n]=v:v===true?e.setAttribute(n,''):v!==false&&v!=null&&e.setAttribute(n,v);e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
+const plural=(n,a,b=a+'s')=>`${n} ${n===1?a:b}`,day=(d,o={month:'short',day:'numeric'})=>new Date(/^\d{4}-\d\d-\d\d$/.test(d)?d+'T12:00:00':d).toLocaleDateString('en-US',o),first=n=>(n||'They').split(' ')[0];
+let D=null,view='new',skip=[],open=null,busy=false,turn=0,timer;
+const say=t=>{clearTimeout(timer);$('say').textContent=t;timer=setTimeout(()=>$('say').textContent='',7000)};
+const put=(...k)=>{M.replaceChildren(...k);scrollTo(0,0)};
+const quiet=(h,p,b)=>put(el('div',{class:'quiet'},el('h1',{},h),el('p',{},p),b));
+const mail=(p,sub,body)=>`mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
+const person=id=>D.people.find(p=>p.id===id)||{};
+const about=p=>el('div',{class:'id'},p.jersey!=null&&el('div',{class:'no'},p.jersey),el('h1',{},p.name||p.email),el('p',{class:'sub'},`Season ${p.season}, Player ${p.display}`));
+const why=p=>el('div',{},el('h2',{},'What makes them a good fit'),p.why?el('blockquote',{},p.why):el('blockquote',{class:'none'},'They haven’t answered. It’s optional.'));
+
+/* ---------- new claims ---------- */
+const queue=()=>[...D.waiting].sort((a,b)=>skip.indexOf(a.id)-skip.indexOf(b.id));
+const claims=()=>{const q=queue(),c=q[0];
+  if(!c){const h=D.people.filter(p=>p.state==='held').length;return quiet('No one is waiting',h?`${plural(h,'person has','people have')} claimed a seat and still ${h===1?'needs':'need'} to send photos. New claims show up here on their own.`:'New claims show up here on their own.',el('button',{class:'alt',onclick:()=>go('all')},'See everyone'))}
+  const p={...person(c.id),...c},me=++turn,way=(c.how||'').split('+')[1],st=el('section',{class:'stage'}),yes=el('button',{class:'go',disabled:true,onclick:()=>decide(c,'yes')},`Let ${first(c.name)} in`);
+  const acts=el('div',{class:'acts'}),main=()=>acts.replaceChildren(yes,el('div',{class:'row'},el('button',{class:'alt',onclick:again},'Ask for a new photo'),el('button',{class:'alt',onclick:no},'Turn down')));
+  const again=()=>acts.replaceChildren(el('p',{},'What’s wrong with it? They get 72 more hours.'),el('div',{class:'row'},[['blurry','Too blurry'],['number','Number doesn’t show'],['official','Not the official photo'],['season','Wrong season'],['code','Code doesn’t show'],['proof','Second proof is weak']].map(([n,t])=>el('button',{class:'alt',onclick:()=>decide(c,'again',n)},t))),el('button',{class:'link',onclick:main},'Back'));
+  const no=()=>acts.replaceChildren(el('p',{},`Turn down ${c.name}? Their photos and answer are deleted and the seat opens up. This can’t be undone.`),el('button',{class:'go',onclick:()=>decide(c,'no')},'Turn down'),el('button',{class:'link',onclick:main},'Back'));
+  main();
+  const look=[['The jersey says ',c.jersey]];if(way==='code')look.push(['The paper says ',c.code],['It’s the same person in both photos']);if(way==='email')look.push(['The email is from the show’s casting team, with a date']);if(way==='moment')look.push(['You can find them at the moment they gave']);
+  put(el('div',{class:'view'},st,el('section',{class:'side in'},about(p),
+    c.same&&el('p',{class:'warn'},c.same.map(x=>x.why==='photo'?`Player ${x.display} (${x.name}) sent this exact photo.`:`Player ${x.display} (${x.name}) gave the same number.`).join(' ')),
+    why(p),el('div',{},el('h2',{},'Check before you say yes'),el('ul',{class:'look'},look.map(([a,b])=>el('li',{},a,b!=null&&el('b',{},b))))),acts,
+    el('div',{class:'foot'},el('span',{},`${plural(q.length,'claim')} waiting`),q.length>1&&el('button',{class:'link',onclick:()=>{skip=skip.filter(x=>x!==c.id).concat(c.id);claims()}},'Decide later')))));
+  const pic=(b,cap,alt)=>{const src='data:image/jpeg;base64,'+b,i=el('img',{src,alt});return el('figure',{class:'in'},el('button',{'aria-label':cap+', see full size',onclick:()=>{const z=$('zoom').firstChild;z.src=src;z.alt=alt;$('zoom').showModal()}},i),el('figcaption',{},cap))};
+  rpc('beta_check_photo',{p_id:c.id}).then(r=>{if(me!==turn)return;if(r.status!=='ok')throw 0;st.append(pic(r.photo,'Official photo',`The official photo ${c.name} sent`));if(r.photo2)st.append(pic(r.photo2,way==='email'?'Casting email':'Taken for this claim',`The second proof ${c.name} sent`));else if(c.moment)st.append(el('p',{class:'moment'},c.moment));yes.disabled=false}).catch(()=>me===turn&&say('The photo didn’t load. Refresh the page to try again.'))};
+const REASON={blurry:'it was too blurry to check',number:'your number doesn’t show',official:'it isn’t your official show photo',season:'it looks like it’s from another season',code:'the code on the paper doesn’t show',proof:'we couldn’t confirm it from the second proof'};
+const lock=b=>{busy=b;M.querySelectorAll('button').forEach(x=>x.disabled=b)};
+const decide=async(c,d,note)=>{if(busy)return;lock(true);let r;try{r=await rpc('beta_check_do',{p_id:c.id,p_do:d,p_note:note||null})}catch{lock(false);return say('That didn’t save. Try again.')}
+  lock(false);if(r.status==='number_taken')return say(`Someone from season ${c.season} is already confirmed with number ${c.jersey}. Write to both of them before you decide.`);
+  const t={confirmed:`${c.name} is in. Their seat email goes out on its own.`,reopened:`${c.name} was turned down and the seat is open again.`,lost:`${c.name} was turned down. The seat moves to the next wave.`,already_done:'Someone already decided that one.',again:''}[r.status];if(t===undefined)return say('That didn’t save. Try again.');
+  if(t)say(t);if(r.status!=='again')return load(true);
+  await load();turn++;const body=`Hi ${first(c.name)},\n\nThanks for claiming a seat in the Unpaused beta. We need one more photo from you, because ${REASON[note]}.\n\nOpen the page where you claimed your seat, on the same phone, and send a new one. Your seat is held for 72 hours.\n\nThe Unpaused founders`;
+  quiet(`Now write to ${first(c.name)}`,`Nothing emails them on its own yet. The message is written for you. Their address is ${c.email}.`,el('div',{class:'acts'},el('a',{class:'go',href:mail(c,'One more photo for your Unpaused seat',body)},'Open the email'),el('button',{class:'alt',onclick:paint},'Next')))};
+
+/* ---------- missed weeks ---------- */
+const WORD={kept:'Kept',strike:'Strike',miss:'Missed on a strike',paused:'Paused',open:'This week'};
+const weeks=p=>el('dl',{},p.weeks.map(w=>el('div',{},el('dt',{},day(w.week)),el('dd',{},w.result==='paused'?'Paused':`${WORD[w.result]}, ${plural(w.got,'full day')}${w.got<w.need?` of ${w.need}`:''}`))));
+const missed=()=>{const c=D.missed[0];if(!c)return quiet('No one is on the line','When a player misses a week while on a strike, they show up here with what they wrote.');
+  const p=person(c.id),acts=el('div',{class:'acts'}),f=first(p.name);
+  const ask=d=>{const t=el('textarea',{id:'note',maxlength:400});acts.replaceChildren(el('p',{},d==='keep'?`Keep ${p.name} in? This week will count as kept.`:`Put ${p.name} out? Their seat goes to the next wave. This can’t be undone.`),el('div',{},el('label',{for:'note'},'Note for the founders, optional'),t),el('button',{class:'go',onclick:()=>settle(c,p,d,t.value)},d==='keep'?`Keep ${f} in`:`Put ${f} out`),el('button',{class:'link',onclick:main},'Back'));t.focus()};
+  const main=()=>acts.replaceChildren(el('div',{class:'row'},el('button',{class:'alt',onclick:()=>ask('keep')},`Keep ${f} in`),el('button',{class:'alt',onclick:()=>ask('out')},`Put ${f} out`)));main();
+  put(el('div',{class:'view'},el('section',{class:'stage seat'}),el('section',{class:'side in'},about(p),
+    el('div',{},el('h2',{},'What happened, in their words'),c.said?el('blockquote',{},c.said):el('blockquote',{class:'none'},'They haven’t written anything yet.')),
+    p.why&&el('div',{},el('h2',{},'What they said made them a good fit'),el('p',{},p.why)),
+    el('div',{},el('h2',{},'Their weeks'),weeks(p)),acts,
+    el('div',{class:'foot'},el('span',{},c.by?`They were told to expect an answer by ${day(c.by,{weekday:'long',month:'short',day:'numeric'})}`:''),D.missed.length>1&&el('span',{},`${D.missed.length} waiting`)))))};
+const settle=async(c,p,d,note)=>{if(busy)return;lock(true);let r;try{r=await rpc('beta_portal_decide',{p_number:c.number,p_week:c.week,p_do:d,p_note:note})}catch{lock(false);return say('That didn’t save. Try again.')}
+  lock(false);const t={keep:`${p.name} stays in. Tell them, nothing emails them yet.`,out:`${p.name} is out. Tell them, nothing emails them yet.`,already_done:'That one is already settled.'}[r.status];say(t||'That didn’t save. Try again.');if(t)load(true)};
+
+/* ---------- everyone ---------- */
+const GROUPS=[['On the line',['review']],['Playing',['in','soon','done','none']],['Photos waiting for you',['proof']],['Still to send photos',['held']],['Sitting this one out',['sitting']],['Out',['out']]];
+const status=p=>{if(p.state==='held')return `${p.asked_again?'Asked for a new photo, seat held':'Seat held'} until ${day(p.held_until,{weekday:'short',month:'short',day:'numeric'})}`;if(p.state==='proof')return p.why?'Answered the question':'';if(p.state==='sitting')return 'Said no to this season';
+  const k=p.weeks.filter(w=>w.result==='kept').length,l=p.weeks.at(-1);if(p.state==='out')return `${plural(k,'week')} kept`;if(!p.weeks.length)return 'Season hasn’t started for them';return [`${plural(k,'week')} kept`,p.state!=='review'&&l.owed>0&&'on a strike',l.result==='open'&&`${l.got} of ${l.need} days this week`].filter(Boolean).join(', ')};
+const everyone=()=>{if(open)return detail(person(open));
+  const list=el('div',{style:'display:grid;gap:36px'}),s=el('input',{id:'q',type:'search',placeholder:'Name, number or email',autocomplete:'off',value:everyone.q||''});
+  const draw=()=>{const t=(everyone.q=s.value).trim().toLowerCase(),hit=D.people.filter(p=>!t||[p.name,p.email,p.jersey,p.display].some(x=>x!=null&&String(x).toLowerCase().includes(t)));
+    list.replaceChildren(...GROUPS.map(([g,st])=>[g,hit.filter(p=>st.includes(p.state))]).filter(x=>x[1].length).map(([g,ps])=>el('section',{class:'grp'},el('h2',{},g,el('span',{},ps.length)),el('ul',{},ps.map(p=>el('li',{},el('button',{class:'p',onclick:()=>{open=p.id;everyone()}},el('span',{class:'n'},p.jersey??''),el('span',{class:'nm'},p.name||p.email),el('span',{class:'st'},status(p)))))))));
+    if(!hit.length)list.replaceChildren(el('p',{},t?`No one matches “${s.value.trim()}”.`:'No one has claimed a seat yet.'))};
+  s.oninput=draw;draw();const n=D.people.filter(p=>p.confirmed_at&&p.state!=='out').length;
+  put(el('div',{class:'all'},el('div',{class:'top'},el('div',{},el('h1',{},`${plural(n,'player')} in`),el('p',{},`${D.seats.left} of ${D.seats.total} seats still open`)),el('div',{},el('label',{for:'q'},'Find someone'),s)),list))};
+const HOW={official_photo:'Official photo',code:'a photo holding their code',email:'a casting email',moment:'their moment on the show'};
+const detail=p=>{if(!p.id){open=null;return everyone()}
+  const a=el('a',{href:'mailto:'+encodeURIComponent(p.email)},p.email),[h1,h2]=(p.how||'').split('+');
+  put(el('div',{class:'one in'},el('button',{class:'link',onclick:()=>{open=null;everyone()}},'Back to everyone'),about(p),why(p),
+    p.weeks.length>0&&el('div',{},el('h2',{},'Their weeks'),weeks(p)),
+    el('dl',{},[['Now',status(p)||'Photos waiting for you'],['Email',a],['Claimed',day(p.claimed_at)],p.confirmed_at&&['Let in',`${day(p.confirmed_at)}${p.by?' by '+p.by:''}`],p.confirmed_at&&p.how&&['Proven with',[HOW[h1],h2&&HOW[h2]].filter(Boolean).join(' and ')],p.confirmed_at&&p.jersey!=null&&['Show tag',`BG-S${p.season}-PL-${String(p.jersey).padStart(4,'0')}`]].filter(Boolean).map(([k,v])=>el('div',{},el('dt',{},k),el('dd',{},v)))),
+    p.state==='review'?el('button',{class:'go',onclick:()=>{D.missed.sort((x,y)=>(y.id===p.id)-(x.id===p.id));go('missed')}},'Decide on their week'):p.state==='proof'&&el('button',{class:'go',onclick:()=>{skip=D.waiting.map(x=>x.id).filter(x=>x!==p.id);go('new')}},'Review their photos')))};
+
+const paint=()=>{const n={new:D.waiting.length,missed:D.missed.length};for(const b of $('nav').children){b.toggleAttribute('aria-current',false);if(b.dataset.v===view)b.setAttribute('aria-current','page');const c=b.querySelector('b');if(c)c.textContent=n[b.dataset.v]||''}({new:claims,missed,all:everyone})[view]()};
+const go=v=>{$('say').textContent='';view=v;open=null;paint()};for(const b of $('nav').children)b.onclick=()=>go(b.dataset.v);$('zoom').onclick=()=>$('zoom').close();
+const load=async draw=>{const was=D&&JSON.stringify(D);const r=await rpc('beta_portal',{});if(r.status!=='ok'){D=null;$('nav').hidden=true;$('who').textContent='';return quiet('This link has ended','Ask Claude for a new founder link.')}
+  D=r;$('nav').hidden=false;$('who').textContent=r.who;if(draw||!was)paint();else for(const b of $('nav').children){const c=b.querySelector('b');if(c)c.textContent={new:D.waiting.length,missed:D.missed.length}[b.dataset.v]||''}
+  /* an empty screen fills by itself; a screen somebody is reading never changes under them */
+  if(!draw&&was&&M.querySelector('.quiet')&&!M.querySelector('.quiet a')&&was!==JSON.stringify(D))paint()};
+load(true).catch(()=>quiet('Can’t connect','Check your connection and refresh.'));setInterval(()=>document.hidden||busy||!D||load().catch(()=>{}),30000);
 }</script></body></html>
