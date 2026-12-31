@@ -59,14 +59,9 @@ button{font:inherit;color:inherit}
 .beam.a{left:5%;animation:swing 7s ease-in-out infinite alternate}.beam.b{right:5%;animation:swing 8s ease-in-out infinite alternate-reverse}
 .cold.on .beam{opacity:1}#hero .beam{opacity:.55}#hero .wrap{position:relative;z-index:1}
 @keyframes swing{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
-.flapline{position:relative;z-index:2;display:grid;gap:clamp(4px,.6vw,8px);container-type:inline-size;width:min(92vw,1100px)}
-.frow{display:flex;justify-content:center;gap:clamp(2px,.35vw,5px)}
-.t{position:relative;flex:none;display:grid;place-items:center;width:var(--tw);height:calc(var(--tw)*1.32);font-size:calc(var(--tw)*.86);background:var(--tile);color:var(--bone);border-radius:clamp(3px,.4vw,7px);font-weight:900;font-variation-settings:"wdth" 82;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 30px -12px #000}
-.t::after{content:"";position:absolute;left:0;right:0;top:50%;height:clamp(1px,.15vw,2px);background:rgba(0,0,0,.65)}
-.t.sp{background:transparent;box-shadow:none}.t.sp::after{display:none}
-.t.f{animation:fl 110ms cubic-bezier(.5,0,.9,.5)}
-@keyframes fl{50%{transform:rotateX(-84deg);filter:brightness(.55)}}
-.t.hot{color:var(--pink2);text-shadow:0 0 .2em rgba(255,46,136,.9),0 0 .55em rgba(255,46,136,.55)}
+.flapline{position:relative;z-index:2;display:grid;gap:clamp(2px,.35vw,5px);container-type:inline-size;width:min(92vw,1100px);padding:clamp(7px,1.1vw,14px);border-radius:clamp(9px,1.3vw,18px);background:#1C1318;border:1px solid #f8f2ea12;box-shadow:0 30px 70px -20px #000,inset 0 1px #ffffff0a}
+.frow{display:flex;justify-content:center;gap:clamp(1px,.25vw,4px)}
+.t{position:relative;flex:none;width:var(--tw);height:calc(var(--tw)*1.5)}.t canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .glowword{position:relative;z-index:3;font-weight:900;font-variation-settings:"wdth" 112;font-size:clamp(46px,12vw,190px);letter-spacing:.03em;line-height:1;padding:.4em .6em;color:#fff;background:linear-gradient(100deg,#6a6a6a 0%,#fff 25%,#8a8a8a 50%,#fff 75%,#6a6a6a 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sweep 5s linear infinite;opacity:0;transform:scale(1.08)}
 .glowword.on{opacity:1;transform:none;transition:opacity 1.2s var(--out),transform 1.6s var(--out)}
 .askname{position:relative;z-index:3;display:grid;gap:14px;justify-items:center;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .6s var(--out),transform .6s var(--out);padding:20px}
@@ -186,7 +181,7 @@ section{position:relative;padding:clamp(90px,14vh,150px) var(--pad)}
 .brw span{font-weight:900;font-variation-settings:"wdth" 112;font-size:clamp(26px,3vw,34px);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 0 24px rgba(255,46,136,.9),0 2px 10px #000;opacity:0;transition:opacity .5s;margin-top:-18%}
 .brw span.on{opacity:1}.brw small{display:block;text-align:center;font-size:12px;letter-spacing:.18em;color:var(--pink2);font-weight:850;margin-top:6px}
 .hclk{position:absolute;top:62px;left:18px;z-index:3;width:200px}
-.hclk .flapline{width:auto}.hclk .frow{justify-content:flex-start}
+.hclk .flapline{width:auto;background:none;border:0;box-shadow:none;padding:0}.hclk .frow{justify-content:flex-start}
 .hclk small{display:block;margin-top:8px;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pink2);text-shadow:0 1px 8px #000}
 .pan .tx{position:relative;z-index:3;margin-top:-28%;padding:0 24px 26px;display:grid;gap:10px}
 .pan .tx p{color:#d9cec5;font-size:15px}
@@ -197,9 +192,8 @@ section{position:relative;padding:clamp(90px,14vh,150px) var(--pad)}
 .promise{margin-top:40px;padding:28px clamp(20px,3vw,40px);border-radius:24px;background:linear-gradient(100deg,rgba(255,46,136,.16),rgba(255,46,136,.03));border:1px solid rgba(255,46,136,.35);display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
 .promise p{font-size:clamp(17px,1.6vw,20px);font-weight:600;max-width:60ch}.promise p b{font-weight:850}
 /* casting board */
-.cboard{display:grid;gap:6px;container-type:inline-size;padding:clamp(14px,2vw,26px);border-radius:22px;background:#0f080b;border:1px solid #ffffff12;box-shadow:0 40px 80px -30px #000}
-.crow{display:flex;gap:clamp(2px,.4vw,5px)}.crow .t{font-size:calc(var(--tw)*.8)}
-.crow.h .t{background:transparent;box-shadow:none;color:var(--pink);font-size:calc(var(--tw)*.66)}.crow.h .t::after{display:none}
+.cboard{display:grid;gap:clamp(3px,.4vw,6px);container-type:inline-size;padding:clamp(14px,2vw,26px);border-radius:22px;background:#0f080b;border:1px solid #ffffff12;box-shadow:0 40px 80px -30px #000}
+.crow{display:flex;gap:clamp(1px,.3vw,4px)}
 .note{font-size:13px;color:var(--dim);font-weight:600;margin-top:12px}
 /* ace */
 .acew{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,5vw,80px);align-items:center}
@@ -518,14 +512,58 @@ const mkWall=(cv,shades,gapc,accent,still)=>{const ctx=cv.getContext('2d'),FL=23
   return {ripple}};
 const WALL=mkWall($('#wall'),['#1D1317','#21161B','#190F13','#261A20','#1B1216'],'#0F080B','#B0246A',reduce);
 /* ---------- split-flap boards: real airport pace, letters run in order, never random flicker ---------- */
-const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ',FLAP=105;
-const prevCh=(ch,k)=>{const i=AZ.indexOf(ch);if(i<0){const D='0123456789';const j=D.indexOf(ch);return j<0?AZ[(k*5)%26]:D[(j-k+100)%10]}return AZ[(i-k+260)%26]};
+/* film flipboard: one tile, drawn the way the film draws it. Each .t holds a small canvas; one clock turns them all.
+   A tile is a drum that only turns forward, 52 ms a flap. What shows is worked out from the clock, so a slow phone skips
+   flaps instead of stopping on the wrong one. Colour lives on the tile, never on the letter. */
+const TILE=(()=>{
+const D=[' ','p1','p2','p3','p4','p5',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.\'!?$,%+-/&'],MS=52,N=D.length;
+const INK={'':['#3b3039','#2b2027'],p1:['#5E0C33','#4A0828'],p2:['#A31257','#870C47'],p3:['#FF2E88','#EA2078'],p4:['#FF86BA','#F774AC'],p5:['#FFE3EF','#F9D3E4'],bn:['#F8F2EA','#E6DED4']};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,live=new Set(),all=new Map(),faces=new Map();let raf=0;const o={tick:null};
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+/* a whole tile face, kept once drawn */
+const face=(f,ink,w,h)=>{const plain=f.length>1;if(plain){ink=f;f=' '}else if(f===' ')ink='';const k=f+ink+'|'+w+'|'+h;let c=faces.get(k);if(c)return c;
+  c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),[a,b]=INK[ink]||INK[''],r=Math.max(1,w*.07);rr(g,0,0,w,h,r);g.clip();
+  if(ink){g.fillStyle=a;g.fillRect(0,0,w,h/2);g.fillStyle=b;g.fillRect(0,h/2,w,h/2)}else{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,a);q.addColorStop(1,b);g.fillStyle=q;g.fillRect(0,0,w,h)}
+  g.fillStyle='rgba(255,255,255,.07)';g.fillRect(0,0,w,Math.max(1,h*.012));
+  if(f!==' '){const z=h*.8;g.font='640 '+z+'px Archivo,system-ui,sans-serif';g.textAlign='center';g.fillStyle=ink==='bn'||ink==='p5'?'#1D1317':'#fbf5ee';const m=g.measureText(f).width;g.translate(w/2,h/2+z*.343);g.scale(Math.min(1,w*.84/m),1);g.fillText(f,0,0)}
+  if(faces.size>700)faces.clear();faces.set(k,c);return c};
+const draw=(t,now)=>{const {g,W,H}=t;if(!W)return false;const mx=Math.max(1,Math.round(W*.05)),mt=Math.max(1,Math.round(W*.04)),mb=Math.max(2,Math.round(W*.1)),w=W-mx*2,h=(H-mt-mb)&~1,m=mt+h/2;
+  g.clearRect(0,0,W,H);g.fillStyle='#0f0a0d';rr(g,0,0,W,H,Math.max(1,W*.1));g.fill();
+  g.fillStyle='#1f161b';g.fillRect(mx+w*.03,mt+h,w*.94,Math.max(1,mb*.45)); /* the flaps waiting underneath */
+  const half=(f,ink,top,s)=>{if(s<.02)return;const c=face(f,ink,w,h),d=h/2*s;top?g.drawImage(c,0,0,w,h/2,mx,m-d,w,d):g.drawImage(c,0,h/2,w,h/2,mx,m,w,d);if(s<1){g.fillStyle='rgba(10,5,8,'+(.45*(1-s)).toFixed(2)+')';g.fillRect(mx,top?m-d:m,w,d)}};
+  let busy=false;const a=t.a;
+  if(!a){half(t.ch,t.ink,1,1);half(t.ch,t.ink,0,1)}
+  else{busy=true;const e=now-a.t0,k=Math.floor(e/MS),n=a.seq.length;
+    if(e<0){half(a.from[0],a.from[1],1,1);half(a.from[0],a.from[1],0,1)}
+    else if(k<n){const p=e/MS-k,x=k?a.seq[k-1]:a.from,y=a.seq[k];if(a.k!==k){a.k=k;o.tick&&o.tick()}half(y[0],y[1],1,1);half(x[0],x[1],0,1);p<.6?half(x[0],x[1],1,Math.cos(p/.6*Math.PI/2)):half(y[0],y[1],0,Math.sin((p-.6)/.4*Math.PI/2))}
+    else{const q=Math.min(1,(e-n*MS)/130);half(t.ch,t.ink,1,1);half(t.ch,t.ink,0,1-.07*Math.sin(q*Math.PI));if(!a.done){a.done=1;a.res()}if(q>=1){t.a=null;busy=false;draw(t,now)}}}
+  const l=Math.max(1,Math.round(h*.014));g.fillStyle='#0f0a0d';g.fillRect(0,Math.round(m-l/2),W,l);const pw=Math.max(1,W*.05),ph=Math.max(2,h*.1);g.fillRect(0,m-ph/2,pw+mx*.5,ph);g.fillRect(W-pw-mx*.5,m-ph/2,pw+mx*.5,ph);
+  return busy};
+const loop=now=>{raf=0;for(const t of live)if(!draw(t,now))live.delete(t);if(live.size)raf=requestAnimationFrame(loop)};
+const go=t=>{live.add(t);if(!raf)raf=requestAnimationFrame(loop)};
+const size=t=>{const d=Math.min(devicePixelRatio||1,2),W=Math.round(t.el.offsetWidth*d),H=Math.round(t.el.offsetHeight*d);if(W===t.W&&H===t.H)return;t.W=t.c.width=W;t.H=t.c.height=H;draw(t,performance.now())};
+const RO=new ResizeObserver(es=>es.forEach(e=>{const t=all.get(e.target);if(t)size(t)}));
+const mk=el=>{if(all.has(el))return all.get(el);const c=document.createElement('canvas');c.setAttribute('aria-hidden','true');el.textContent='';el.appendChild(c);const t={el,c,g:c.getContext('2d'),ch:' ',ink:'',a:null,W:0,H:0};all.set(el,t);RO.observe(el);size(t);return t};
+const stop=t=>{if(t.a&&!t.a.done){t.a.done=1;t.a.res()}t.a=null};
+o.mk=mk;o.still=still;
+o.set=(t,ch,ink='')=>{stop(t);t.ch=ch;t.ink=ch===' '?'':ink;draw(t,performance.now())};
+/* turn to a character. n: about how many flaps; 1 is a clock's single flap */
+o.roll=(t,ch,{ink='',n=14,delay=0}={})=>{if(ch===' ')ink='';if(still){o.set(t,ch,ink);return Promise.resolve()}if(t.ch===ch&&t.ink===ink)return Promise.resolve();
+  const now=performance.now();let from=[t.ch,t.ink];if(t.a&&!t.a.done){const k=Math.floor((now-t.a.t0)/MS);from=k<1?t.a.from:t.a.seq[k-1]}stop(t);
+  const b=Math.max(0,D.indexOf(ch)),a=Math.max(0,D.indexOf(from[0])),same=from[0]===ch,k=n===1?1:same?4:Math.min((b-a+N)%N||N,Math.max(2,n+(b*7)%4-2)),seq=[];
+  for(let q=k-1;q>=1;q--)seq.push([same?['p1','p2','p3'][3-q]||'p1':D[(b-q+N)%N],'']);seq.push([ch,ink]);t.ch=ch;t.ink=ink;
+  return new Promise(res=>{t.a={t0:now+delay,seq,from,res,k:-1};go(t)})};
+/* once through the pinks and back to where it was: the board cheering */
+o.wave=(t,delay=0)=>{if(still)return;stop(t);const f=[t.ch,t.ink];t.a={t0:performance.now()+delay,from:f,seq:[['p5',''],['p4',''],['p5',''],['p4',''],f],res(){},k:-1};go(t)};
+document.fonts&&document.fonts.load('640 40px Archivo').then(()=>{faces.clear();const n=performance.now();all.forEach(t=>draw(t,n))}).catch(()=>{});
+setInterval(()=>{for(const el of all.keys())if(!el.isConnected){RO.unobserve(el);live.delete(all.get(el));all.delete(el)}},4000);
+return o})();
+TILE.tick=()=>S.clack(.35);
 const mkBoard=(el,lines,tw)=>{el.innerHTML='';el.style.setProperty('--tw',tw);return lines.map(l=>{const r=document.createElement('div');r.className='frow';r.setAttribute('aria-hidden','true');
-  const ts=[...l].map(()=>{const s=document.createElement('span');s.className='t';s.innerHTML='<b>\u00a0</b>';r.appendChild(s);return {c:s,b:s.firstChild,ch:' '}});el.appendChild(r);return ts})};
-const setT=(t,ch)=>{t.ch=ch;t.b.textContent=ch===' '?'\u00a0':ch};
-const flipT=(t,ch)=>{t.c.classList.remove('f');void t.c.offsetWidth;t.c.classList.add('f');setT(t,ch)};
-const roll=async(t,ch,nf)=>{if(t.ch===ch)return;if(reduce){setT(t,ch);return}for(let k=nf;k>0;k--){flipT(t,prevCh(ch,k));if(k%2)S.clack(.35);await sleep(FLAP)}flipT(t,ch)};
-const write=(tiles,text,delay=0)=>Promise.all([...text].map((ch,i)=>(async()=>{if(ch===' '){tiles[i].c.classList.add('sp');setT(tiles[i],' ');return}tiles[i].c.classList.remove('sp');await sleep(delay+i*28);await roll(tiles[i],ch,3+(i*5)%4)})()));
+  const ts=[...l].map(()=>{const s=document.createElement('span');s.className='t';r.appendChild(s);return s});el.appendChild(r);return ts.map(TILE.mk)})};
+const write=(tiles,text,delay=0,o={})=>Promise.all([...text].map((ch,i)=>TILE.roll(tiles[i],ch,{...o,delay:delay+(o.n===1?0:i*18+(i*37)%70)})));
+/* the line that matters turns pink, one after the other */
+const hot=(tiles,ink='p3')=>tiles.forEach((t,i)=>{if(t.ch!==' ')TILE.roll(t,t.ch,{ink,delay:i*26,n:4})});
 /* ---------- thermal glow (Route B of the thermal-glow skill), used once: the wordmark at the end of the cold open ---------- */
 const addThermal=(id,stops,o)=>{const hex=h=>[0,2,4].map(i=>parseInt(h.slice(1+i,3+i),16)/255);const cols=stops.map(hex);const tb=[[],[],[]];for(let i=0;i<48;i++){const p=Math.min(.93,.04+.89*(i/47)),s=p*(cols.length-1),a=Math.floor(s),b=Math.min(a+1,cols.length-1),k=s-a;for(let c=0;c<3;c++)tb[c].push((cols[a][c]*(1-k)+cols[b][c]*k).toFixed(4))}
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.position='absolute';const hi=stops[stops.length-1];
@@ -548,7 +586,7 @@ const runIntro=async()=>{const my=++introRun;introDone=false;const alive=()=>int
   startBed();if(reduce){glow.classList.add('on');setDiff('th',.2);$('#ask').classList.add('on');return}
   for(const scene of COLD){if(!alive())return;const rows=mkBoard(b,scene.map(()=>' '.repeat(COLS)),tw);S.whoosh(.4);
     await Promise.all(scene.map((l,i)=>write(rows[i],pad(l),i*380)));if(!alive())return;
-    if(scene===COLD[2]){rows[rows.length-1].forEach(t=>{if(t.ch!==' ')t.c.classList.add('hot')});S.thump(60)}else S.thump(80);
+    if(scene===COLD[2]){hot(rows[rows.length-1]);S.thump(60)}else S.thump(80);
     await sleep(scene===COLD[2]?1500:1100)}
   if(!alive())return;
   /* fold the board away, rise into the glow word */
@@ -684,16 +722,16 @@ const clkRows=mkBoard($('#clk'),['0:00'],'34px');write(clkRows[0],'0:00');
 const bH=hud($('#bdC'));let hangRun=0,bPulse=0;
 const bDraw=()=>{const r=bH.fit();if(!r)return;const x=bH.x,w=r.width,h=r.height;x.clearRect(0,0,w,h);if(bPulse>.01){x.globalCompositeOperation='lighter';tglow(x,w*.70,h*.08,w*.5,'rgba(255,255,255,A)',bPulse*.22);tglow(x,w*.93,h*.55,w*.4,'rgba(255,46,136,A)',bPulse*.35);x.globalCompositeOperation='source-over';bPulse*=.93;requestAnimationFrame(bDraw)}};
 $('#hangB').addEventListener('click',async()=>{const my=++hangRun;$('#pBody').classList.add('live');$('#hangB').setAttribute('aria-pressed','true');
-  for(let s=0;s<=20&&hangRun===my;s++){write(clkRows[0],'0:'+String(s).padStart(2,'0'));if(s){bPulse=s===20?1:s===10?.8:.45;requestAnimationFrame(bDraw)}
-    if(s===10)S.bell(1174.66);else if(s>0&&s<20)S.tick(s>16?3600:2600);if(s===20){clkRows[0].forEach(t=>t.c.classList.add('hot'));S.glitter();S.thump(70)}await sleep(1000)}
-  if(hangRun===my){$('#hangB').setAttribute('aria-pressed','false');setTimeout(()=>clkRows[0].forEach(t=>t.c.classList.remove('hot')),2400)}});
+  for(let s=0;s<=20&&hangRun===my;s++){write(clkRows[0],'0:'+String(s).padStart(2,'0'),0,{n:1});if(s){bPulse=s===20?1:s===10?.8:.45;requestAnimationFrame(bDraw)}
+    if(s===10)S.bell(1174.66);else if(s>0&&s<20)S.tick(s>16?3600:2600);if(s===20){hot(clkRows[0]);S.glitter();S.thump(70)}await sleep(1000)}
+  if(hangRun===my){$('#hangB').setAttribute('aria-pressed','false');setTimeout(()=>hot(clkRows[0],''),2400)}});
 $('#trB').addEventListener('click',()=>aceSay('train.could',[$('#trOrb')]));
 onEnter.train=()=>{if(!gRun&&!mBins.some(Boolean))$('#dropB').click()};
 /* ---------- 4. casting board ---------- */
 const CB=NARROW?['OPEN CALLS   ','DATING    43D','ISLAND    12D','COOKING    5D','QUIZ     SOON']:['OPEN CALL          CLOSES','DATING SERIES      43 DAYS','ISLAND SURVIVAL    12 DAYS','COOKING CONTEST     5 DAYS','BIG-MONEY QUIZ     OPENING'];
 const cbW=NARROW?13:26;const cbRows=mkBoard($('#cboard'),CB.map(()=>' '.repeat(cbW)),NARROW?'calc((100cqi - 12*3px)/13)':'calc((100cqi - 25*5px)/26)');
 $$('#cboard .frow').forEach((r,i)=>{r.classList.add('crow');if(!i)r.classList.add('h')});
-onEnter.casting=async()=>{for(let i=0;i<CB.length;i++){write(cbRows[i],CB[i].padEnd(cbW).slice(0,cbW));await sleep(260)}await sleep(1600);S.thump(90)};
+onEnter.casting=async()=>{for(let i=0;i<CB.length;i++){write(cbRows[i],CB[i].padEnd(cbW).slice(0,cbW),0,i?{}:{ink:'p3'});await sleep(260)}await sleep(1600);S.thump(90)};
 /* ---------- 5. ace ---------- */
 const LINES=[['onb.deal','The deal','Five minutes a day. I teach, you play, we review.'],['rev.luck','On luck','Luck lies. Decisions don’t.'],['sp.excited','On nerves','That shaking isn’t fear. It’s fuel.']];
 $('#lines').innerHTML=LINES.map(([id,a,b])=>`<button class="line" type="button" data-id="${id}"><span class="pl"><svg viewBox="0 0 24 24"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"/></svg></span><span><strong>${a}</strong><span>“${b}”</span></span></button>`).join('');
@@ -706,7 +744,7 @@ const personalize=()=>{endRows=null};
 onEnter.end=async()=>{const who=NAME||'YOU';const L=NARROW?['NEXT TIME','IT CAN BE',who.slice(0,11)]:['NEXT TIME IT','CAN BE '+who.slice(0,12)];const C=NARROW?11:19;
   endRows=mkBoard(endB,L.map(()=>' '.repeat(C)),NARROW?'calc((100cqi - 10*2px)/11)':'calc((100cqi - 18*5px)/19)');
   const pd=s=>{const p=C-s.length,l=Math.floor(p/2);return ' '.repeat(l)+s+' '.repeat(p-l)};
-  await Promise.all(L.map((l,i)=>write(endRows[i],pd(l),i*500)));endRows[endRows.length-1].forEach(t=>{if(t.ch!==' ')t.c.classList.add('hot')});
+  await Promise.all(L.map((l,i)=>write(endRows[i],pd(l),i*500)));hot(endRows[endRows.length-1]);
   S.heavy();const r=endB.getBoundingClientRect();WALL.ripple(r.left+r.width/2,r.top+r.height*.7,true,700);setTimeout(()=>aceSay('onb.deal',[]),600)};
 /* ---------- join: Ace finds your character, then you claim a player number ---------- */
 const WL={url:'https://ioaxwmuubgltjehboppt.supabase.co/rest/v1/rpc/join_waitlist',key:'sb_publishable_WAl-rQvAj6VR040TG_iYjg_WrKuvQqp'};
@@ -882,7 +920,7 @@ const showNumber=async(back)=>{setBack(null);const d=String(J.num);const [nm]=AR
   <div class="jnum" id="jnum" aria-label="Player number ${esc(d)}"></div><p class="jres" style="justify-items:center;text-align:center;width:100%"><span class="lbl">${esc(nm)} · beta waitlist</span></p>
   <p class="jwhy">${d.length<=4?'The first thousand players get four-digit numbers. After the beta, numbers go to eight random digits. You got in early.':'Welcome to the cast. Your number goes with you into the app.'} ${J.preview?'':back===true?'Your invitation code is in the email we sent you.':'Your invitation code is on its way to your email. If it isn’t there in a few minutes, check your spam folder.'}</p><div class="hoffer"><div><p class="lbl">Know a show cold?</p><p class="jsub">Apply to be an Unpaused Game Historian. Optional, up to three shows.</p></div><div class="hbtns">${hInfoBtn()}<button class="ghost" id="hopen" type="button">${J.hist?'Update':'Apply'}</button></div></div>${H_INFO}<div class="jrow"><button class="btn" id="jdone" type="button">Back to the preview</button>${back===true&&J.email?'<button class="ghost" id="jresend" type="button" style="min-height:52px;padding:0 20px">Email my code again</button>':''}</div>`;
   const rows=mkBoard($('#jnum'),['PLAYER',' '.repeat(d.length)],'min(54px,calc((100cqi - 28px)/8))');$('#jdone').onclick=closeJoin;const rb=$('#jresend');if(rb)rb.onclick=async()=>{rb.disabled=true;S.tick();try{const r=await fetch(RESEND,{method:'POST',headers:{'apikey':WL.key,'Content-Type':'application/json'},body:JSON.stringify({p_email:J.email})});if(!r.ok)throw 0;rb.textContent='On its way'}catch(e){rb.disabled=false;rb.textContent='Didn’t send. Try again'}};$('#hopen').onclick=()=>{H.shows=[];hIntro()};hInfoWire();
-  await write(rows[0],'PLAYER');await write(rows[1],d,200);rows[1].forEach(t=>t.c.classList.add('hot'));S.heavy();S.glitter();const r=$('#jnum').getBoundingClientRect();WALL.ripple(r.left+r.width/2,r.top+r.height/2,true,700);
+  await write(rows[0],'PLAYER');await write(rows[1],d,200);hot(rows[1]);S.heavy();S.glitter();const r=$('#jnum').getBoundingClientRect();WALL.ripple(r.left+r.width/2,r.top+r.height/2,true,700);
   if(!back)jsay('onb.welcome');focusFirst()};
 const H_LANES=["Adventure & survival", "Game shows & quiz", "Romance", "Skill & food", "Spectacle & endurance", "Strategy", "Talent"];
 const H_SHOWS=[["beast-games","Beast Games",4,0],["24-hour-millionaire","24 Hour Millionaire",5,0],["big-brother","Big Brother",5,0],["bb-canada","Big Brother Canada",5,0],["big-brother-celebrites","Big Brother Célébrités",5,0],["the-circle","The Circle",5,0],["dond-island","Deal or No Deal Island",5,0],["fallout-shelter-experiment","Fallout Shelter: The Experiment",5,0],["les-traitres-quebec","Les Traîtres",5,0],["million-dollar-secret","Million Dollar Secret",5,0],["monopoly-netflix","Monopoly",5,0],["the-traitors-us","The Traitors",5,0],["traitors-canada","The Traitors Canada",5,0],["traitors-nb","The Traitors: New Blood",5,0],["survivor","Survivor",5,0],["wonkas-golden-ticket","Wonka's The Golden Ticket",5,0],["claim-to-fame","Claim to Fame",5,1],["the-mole","The Mole",5,1],["alone","Alone",0,0],["amazing-race","The Amazing Race",0,0],["amazing-race-canada","The Amazing Race Canada",0,0],["canadas-ultimate-challenge","Canada's Ultimate Challenge",0,0],["destination-x","Destination X",0,0],["naked-and-afraid","Naked and Afraid",0,0],["naked-and-afraid-apocalypse","Naked and Afraid: Apocalypse",0,0],["naked-and-afraid-global-showdown","Naked and Afraid: Global Showdown",0,0],["naked-and-afraid-last-one-standing","Naked and Afraid: Last One Standing",0,0],["outlast","Outlast",0,0],["survivor-quebec","Survivor Québec",0,0],["extracted","Extracted",0,0],["race-to-survive","Race to Survive",0,1],["american-gladiators","American Gladiators",4,0],["ninja-warrior","American Ninja Warrior",4,0],["the-challenge","The Challenge",4,0],["challenge-all-stars","The Challenge: All Stars",4,0],["fear-factor-house-of-fear","Fear Factor: House of Fear",4,0],["physical-100-usa","Physical 100: USA",4,0],["simon-says-netflix","Simon Says",4,0],["squid-game","Squid Game: The Challenge",4,0],["age-of-attraction","Age of Attraction",2,0],["are-you-my-first","Are You My First?",2,0],["bachelor","The Bachelor",2,0],["bachelor-in-paradise","Bachelor in Paradise",2,0],["bachelorette","The Bachelorette",2,0],["farmer-wife","Farmer Wants a Wife",2,0],["golden-bachelor","The Golden Bachelor",2,0],["love-is-blind","Love Is Blind",2,0],["love-is-blind-canada","Love Is Blind Canada",2,0],["love-island-games","Love Island Games",2,0],["love-island-usa","Love Island USA",2,0],["marriage-market","Marriage Market",2,0],["mafs","Married at First Sight",2,0],["temptation-island","Temptation Island",2,0],["temptations-under-the-sun","Temptations Under the Sun: Cyprus",2,0],["occupation-double","Occupation Double",2,0],["too-hot","Too Hot to Handle",2,0],["perfect-match","Perfect Match",2,0],["ready-to-love","Ready to Love",2,0],["ultimatum","The Ultimatum: Marry or Move On",2,0],["are-you-the-one","Are You the One?",2,1],["bachelor-canada","The Bachelor Canada",2,1],["fboy-island","FBoy Island",2,1],["golden-bachelorette","The Golden Bachelorette",2,1],["agt","America's Got Talent",6,0],["american-idol","American Idol",6,0],["dragula","The Boulet Brothers' Dragula",6,0],["dragula-titans","The Boulet Brothers' Dragula: Titans",6,0],["canadas-drag-race","Canada's Drag Race",6,0],["dwts","Dancing with the Stars",6,0],["dwts-next-pro","Dancing with the Stars: The Next Pro",6,0],["funny-af","Funny AF with Kevin Hart",6,0],["la-voix","La Voix",6,0],["drag-race","RuPaul's Drag Race",6,0],["drag-race-all-stars","RuPaul's Drag Race All Stars",6,0],["star-academie","Star Académie",6,0],["star-search","Star Search",6,0],["the-voice","The Voice",6,0],["canadas-got-talent","Canada's Got Talent",6,1],["sytycd","So You Think You Can Dance",6,1],["24-in-24","24 in 24: Last Chef Standing",3,0],["halloween-baking-championship","Halloween Baking Championship",3,0],["halloween-wars","Halloween Wars",3,0],["baking-championship-next-gen","Baking Championship: Next Gen",3,0],["bbq-brawl","BBQ Brawl",3,0],["beat-bobby-flay","Beat Bobby Flay",3,0],["bobbys-triple-threat","Bobby's Triple Threat",3,0],["chopped","Chopped",3,0],["chopped-castaways","Chopped Castaways",3,0],["cutthroat-kitchen","Cutthroat Kitchen: Knives Out",3,0],["dragons-den","Dragons' Den",3,0],["flavortown-food-fight","Flavortown Food Fight",3,0],["forged-in-fire","Forged in Fire",3,0],["gingerbread-land","Gingerbread Land: The Biggest Little Holiday Competition",3,0],["american-baking","The Great American Baking Show",3,0],["great-canadian-baking-show","The Great Canadian Baking Show",3,0],["great-food-truck-race","The Great Food Truck Race",3,0],["guys-grocery-games","Guy's Grocery Games",3,0],["ink-master","Ink Master",3,0],["is-it-cake","Is It Cake?",3,0],["lego-masters","LEGO Masters",3,0],["limited-time-offer","Limited Time Offer",3,0],["hells-kitchen","Hell's Kitchen",3,0],["masterchef","MasterChef",3,0],["masterchef-canada","MasterChef Canada",3,0],["next-level-baker","Next Level Baker",3,0],["next-level-chef","Next Level Chef",3,0],["holiday-baking-championship","Holiday Baking Championship",3,0],["top-chef","Top Chef",3,0],["top-chef-canada","Top Chef Canada",3,0],["tournament-of-champions","Tournament of Champions",3,0],["pitmasters","Pitmasters",3,0],["project-runway","Project Runway",3,0],["shark-tank","Shark Tank",3,0],["spring-baking-championship","Spring Baking Championship",3,0],["ultimate-baking-championship","The Ultimate Baking Championship",3,0],["worst-cooks","Worst Cooks in America",3,0],["masterchef-junior","MasterChef Junior",3,1],["one-percent-club","The 1% Club",1,0],["99-to-beat","99 to Beat",1,0],["america-says","America Says",1,0],["beat-shazam","Beat Shazam",1,0],["cash-cab-canada","Cash Cab",1,0],["celebrity-name-that-tune","Celebrity Name That Tune",1,0],["deal-or-no-deal","Deal or No Deal",1,1],["dont-forget-the-lyrics","Don't Forget the Lyrics!",1,0],["family-feud","Family Feud",1,0],["family-feud-canada","Family Feud Canada",1,0],["flip-side","Flip Side",1,0],["the-floor","The Floor",1,0],["greatest-average-american","The Greatest Average American",1,0],["tic-tac-dough","Tic-Tac-Dough",1,0],["jeopardy","Jeopardy!",1,0],["jeopardy-masters","Jeopardy! Masters",1,0],["lets-make-a-deal","Let's Make a Deal",1,0],["lingo","Lingo",1,0],["hollywood-squares","Hollywood Squares",1,0],["password","Password",1,0],["pop-culture-jeopardy","Pop Culture Jeopardy!",1,0],["press-your-luck","Press Your Luck",1,0],["price-is-right","The Price Is Right",1,0],["price-is-right-tonight","The Price is Right Tonight",1,0],["the-quiz-with-balls","The Quiz with Balls",1,0],["stacks-of-cash","Stacks of Cash",1,0],["the-wall","The Wall",1,0],["wheel","Wheel of Fortune",1,0],["win-the-mall","Win the Mall",1,0],["wordle","Wordle",1,0],["house-of-villains","House of Villains",5,0],["la-maison-des-vilains","La Maison des Vilains",5,0],["battle-camp","Battle Camp",5,0],["inside-usa","Inside: USA",5,0],["best-in-class-xfinity","Best in Class",6,0],["the-road-cbs","The Road",6,0],["aller-simple-telerealite","Aller simple : la téléréalité",5,0]];
