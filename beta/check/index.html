@@ -53,7 +53,7 @@ textarea,input{width:100%;border-radius:14px;border:1.5px solid #8d7480;backgrou
 .p{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:baseline;width:100%;padding:14px 0;border-top:1px solid var(--line)}
 .grp li:last-child .p{border-bottom:1px solid var(--line)}
 .p:hover .nm{text-decoration:underline;text-underline-offset:4px}.p .n{font-weight:900;font-variation-settings:"wdth" 108;color:var(--rose);font-variant-numeric:tabular-nums}.p .nm{font-weight:750;overflow-wrap:anywhere}.p .st{color:var(--taupe)}
-.sq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}.sq:last-child{border-bottom:1px solid var(--line)}.sq>div:first-child{font-weight:750}.sq>div:last-child{color:var(--taupe)}.sq button{font-weight:750}.sq button:hover{text-decoration:underline;text-underline-offset:4px}.sq div{overflow-wrap:anywhere}
+.sq{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 116px;gap:4px 32px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}.sq:last-child{border-bottom:1px solid var(--line)}.sq>div:first-child{font-weight:750}.sq>div:nth-child(2){color:var(--taupe)}.sq .link{min-height:0;justify-self:end;white-space:nowrap;text-decoration:underline}.sq button{font-weight:750}.sq button:hover{text-decoration:underline;text-underline-offset:4px}.sq div{overflow-wrap:anywhere}
 .pk{display:grid;grid-template-columns:28px 72px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:56px;margin:0;border-top:1px solid var(--line);cursor:pointer}.pk input{width:24px;height:24px;min-height:0;padding:0;margin:0;accent-color:var(--pink)}.pk .n{font-weight:900;font-variation-settings:"wdth" 108;color:var(--rose);font-variant-numeric:tabular-nums}.pk .st{color:var(--taupe);font-weight:500}li:last-child>.pk{border-bottom:1px solid var(--line)}
 .band{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.band p{color:var(--soft)}
 .one{width:100%;max-width:760px;margin:0 auto;padding:32px 32px 80px;display:grid;gap:32px;align-content:start}
@@ -64,7 +64,7 @@ header{flex-wrap:wrap;height:auto;gap:0;padding:16px 20px 0}#who{font-size:14px}
 .view{display:block}.stage{padding:16px 20px;gap:12px}figure button{aspect-ratio:4/5}figcaption{font-size:14px;margin-top:8px}.stage.seat{height:26svh;min-height:190px;background-position:50% 88%}
 .side{padding:20px 20px 40px;gap:20px;max-width:none}.id{grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.id .no{grid-row:1/3;font-size:52px}.id h1{font-size:26px;align-self:end}.id .sub{font-size:15px;align-self:start}
 .look li{padding:8px 0;font-size:16px}
-.all,.one{padding:24px 20px 64px}.sq{grid-template-columns:1fr}.pk{grid-template-columns:28px 48px minmax(0,1fr) auto;gap:12px}.top{grid-template-columns:1fr;gap:16px}.p{grid-template-columns:52px minmax(0,1fr);gap:2px 14px}.p .st{grid-column:2;font-size:15px}dl div{grid-template-columns:112px minmax(0,1fr)}
+.all,.one{padding:24px 20px 64px}.sq{grid-template-columns:1fr}.sq .link{justify-self:start;min-height:44px}.pk{grid-template-columns:28px 48px minmax(0,1fr) auto;gap:12px}.top{grid-template-columns:1fr;gap:16px}.p{grid-template-columns:52px minmax(0,1fr);gap:2px 14px}.p .st{grid-column:2;font-size:15px}dl div{grid-template-columns:112px minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -177,15 +177,31 @@ const asked=()=>{const o={pairs:[],one:[],maybe:[],away:[],told:new Map()},want=
   for(const[a,s]of want)for(const b of s)if(!both(a,b))o.one.push([person(a),person(b)]);
   o.told=[...o.told.values()].sort((a,b)=>b.who.length-a.who.length);return o};
 const list=a=>a.flatMap((x,i)=>[i?i===a.length-1?' and ':', ':'',x]);
-const squads=()=>{if(open)return detail(person(open));
-  const o=asked(),b=p=>el('button',{onclick:()=>{open=p.id;squads()}},`${p.name||p.email}${p.jersey!=null?' '+p.jersey:''}`);
-  const G=[['Named each other',o.pairs.map(g=>[list(g.map(b)),g.length>5?`${g.length} people. A squad holds five`:'All here'])],
-    ['Asked for someone who’s here',o.one.map(([a,c])=>[[b(a)],['wants ',b(c)]])],
-    ['Could be a match',o.maybe.map(x=>[[b(x.me)],[`wrote “${x.t}”. Maybe `,...list(x.who.slice(0,3).map(b))]])],
+const can=p=>p.confirmed_at&&!['out','sitting'].includes(p.state),grp=id=>D.groups?.find(g=>g.people.some(x=>x.id===id)),free=p=>can(p)&&!grp(p.id)&&!D.own.includes(p.id);
+const seating=()=>{const{g,ids}=open,seat=new Map((g?.people||[]).map(x=>[x.id,x.seat])),start=[...ids],late=(open.asked||[]).filter(p=>!can(p)).map(p=>p.name||p.email),back=()=>{open=null;paint()};
+  const ps=D.people.filter(can).sort((a,b)=>start.includes(b.id)-start.includes(a.id)||(a.name||a.email).localeCompare(b.name||b.email)),boxes=[],head=el('h1',{}),ul=el('ul',{}),b=el('button',{class:'go',onclick:()=>save([...ids])},g?'Save this squad':'Make this squad'),s=el('input',{id:'q',type:'search',placeholder:'Name, number or email',autocomplete:'off'});
+  const count=()=>{head.textContent=`${ids.size} of 5 picked`;b.disabled=ids.size<2||g&&ids.size===start.length&&start.every(x=>ids.has(x));for(const[p,c]of boxes)c.disabled=seat.get(p.id)==='here'||!seat.has(p.id)&&!free(p)||ids.size>4&&!ids.has(p.id)};
+  const save=async v=>{if(busy)return;lock(true);let r;try{r=await rpc('beta_group_set',{p_ids:v,p_group:g?g.id:null})}catch{r={}}lock(false);
+    if(r.status!=='ok'){count();say({full:'That’s more than five. Someone else already has a seat in this squad.',taken:'Someone here just got a seat in another squad. Nothing was saved.',seated:'Someone you took out is already in this squad in the app. Nothing was saved.',not_in:'Someone here isn’t let in any more. Nothing was saved.'}[r.status]||'That didn’t save. Try again.');return r.status&&load()}
+    say(v.length?'Saved. They sit together when they open the app.':'That squad is broken up.');open=null;load(true)};
+  const draw=()=>{const t=s.value.trim().toLowerCase(),hit=ps.filter(p=>!t||[p.name,p.email,p.jersey,p.display].some(x=>x!=null&&String(x).toLowerCase().includes(t)));boxes.length=0;
+    ul.replaceChildren(...hit.map(p=>{const c=el('input',{type:'checkbox',onchange:()=>{c.checked?ids.add(p.id):ids.delete(p.id);count()}});c.checked=ids.has(p.id);boxes.push([p,c]);
+      return el('li',{},el('label',{class:'pk'},c,el('span',{class:'n'},p.jersey??''),el('span',{},p.name||p.email),el('span',{class:'st'},seat.has(p.id)?SEAT[seat.get(p.id)]:free(p)?'':'Has a squad')))}));if(!hit.length)ul.replaceChildren(el('li',{},t?`No one matches “${s.value.trim()}”.`:'No one has been let in yet. People show up here once you approve their photos.'));count()};
+  s.oninput=draw;draw();
+  put(el('div',{class:'one'},el('button',{class:'link',onclick:back},'Back to squads'),el('div',{},head,el('p',{class:'sub',style:'margin-top:6px'},'They sit together when they open the app. Pick two to five.'),late.length>0&&el('p',{class:'sub',style:'margin-top:6px'},...list(late),` ${late.length>1?'aren’t':'isn’t'} let in yet. Approve their photos first, then add them.`)),
+    el('div',{class:'acts'},b,g&&!g.people.some(x=>x.seat==='here')&&el('button',{class:'link',onclick:()=>save([])},'Break up this squad')),ps.length>12&&el('div',{},el('label',{for:'q'},'Find someone'),s),ul))};
+const SEAT={here:'In the squad',waiting:'Not in the app yet',left:'Not in this squad now'};
+const squads=()=>{if(open?.ids)return seating();if(open)return detail(person(open));
+  const o=asked(),same=(...a)=>{const g=grp(a[0].id);return g&&a.every(p=>grp(p.id)===g)},make=a=>{const f=D.groups?a.filter(free):[];return f.length>1&&el('button',{class:'link',onclick:()=>{open={ids:new Set(f.slice(0,5).map(p=>p.id)),asked:a};squads()}},'Make a squad')},b=p=>el('button',{onclick:()=>{open=p.id;squads()}},`${p.name||p.email}${p.jersey!=null?' '+p.jersey:''}`);
+  const G=[['Named each other',o.pairs.filter(g=>!same(...g)).map(g=>[list(g.map(b)),g.length>5?`${g.length} people. A squad holds five`:g.every(can)?'All let in':'Not all let in yet',make(g)])],
+    ['Asked for someone who’s here',o.one.filter(x=>!same(...x)).map(([a,c])=>[[b(a)],['wants ',b(c)],make([a,c])])],
+    ['Could be a match',o.maybe.filter(x=>!x.who.some(w=>same(x.me,w))).map(x=>[[b(x.me)],[`wrote “${x.t}”. Maybe `,...list(x.who.slice(0,3).map(b))]])],
     ['Not signed up yet',o.away.map(x=>[[b(x.me)],`wants ${x.t}`])],
     ['Who’s bringing people in',o.told.map(x=>[[x.p?b(x.p):x.t],['told ',...list(x.who.map(b))]])]].filter(x=>x[1].length);
-  if(!G.length)return quiet('No names yet','When people say who told them or who they want in their squad, it shows up here.');
-  put(el('div',{class:'all'},el('div',{},el('h1',{},'Who wants who'),el('p',{class:'sub',style:'margin-top:6px'},'What people wrote when they signed up. Nothing here puts anyone in a squad yet.')),G.map(([h,rows])=>el('section',{class:'grp'},el('h2',{},h,el('span',{},rows.length)),el('div',{},rows.map(([a,c])=>el('div',{class:'sq'},el('div',{},a),el('div',{},c))))))))};
+  const mine=(D.groups||[]).map(g=>{const h=g.people.filter(x=>x.seat==='here').length;return[list(g.people.map(x=>b(person(x.id)))),g.name?`${g.name}. ${h} of ${g.people.length} in the app`:'Waiting for them to open the app',el('button',{class:'link',onclick:()=>{open={g,ids:new Set(g.people.map(x=>x.id))};squads()}},'Change')]});
+  if(mine.length)G.unshift(['Your squads',mine]);const own=D.groups&&D.people.filter(free).length>1&&el('button',{class:'link',onclick:()=>{open={ids:new Set()};squads()}},'Pick people yourself');
+  if(!G.length)return quiet('No names yet','When people say who told them or who they want in their squad, it shows up here.',own);
+  put(el('div',{class:'all'},el('div',{},el('h1',{},'Who wants who'),el('p',{class:'sub',style:'margin-top:6px'},(D.groups?'What people wrote when they signed up. Make a squad, and the app seats them together.':'What people wrote when they signed up. Nothing here puts anyone in a squad yet.')),own),G.map(([h,rows])=>el('section',{class:'grp'},el('h2',{},h,el('span',{},rows.length)),el('div',{},rows.map(([a,c,x])=>el('div',{class:'sq'},el('div',{},a),el('div',{},c),x)))))))};
 const HOW={official_photo:'Official photo',code:'a photo holding their code',email:'a casting email',moment:'their moment on the show'};
 const detail=p=>{if(!p.id){open=null;return everyone()}
   const a=el('a',{href:'mailto:'+encodeURIComponent(p.email)},p.email),nm=D.names?.find(n=>n.id===p.id)||{},[h1,h2]=(p.how||'').split('+');
@@ -199,6 +215,7 @@ const go=v=>{$('say').textContent='';view=v;open=null;paint()};for(const b of $(
 const load=async draw=>{const was=D&&JSON.stringify(D);const r=await rpc('beta_portal',{});if(r.status!=='ok'){D=null;$('nav').hidden=true;$('who').textContent='';return quiet('This link has ended','Ask Claude for a new founder link.')}
   /* the names come on their own: if the server doesn't have them yet, the tab stays away */
   try{const n=await rpc('beta_squads',{});r.names=n.status==='ok'?n.names:null}catch{r.names=null}
+  try{const g=await rpc('beta_groups',{});r.groups=g.status==='ok'?g.groups:null;r.own=g.own||[]}catch{r.groups=null}
   try{const o=await rpc('beta_open_info',{});r.day=o.status==='ok'?o:null}catch{r.day=null}
   D=r;$('nav').hidden=false;$('nav').querySelector('[data-v=squads]').hidden=!r.names;$('who').textContent=r.who;if(draw||!was)paint();else for(const b of $('nav').children){const c=b.querySelector('b');if(c)c.textContent={new:D.waiting.length,missed:D.missed.length}[b.dataset.v]||''}
   /* an empty screen fills by itself; a screen somebody is reading never changes under them */
