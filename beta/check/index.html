@@ -54,6 +54,8 @@ textarea,input{width:100%;border-radius:14px;border:1.5px solid #8d7480;backgrou
 .grp li:last-child .p{border-bottom:1px solid var(--line)}
 .p:hover .nm{text-decoration:underline;text-underline-offset:4px}.p .n{font-weight:900;font-variation-settings:"wdth" 108;color:var(--rose);font-variant-numeric:tabular-nums}.p .nm{font-weight:750;overflow-wrap:anywhere}.p .st{color:var(--taupe)}
 .sq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}.sq:last-child{border-bottom:1px solid var(--line)}.sq>div:first-child{font-weight:750}.sq>div:last-child{color:var(--taupe)}.sq button{font-weight:750}.sq button:hover{text-decoration:underline;text-underline-offset:4px}.sq div{overflow-wrap:anywhere}
+.pk{display:grid;grid-template-columns:28px 72px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:56px;margin:0;border-top:1px solid var(--line);cursor:pointer}.pk input{width:24px;height:24px;min-height:0;padding:0;margin:0;accent-color:var(--pink)}.pk .n{font-weight:900;font-variation-settings:"wdth" 108;color:var(--rose);font-variant-numeric:tabular-nums}.pk .st{color:var(--taupe);font-weight:500}li:last-child>.pk{border-bottom:1px solid var(--line)}
+.band{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.band p{color:var(--soft)}
 .one{width:100%;max-width:760px;margin:0 auto;padding:32px 32px 80px;display:grid;gap:32px;align-content:start}
 dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:9px 0;border-top:1px solid var(--line)}dl div:last-child{border-bottom:1px solid var(--line)}dt{font-weight:750}dd{color:var(--soft);overflow-wrap:anywhere}dd a{color:inherit}
 dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94svh;margin:auto}dialog::backdrop{background:#0b0609e6}dialog img{display:block;max-width:96vw;max-height:94svh;border-radius:12px;cursor:zoom-out}
@@ -62,7 +64,7 @@ header{flex-wrap:wrap;height:auto;gap:0;padding:16px 20px 0}#who{font-size:14px}
 .view{display:block}.stage{padding:16px 20px;gap:12px}figure button{aspect-ratio:4/5}figcaption{font-size:14px;margin-top:8px}.stage.seat{height:26svh;min-height:190px;background-position:50% 88%}
 .side{padding:20px 20px 40px;gap:20px;max-width:none}.id{grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.id .no{grid-row:1/3;font-size:52px}.id h1{font-size:26px;align-self:end}.id .sub{font-size:15px;align-self:start}
 .look li{padding:8px 0;font-size:16px}
-.all,.one{padding:24px 20px 64px}.sq{grid-template-columns:1fr}.top{grid-template-columns:1fr;gap:16px}.p{grid-template-columns:52px minmax(0,1fr);gap:2px 14px}.p .st{grid-column:2;font-size:15px}dl div{grid-template-columns:112px minmax(0,1fr)}
+.all,.one{padding:24px 20px 64px}.sq{grid-template-columns:1fr}.pk{grid-template-columns:28px 48px minmax(0,1fr) auto;gap:12px}.top{grid-template-columns:1fr;gap:16px}.p{grid-template-columns:52px minmax(0,1fr);gap:2px 14px}.p .st{grid-column:2;font-size:15px}dl div{grid-template-columns:112px minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -129,13 +131,31 @@ const settle=async(c,p,d,note)=>{if(busy)return;lock(true);let r;try{r=await rpc
 const GROUPS=[['On the line',['review']],['Playing',['in','soon','done','none']],['Photos waiting for you',['proof']],['Still to send photos',['held']],['Sitting this one out',['sitting']],['Out',['out']]];
 const status=p=>{if(p.state==='held')return `${p.asked_again?'Asked for a new photo, seat held':'Seat held'} until ${day(p.held_until,{weekday:'short',month:'short',day:'numeric'})}`;if(p.state==='proof')return p.why?'Answered the question':'';if(p.state==='sitting')return 'Said no to this season';
   const k=p.weeks.filter(w=>w.result==='kept').length,l=p.weeks.at(-1);if(p.state==='out')return `${plural(k,'week')} kept`;if(!p.weeks.length)return 'Season hasn’t started for them';return [`${plural(k,'week')} kept`,p.state!=='review'&&l.owed>0&&'on a strike',l.result==='open'&&`${l.got} of ${l.need} days this week`].filter(Boolean).join(', ')};
-const everyone=()=>{if(open)return detail(person(open));
+const everyone=()=>{if(open==='day')return opening();if(open)return detail(person(open));
   const list=el('div',{style:'display:grid;gap:36px'}),s=el('input',{id:'q',type:'search',placeholder:'Name, number or email',autocomplete:'off',value:everyone.q||''});
   const draw=()=>{const t=(everyone.q=s.value).trim().toLowerCase(),hit=D.people.filter(p=>!t||[p.name,p.email,p.jersey,p.display].some(x=>x!=null&&String(x).toLowerCase().includes(t)));
     list.replaceChildren(...GROUPS.map(([g,st])=>[g,hit.filter(p=>st.includes(p.state))]).filter(x=>x[1].length).map(([g,ps])=>el('section',{class:'grp'},el('h2',{},g,el('span',{},ps.length)),el('ul',{},ps.map(p=>el('li',{},el('button',{class:'p',onclick:()=>{open=p.id;everyone()}},el('span',{class:'n'},p.jersey??''),el('span',{class:'nm'},p.name||p.email),el('span',{class:'st'},status(p)))))))));
     if(!hit.length)list.replaceChildren(el('p',{},t?`No one matches “${s.value.trim()}”.`:'No one has claimed a seat yet.'))};
   s.oninput=draw;draw();const n=D.people.filter(p=>p.confirmed_at&&p.state!=='out').length;
-  put(el('div',{class:'all'},el('div',{class:'top'},el('div',{},el('h1',{},`${plural(n,'player')} in`),el('p',{},`${D.seats.left} of ${D.seats.total} seats still open`)),el('div',{},el('label',{for:'q'},'Find someone'),s)),list))};
+  put(el('div',{class:'all'},el('div',{class:'top'},el('div',{},el('h1',{},`${plural(n,'player')} in`),el('p',{},`${D.seats.left} of ${D.seats.total} seats still open`)),el('div',{},el('label',{for:'q'},'Find someone'),s)),D.day&&el('div',{class:'band'},el('p',{},el('b',{},'Opening day. '),{closed:`${D.day.first.length} picked for the first group.`,first:'The first group has been released.',all:'Everyone has been released.'}[D.day.step]),el('button',{class:'link',onclick:()=>{open='day';everyone()}},'Open')),list))};
+
+/* ---------- opening day: a first group, then everyone ---------- */
+const opening=()=>{const o=D.day;if(!o){open=null;return everyone()}
+  const ps=D.people.filter(p=>p.confirmed_at&&!['out','sitting'].includes(p.state)),got=p=>o.emailed.includes(p.id),inn=p=>o.first.includes(p.id),acts=el('div',{class:'acts'}),n=()=>ps.filter(p=>inn(p)&&!got(p)).length,rest=()=>ps.filter(p=>!got(p)).length;
+  const head=el('h1',{}),line=el('p',{class:'sub',style:'margin-top:6px'});
+  const sure=(t,b,step)=>acts.replaceChildren(el('p',{},t),el('button',{class:'go',onclick:()=>step_(step)},b),el('button',{class:'link',onclick:main},'Back'));
+  const main=()=>{const f=o.first.length;head.textContent={closed:`${f} picked, aim for 20 to 30`,first:'The first group is open',all:'Everyone is open'}[o.step];
+    line.textContent=!o.link?'The install link isn’t saved yet, so nothing can be sent. You can pick people now.':{closed:'Release the first group in the morning, then everyone else once it works for them.',first:`${plural(ps.filter(got).length,'install email')} sent. Everyone else waits until you open it for them.`,all:`${plural(ps.filter(got).length,'install email')} sent. Anyone you let in from now on gets theirs on its own.`}[o.step];
+    acts.replaceChildren(...[o.step==='closed'&&el('button',{class:'go',disabled:!o.link||!n(),onclick:()=>sure(`Email the install link to ${plural(n(),'person','people')} now? An email can’t be called back.`,`Email ${plural(n(),'person','people')}`,'first')},'Open for the first group'),
+      o.step==='first'&&el('button',{class:'go',disabled:!o.link,onclick:()=>sure(`Email the install link to the other ${plural(rest(),'person','people')} now? An email can’t be called back.`,`Email ${plural(rest(),'person','people')}`,'all')},'Open for everyone else'),
+      o.step!=='closed'&&el('button',{class:'link',onclick:()=>sure('Stop sending install emails? People who already have theirs keep it.','Stop sending','closed')},'Stop sending')].filter(Boolean))};
+  const step_=async v=>{if(busy)return;lock(true);let r;try{r=await rpc('beta_open_step',{p_step:v})}catch{r={}}lock(false);
+    const bad={no_link:'The install link isn’t saved yet, so nothing was sent.',nobody:'No one is picked yet, so nothing was sent.'}[r.status];if(r.status!=='ok'){say(bad||'That didn’t save. Try again.');return opening()}
+    say({first:'Released. The emails go out in batches.',all:'Released. The emails go out in batches.',closed:'Stopped. No more install emails go out.'}[v]);load(true)};
+  const tick=async(p,c)=>{c.disabled=true;let r;try{r=await rpc('beta_open_pick',{p_id:p.id,p_on:c.checked})}catch{r={}}c.disabled=false;
+    if(r.status!=='ok'){c.checked=!c.checked;return say(r.status==='sent'?`${p.name} already has the install email.`:'That didn’t save. Try again.')}o.first=o.first.filter(x=>x!==p.id).concat(c.checked?p.id:[]);main()};
+  main();put(el('div',{class:'one'},el('button',{class:'link',onclick:()=>{open=null;paint()}},'Back to everyone'),el('div',{},head,line),acts,
+    ps.length?el('div',{},el('h2',{},'First group'),el('ul',{},ps.map(p=>{const c=el('input',{type:'checkbox',onchange:()=>tick(p,c)});c.checked=inn(p);c.disabled=got(p)||o.step!=='closed';return el('li',{},el('label',{class:'pk'},c,el('span',{class:'n'},p.jersey??''),el('span',{},p.name||p.email),el('span',{class:'st'},got(p)?'Emailed':'')))}))):el('p',{},'No one has been let in yet. People show up here once you approve their photos.')))};
 /* ---------- squads: who asked for whom ---------- */
 /* "Luis, 645" is one person. A name counts when it fits exactly one person: first and last name, or a name with the right number. Anything looser is only a "could be",
    unless that person wrote this one's name too. */
@@ -179,6 +199,7 @@ const go=v=>{$('say').textContent='';view=v;open=null;paint()};for(const b of $(
 const load=async draw=>{const was=D&&JSON.stringify(D);const r=await rpc('beta_portal',{});if(r.status!=='ok'){D=null;$('nav').hidden=true;$('who').textContent='';return quiet('This link has ended','Ask Claude for a new founder link.')}
   /* the names come on their own: if the server doesn't have them yet, the tab stays away */
   try{const n=await rpc('beta_squads',{});r.names=n.status==='ok'?n.names:null}catch{r.names=null}
+  try{const o=await rpc('beta_open_info',{});r.day=o.status==='ok'?o:null}catch{r.day=null}
   D=r;$('nav').hidden=false;$('nav').querySelector('[data-v=squads]').hidden=!r.names;$('who').textContent=r.who;if(draw||!was)paint();else for(const b of $('nav').children){const c=b.querySelector('b');if(c)c.textContent={new:D.waiting.length,missed:D.missed.length}[b.dataset.v]||''}
   /* an empty screen fills by itself; a screen somebody is reading never changes under them */
   if(!draw&&was&&M.querySelector('.quiet')&&!M.querySelector('.quiet a')&&was!==JSON.stringify(D))paint()};
