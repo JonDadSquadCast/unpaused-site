@@ -53,19 +53,20 @@ textarea,input{width:100%;border-radius:14px;border:1.5px solid #8d7480;backgrou
 .p{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:baseline;width:100%;padding:14px 0;border-top:1px solid var(--line)}
 .grp li:last-child .p{border-bottom:1px solid var(--line)}
 .p:hover .nm{text-decoration:underline;text-underline-offset:4px}.p .n{font-weight:900;font-variation-settings:"wdth" 108;color:var(--rose);font-variant-numeric:tabular-nums}.p .nm{font-weight:750;overflow-wrap:anywhere}.p .st{color:var(--taupe)}
+.sq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}.sq:last-child{border-bottom:1px solid var(--line)}.sq>div:first-child{font-weight:750}.sq>div:last-child{color:var(--taupe)}.sq button{font-weight:750}.sq button:hover{text-decoration:underline;text-underline-offset:4px}.sq div{overflow-wrap:anywhere}
 .one{width:100%;max-width:760px;margin:0 auto;padding:32px 32px 80px;display:grid;gap:32px;align-content:start}
 dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:9px 0;border-top:1px solid var(--line)}dl div:last-child{border-bottom:1px solid var(--line)}dt{font-weight:750}dd{color:var(--soft);overflow-wrap:anywhere}dd a{color:inherit}
 dialog{border:0;padding:0;background:none;max-width:96vw;max-height:94svh;margin:auto}dialog::backdrop{background:#0b0609e6}dialog img{display:block;max-width:96vw;max-height:94svh;border-radius:12px;cursor:zoom-out}
 @media(max-width:900px){
-header{flex-wrap:wrap;height:auto;gap:0;padding:16px 20px 0}#who{font-size:14px}nav{order:3;width:100%;height:52px;gap:22px;margin-top:4px}nav button{font-size:16px}
+header{flex-wrap:wrap;height:auto;gap:0;padding:16px 20px 0}#who{font-size:14px}nav{order:3;width:100%;height:52px;gap:0;justify-content:space-between;margin-top:4px}nav button{font-size:14px}nav b{margin-left:3px}
 .view{display:block}.stage{padding:16px 20px;gap:12px}figure button{aspect-ratio:4/5}figcaption{font-size:14px;margin-top:8px}.stage.seat{height:26svh;min-height:190px;background-position:50% 88%}
 .side{padding:20px 20px 40px;gap:20px;max-width:none}.id{grid-template-columns:auto 1fr;column-gap:16px;align-items:center}.id .no{grid-row:1/3;font-size:52px}.id h1{font-size:26px;align-self:end}.id .sub{font-size:15px;align-self:start}
 .look li{padding:8px 0;font-size:16px}
-.all,.one{padding:24px 20px 64px}.top{grid-template-columns:1fr;gap:16px}.p{grid-template-columns:52px minmax(0,1fr);gap:2px 14px}.p .st{grid-column:2;font-size:15px}dl div{grid-template-columns:112px minmax(0,1fr)}
+.all,.one{padding:24px 20px 64px}.sq{grid-template-columns:1fr}.top{grid-template-columns:1fr;gap:16px}.p{grid-template-columns:52px minmax(0,1fr);gap:2px 14px}.p .st{grid-column:2;font-size:15px}dl div{grid-template-columns:112px minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="brand">UNPAUSED</div><nav id="nav" hidden><button data-v="new">New claims<b></b></button><button data-v="missed">Missed weeks<b></b></button><button data-v="all">Everyone</button></nav><div id="who"></div></header>
+<header><div class="brand">UNPAUSED</div><nav id="nav" hidden><button data-v="new">New claims<b></b></button><button data-v="missed">Missed weeks<b></b></button><button data-v="squads" hidden>Squads</button><button data-v="all">Everyone</button></nav><div id="who"></div></header>
 <main id="m"></main><div id="say" role="status"></div><dialog id="zoom" aria-label="Photo, full size"><img alt=""></dialog>
 <script>{
 const TEST=new URLSearchParams(location.search).get('api')&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname),API=TEST?'/rpc/':'https://ioaxwmuubgltjehboppt.supabase.co/rest/v1/rpc/',KEY='sb_publishable_WAl-rQvAj6VR040TG_iYjg_WrKuvQqp';
@@ -135,18 +136,50 @@ const everyone=()=>{if(open)return detail(person(open));
     if(!hit.length)list.replaceChildren(el('p',{},t?`No one matches “${s.value.trim()}”.`:'No one has claimed a seat yet.'))};
   s.oninput=draw;draw();const n=D.people.filter(p=>p.confirmed_at&&p.state!=='out').length;
   put(el('div',{class:'all'},el('div',{class:'top'},el('div',{},el('h1',{},`${plural(n,'player')} in`),el('p',{},`${D.seats.left} of ${D.seats.total} seats still open`)),el('div',{},el('label',{for:'q'},'Find someone'),s)),list))};
+/* ---------- squads: who asked for whom ---------- */
+/* "Luis, 645" is one person. A name counts when it fits exactly one person: first and last name, or a name with the right number. Anything looser is only a "could be",
+   unless that person wrote this one's name too. */
+const words=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z][a-z'’-]+/g)||[];
+const parts=t=>(t||'').split(/[,;&\/\n]|\band\b/i).map(x=>x.trim()).filter(x=>/[a-z0-9]/i.test(x)).reduce((a,x)=>{const i=a.length-1;/^\D{0,3}\d+$/.test(x)&&i>=0&&!/\d/.test(a[i])?a[i]+=' '+x:a.push(x);return a},[]);
+const fit=(t,me)=>{const w=words(t),n=(t.match(/\d{1,4}/)||[])[0],sure=[],maybe=[];
+  for(const p of D.people){if(p.id===me.id||p.state==='out')continue;const q=words(p.name),hit=w.filter(x=>q.includes(x)).length,num=n!=null&&p.jersey===+n,off=n!=null&&p.jersey!=null&&!num;
+    if(num&&(hit||!w.length&&p.season===me.season)||hit>1&&!off)sure.push(p);else if(hit||num)maybe.push(p)}
+  return sure.length===1?{sure:sure[0]}:{maybe:sure.length?sure:maybe}};
+const asked=()=>{const o={pairs:[],one:[],maybe:[],away:[],told:new Map()},want=new Map();
+  for(const n of D.names){const me=person(n.id);if(!me.id)continue;want.set(me.id,new Set());
+    for(const t of parts(n.squad)){const f=fit(t,me);if(f.sure)want.get(me.id).add(f.sure.id);else (f.maybe.length?o.maybe:o.away).push({me,t,who:f.maybe})}
+    if(n.told_by){const f=fit(n.told_by,me),k=f.sure?f.sure.id:n.told_by.toLowerCase(),e=o.told.get(k)||{p:f.sure,t:n.told_by,who:[]};e.who.push(me);o.told.set(k,e)}}
+  const back=(a,b)=>want.get(a)?.has(b)||o.maybe.some(x=>x.me.id===a&&x.who.some(w=>w.id===b));
+  const met=o.maybe.map(x=>[x,x.who.filter(w=>back(w.id,x.me.id))]).filter(x=>x[1].length===1);
+  for(const[x,[w]]of met)want.get(x.me.id).add(w.id);o.maybe=o.maybe.filter(x=>!met.some(m=>m[0]===x));
+  const both=(a,b)=>want.get(a)?.has(b)&&want.get(b)?.has(a),seen=new Set();
+  for(const a of want.keys()){if(seen.has(a))continue;const g=[a];for(const x of g)for(const b of want.get(x))if(both(x,b)&&!g.includes(b))g.push(b);if(g.length>1){g.forEach(x=>seen.add(x));o.pairs.push(g.map(person))}}
+  for(const[a,s]of want)for(const b of s)if(!both(a,b))o.one.push([person(a),person(b)]);
+  o.told=[...o.told.values()].sort((a,b)=>b.who.length-a.who.length);return o};
+const list=a=>a.flatMap((x,i)=>[i?i===a.length-1?' and ':', ':'',x]);
+const squads=()=>{if(open)return detail(person(open));
+  const o=asked(),b=p=>el('button',{onclick:()=>{open=p.id;squads()}},`${p.name||p.email}${p.jersey!=null?' '+p.jersey:''}`);
+  const G=[['Named each other',o.pairs.map(g=>[list(g.map(b)),g.length>5?`${g.length} people. A squad holds five`:'All here'])],
+    ['Asked for someone who’s here',o.one.map(([a,c])=>[[b(a)],['wants ',b(c)]])],
+    ['Could be a match',o.maybe.map(x=>[[b(x.me)],[`wrote “${x.t}”. Maybe `,...list(x.who.slice(0,3).map(b))]])],
+    ['Not signed up yet',o.away.map(x=>[[b(x.me)],`wants ${x.t}`])],
+    ['Who’s bringing people in',o.told.map(x=>[[x.p?b(x.p):x.t],['told ',...list(x.who.map(b))]])]].filter(x=>x[1].length);
+  if(!G.length)return quiet('No names yet','When people say who told them or who they want in their squad, it shows up here.');
+  put(el('div',{class:'all'},el('div',{},el('h1',{},'Who wants who'),el('p',{class:'sub',style:'margin-top:6px'},'What people wrote when they signed up. Nothing here puts anyone in a squad yet.')),G.map(([h,rows])=>el('section',{class:'grp'},el('h2',{},h,el('span',{},rows.length)),el('div',{},rows.map(([a,c])=>el('div',{class:'sq'},el('div',{},a),el('div',{},c))))))))};
 const HOW={official_photo:'Official photo',code:'a photo holding their code',email:'a casting email',moment:'their moment on the show'};
 const detail=p=>{if(!p.id){open=null;return everyone()}
-  const a=el('a',{href:'mailto:'+encodeURIComponent(p.email)},p.email),[h1,h2]=(p.how||'').split('+');
-  put(el('div',{class:'one in'},el('button',{class:'link',onclick:()=>{open=null;everyone()}},'Back to everyone'),about(p),why(p),
+  const a=el('a',{href:'mailto:'+encodeURIComponent(p.email)},p.email),nm=D.names?.find(n=>n.id===p.id)||{},[h1,h2]=(p.how||'').split('+');
+  put(el('div',{class:'one in'},el('button',{class:'link',onclick:()=>{open=null;paint()}},view==='squads'?'Back to squads':'Back to everyone'),about(p),why(p),
     p.weeks.length>0&&el('div',{},el('h2',{},'Their weeks'),weeks(p)),
-    el('dl',{},[['Now',status(p)||'Photos waiting for you'],['Email',a],['Claimed',day(p.claimed_at)],p.confirmed_at&&['Let in',`${day(p.confirmed_at)}${p.by?' by '+p.by:''}`],p.confirmed_at&&p.how&&['Proven with',[HOW[h1],h2&&HOW[h2]].filter(Boolean).join(' and ')],p.confirmed_at&&p.jersey!=null&&['Show tag',`BG-S${p.season}-PL-${String(p.jersey).padStart(4,'0')}`]].filter(Boolean).map(([k,v])=>el('div',{},el('dt',{},k),el('dd',{},v)))),
+    el('dl',{},[['Now',status(p)||'Photos waiting for you'],['Email',a],nm.told_by&&['Told by',nm.told_by],nm.squad&&['Wants in squad',nm.squad],['Claimed',day(p.claimed_at)],p.confirmed_at&&['Let in',`${day(p.confirmed_at)}${p.by?' by '+p.by:''}`],p.confirmed_at&&p.how&&['Proven with',[HOW[h1],h2&&HOW[h2]].filter(Boolean).join(' and ')],p.confirmed_at&&p.jersey!=null&&['Show tag',`BG-S${p.season}-PL-${String(p.jersey).padStart(4,'0')}`]].filter(Boolean).map(([k,v])=>el('div',{},el('dt',{},k),el('dd',{},v)))),
     p.state==='review'?el('button',{class:'go',onclick:()=>{D.missed.sort((x,y)=>(y.id===p.id)-(x.id===p.id));go('missed')}},'Decide on their week'):p.state==='proof'&&el('button',{class:'go',onclick:()=>{skip=D.waiting.map(x=>x.id).filter(x=>x!==p.id);go('new')}},'Review their photos')))};
 
-const paint=()=>{const n={new:D.waiting.length,missed:D.missed.length};for(const b of $('nav').children){b.toggleAttribute('aria-current',false);if(b.dataset.v===view)b.setAttribute('aria-current','page');const c=b.querySelector('b');if(c)c.textContent=n[b.dataset.v]||''}({new:claims,missed,all:everyone})[view]()};
+const paint=()=>{const n={new:D.waiting.length,missed:D.missed.length};for(const b of $('nav').children){b.toggleAttribute('aria-current',false);if(b.dataset.v===view)b.setAttribute('aria-current','page');const c=b.querySelector('b');if(c)c.textContent=n[b.dataset.v]||''}({new:claims,missed,squads,all:everyone})[view]()};
 const go=v=>{$('say').textContent='';view=v;open=null;paint()};for(const b of $('nav').children)b.onclick=()=>go(b.dataset.v);$('zoom').onclick=()=>$('zoom').close();
 const load=async draw=>{const was=D&&JSON.stringify(D);const r=await rpc('beta_portal',{});if(r.status!=='ok'){D=null;$('nav').hidden=true;$('who').textContent='';return quiet('This link has ended','Ask Claude for a new founder link.')}
-  D=r;$('nav').hidden=false;$('who').textContent=r.who;if(draw||!was)paint();else for(const b of $('nav').children){const c=b.querySelector('b');if(c)c.textContent={new:D.waiting.length,missed:D.missed.length}[b.dataset.v]||''}
+  /* the names come on their own: if the server doesn't have them yet, the tab stays away */
+  try{const n=await rpc('beta_squads',{});r.names=n.status==='ok'?n.names:null}catch{r.names=null}
+  D=r;$('nav').hidden=false;$('nav').querySelector('[data-v=squads]').hidden=!r.names;$('who').textContent=r.who;if(draw||!was)paint();else for(const b of $('nav').children){const c=b.querySelector('b');if(c)c.textContent={new:D.waiting.length,missed:D.missed.length}[b.dataset.v]||''}
   /* an empty screen fills by itself; a screen somebody is reading never changes under them */
   if(!draw&&was&&M.querySelector('.quiet')&&!M.querySelector('.quiet a')&&was!==JSON.stringify(D))paint()};
 load(true).catch(()=>quiet('Can’t connect','Check your connection and refresh.'));setInterval(()=>document.hidden||busy||!D||load().catch(()=>{}),30000);
