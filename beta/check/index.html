@@ -82,7 +82,7 @@ const quiet=(h,p,b)=>put(el('div',{class:'quiet'},el('h1',{},h),el('p',{},p),b))
 const mail=(p,sub,body)=>`mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
 const person=id=>D.people.find(p=>p.id===id)||{};
 const about=p=>el('div',{class:'id'},p.jersey!=null&&el('div',{class:'no'},p.jersey),el('h1',{},p.name||p.email),el('p',{class:'sub'},`Season ${p.season}, Player ${p.display}`));
-const why=p=>el('div',{},el('h2',{},'What makes them a good fit'),p.why?el('blockquote',{},p.why):el('blockquote',{class:'none'},'They haven’t answered. It’s optional.'));
+const why=p=>el('div',{},el('h2',{},'What they’ll bring to their squad'),p.why?el('blockquote',{},p.why):el('blockquote',{class:'none'},'They haven’t answered. It’s optional.'));
 
 /* ---------- new claims ---------- */
 const queue=()=>[...D.waiting].sort((a,b)=>skip.indexOf(a.id)-skip.indexOf(b.id));
@@ -118,7 +118,7 @@ const missed=()=>{const c=D.missed[0];if(!c)return quiet('No one is on the line'
   const main=()=>acts.replaceChildren(el('div',{class:'row'},el('button',{class:'alt',onclick:()=>ask('keep')},`Keep ${f} in`),el('button',{class:'alt',onclick:()=>ask('out')},`Put ${f} out`)));main();
   put(el('div',{class:'view'},el('section',{class:'stage seat'}),el('section',{class:'side in'},about(p),
     el('div',{},el('h2',{},'What happened, in their words'),c.said?el('blockquote',{},c.said):el('blockquote',{class:'none'},'They haven’t written anything yet.')),
-    p.why&&el('div',{},el('h2',{},'What they said made them a good fit'),el('p',{},p.why)),
+    p.why&&el('div',{},el('h2',{},'What they said they’d bring to their squad'),el('p',{},p.why)),
     el('div',{},el('h2',{},'Their weeks'),weeks(p)),acts,
     el('div',{class:'foot'},el('span',{},c.by?`They were told to expect an answer by ${day(c.by,{weekday:'long',month:'short',day:'numeric'})}`:''),D.missed.length>1&&el('span',{},`${D.missed.length} waiting`)))))};
 const settle=async(c,p,d,note)=>{if(busy)return;lock(true);let r;try{r=await rpc('beta_portal_decide',{p_number:c.number,p_week:c.week,p_do:d,p_note:note})}catch{lock(false);return say('That didn’t save. Try again.')}
